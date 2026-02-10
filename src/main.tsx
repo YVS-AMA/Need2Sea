@@ -1,10 +1,5 @@
-import {App} from "expo-router/build/rsc/entry";
-import './index.css'
-import {AppRegistry} from "react-native";
+import {registerRootComponent} from "expo";
+import App from "@/App";
 
 
-
-const rootTag = document.getElementById('root');
-AppRegistry.registerComponent('App', () => App);
-AppRegistry.runApplication('App', { rootTag });
-
+registerRootComponent(App);
