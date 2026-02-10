@@ -1,20 +1,38 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
+import { SafeAreaView, View, StyleSheet } from 'react-native';
+import { theme } from '@/src/constants/theme';
+// import { LoadingPage } from '@/src/pages/LoadingPage';
+import { HomePageCadets } from '@/src/pages/HomePage';
 
 export default function App() {
-  return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app! hi guys lol</Text>
-      <StatusBar style="auto" />
-    </View>
-  );
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        const timer = setTimeout(() => setLoading(false), 1000);
+        return () => clearTimeout(timer);
+    }, []);
+
+    // if (loading) {
+    //     return (
+    //         <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.colors.background }]}>
+    //             <LoadingPage />
+    //         </SafeAreaView>
+    //     );
+    // }
+
+    return (
+        <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.colors.background }]}>
+            <View style={styles.container}>
+                <HomePageCadets />
+            </View>
+        </SafeAreaView>
+    );
 }
 
 const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
+    safeArea: { flex: 1 },
+    container: {
+        flex: 1,
+        padding: theme.spacing.md
+    },
 });
