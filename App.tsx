@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { SafeAreaView, View, StyleSheet } from 'react-native';
 import { theme } from '@/src/constants/theme';
+import HomePageCadets from "@/src/pages/cadets/HomePage";
 // import { LoadingPage } from '@/src/pages/LoadingPage';
-import { HomePageCadets } from '@/src/pages/HomePage';
 
 export default function App() {
     const [loading, setLoading] = useState(true);
