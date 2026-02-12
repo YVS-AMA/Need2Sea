@@ -1,13 +1,6 @@
 import {TouchableOpacity, Text, View} from "react-native";
 import {styles} from "@/src/constants/style";
-
-interface CadetTask {
-    id: string;
-    title: string;
-    description?: string;
-    status: string;
-    completed: boolean;
-}
+import {CadetTask} from "@/src/model/cadets/tasks";
 
 interface CadetTaskItemsProps {
     task: CadetTask;
@@ -30,7 +23,7 @@ function CadetTaskItems({ task, onPress }: CadetTaskItemsProps) {
                             style={[
                                 styles.priorityBadge
                             ]}>
-                            <Text style={styles.statusText}>
+                            <Text style={styles.priorityText}>
                                 {task.status.toUpperCase()}
                             </Text>
                         </View>

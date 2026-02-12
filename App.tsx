@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, View, StyleSheet } from 'react-native';
-import { theme } from '@/src/constants/theme';
+import { SafeAreaView, View } from 'react-native';
 import HomePageCadets from "@/src/pages/cadets/HomePage";
-// import { LoadingPage } from '@/src/pages/LoadingPage';
+import {styles} from "@/src/constants/style";
+import config from "./tamagui.config"
+import {TamaguiProvider} from "tamagui";
 
 export default function App() {
     const [loading, setLoading] = useState(true);
@@ -12,27 +13,22 @@ export default function App() {
         return () => clearTimeout(timer);
     }, []);
 
-    // if (loading) {
-    //     return (
-    //         <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.colors.background }]}>
-    //             <LoadingPage />
-    //         </SafeAreaView>
-    //     );
-    // }
+    if (loading) {
+        return (
+            <SafeAreaView>
+                {/*<LoadingPage />*/}
+            </SafeAreaView>
+        );
+    }
 
     return (
-        <SafeAreaView style={[styles.safeArea, { backgroundColor: theme.colors.background }]}>
-            <View style={styles.container}>
-                <HomePageCadets />
-            </View>
-        </SafeAreaView>
+        <TamaguiProvider config={config} defaultTheme="light">
+            <SafeAreaView>
+                <View style={styles.container}>
+                    <HomePageCadets />
+                </View>
+            </SafeAreaView>
+        </TamaguiProvider>
     );
 }
 
-const styles = StyleSheet.create({
-    safeArea: { flex: 1 },
-    container: {
-        flex: 1,
-        padding: theme.spacing.md
-    },
-});
