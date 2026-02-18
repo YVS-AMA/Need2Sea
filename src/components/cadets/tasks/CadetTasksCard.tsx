@@ -65,7 +65,7 @@ function CadetTasksCard({
             ): (
                 <YStack gap="$2">
                     {visibleTasks.map(task => (
-                        <View key={task.id} animation="quick" opacity={1}
+                        <View key={task.id} opacity={1}
                               scale={1} style={{opacity: 1 - (0.05)}}>
                             <CadetTaskItems task={task} onPress={onTaskPress}/>
                         </View>

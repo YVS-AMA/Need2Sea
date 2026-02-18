@@ -4,4 +4,5 @@ export interface CadetTask {
     description?: string;
     status: string;
     completed: boolean;
+    isFavorite?: boolean;
 }

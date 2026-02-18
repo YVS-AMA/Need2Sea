@@ -6,11 +6,13 @@ export const colors = {
     accent: '#7AB2B2',
     background: '#EBF4F6',
     white: '#FFFFFF',
-    text: {
-        primary: '#333333',
-        secondary: '#888888',
-    },
+    textPrimary: '#333333',
+    textSecondary: '#888888',
     border: '#E8E8E8',
+    success: '#10B981',
+    warning: '#F59E0B',
+    info: '#3B82F6',
+    danger: '#EF4444',
 };
 
 export const styles = StyleSheet.create({
@@ -114,7 +116,7 @@ export const styles = StyleSheet.create({
     sectionTitle: {
         fontSize: 20,
         fontWeight: 'bold',
-        color: colors.text.primary,
+        color: colors.textPrimary,
         marginBottom: 12,
     },
     activityCard: {
@@ -146,12 +148,12 @@ export const styles = StyleSheet.create({
     activityTitle: {
         fontSize: 15,
         fontWeight: '600',
-        color: colors.text.primary,
+        color: colors.textPrimary,
         marginBottom: 4,
     },
     activitySubtitle: {
         fontSize: 13,
-        color: colors.text.secondary,
+        color: colors.textSecondary,
     },
     navbarContainer: {
         position: 'absolute',

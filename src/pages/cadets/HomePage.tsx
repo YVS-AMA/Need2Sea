@@ -12,34 +12,42 @@ function HomePageCadets() {
     const [undoneTasks] = useState<CadetTask[]>([
         {
             id: '1',
-            title: 'Complete Navigation Training',
-            // priority: 'high',
-            status: 'started',
+            title: 'Complete Flight Log',
+            status: 'Started',
             completed: false,
+            isFavorite: true
         },
         {
             id: '2',
-            title: 'Safety Equipment Inspection',
-            // priority: 'medium',
-            status:'not-started',
-
+            title: 'Aerodynamics Exam',
+            description: 'Blah blah blah something cool.',
+            status: 'Undone',
             completed: false,
+            isFavorite: false
         },
         {
             id: '3',
+            title: 'Aerodynamics Blah',
+            description: 'Blah blah blah something cool.',
+            status: 'Signed',
+            completed: true,
+            isFavorite: true
+        },
+        {
+            id: '4',
             title: 'Deck Maintenance Assignment',
             // priority: 'medium',
             status:'unsigned',
 
             completed: false,
         },
-        {
-            id: '4',
-            title: 'Engine Room Familiarization',
-            // priority: 'low',
-            status: 'signed',
-            completed: false,
-        },
+        // {
+        //     id: '4',
+        //     title: 'Engine Room Familiarization',
+        //     // priority: 'low',
+        //     status: 'signed',
+        //     completed: false,
+        // },
     ]);
 
     const [doneTasks] = useState<CadetTask[]>([
