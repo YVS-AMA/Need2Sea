@@ -1,53 +1,62 @@
-import {TouchableOpacity,Text ,View} from "react-native";
+import {TouchableOpacity, Text, View, Animated} from "react-native";
 import {colors, styles} from "@/src/constants/style";
 import {Ionicons} from "@expo/vector-icons";
+import { useNavigation, useRoute } from "@react-navigation/native";
+import {useEffect, useRef} from "react";
 
-type Tab = 'home' | 'calendar' | 'tasks';
+const tabs = [
+    { name: "Calendar", icon: "calendar-outline", activeIcon: "calendar" },
+    { name: "Home", icon: "boat-outline", activeIcon: "boat" },
+    { name: "Tasks", icon: "list-outline", activeIcon: "list" },
+];
 
-interface NavbarProps {
-    activeTab?: Tab;
-    onCalendarPress?: () => void;
-    onHomePress?: () => void;
-    onTasksPress?: () => void;
-}
 
-function Navbar({
-    activeTab = 'home',
-    onCalendarPress,
-    onHomePress,
-    onTasksPress}: NavbarProps) {
+function Navbar() {
+    const navigation = useNavigation<any>();
+    const route = useRoute()
+
+    const indicatorPosition = useRef(new Animated.Value(0)).current;
+    const activeIndex = tabs.findIndex(tab => tab.name === route.name);
+
+    useEffect(() => {
+        Animated.spring(indicatorPosition, {
+            toValue: activeIndex * 100,
+            useNativeDriver: true,
+        }).start();
+    }, [activeIndex]);
+
 
     return (
         <View style={styles.navbarContainer}>
             <View style={styles.navbar}>
-                <TouchableOpacity style={styles.navButton} onPress={onCalendarPress}>
-                    <Ionicons name={activeTab === 'calendar' ? 'calendar' : 'calendar-outline'}
-                              size={26}
-                              color={activeTab === 'calendar' ? colors.secondary : colors.primary}/>
-                    <Text style={[styles.navLabel, activeTab === 'calendar' && {color: colors.secondary}]}>Calendar
-                    </Text>
-                </TouchableOpacity>
 
-                <TouchableOpacity
-                    style={styles.navButtonCenter}
-                    onPress={onHomePress}
-                >
-                    <View style={styles.centerIconContainer}>
-                        <Ionicons name="boat" size={30} color={colors.white} />
-                    </View>
-                    <Text style={styles.navLabel}>Home</Text>
-                </TouchableOpacity>
+                <Animated.View style={[
+                    styles.activeIndicator,
+                    {
+                        transform: [{ translateX: indicatorPosition }]
+                    }
+                    ]}
+                />
 
-                <TouchableOpacity
-                    style={styles.navButton}
-                    onPress={onTasksPress}>
-                    <Ionicons
-                        name={activeTab === 'tasks' ? 'list' : 'list-outline'}
-                        size={26}
-                        color={activeTab === 'tasks' ? colors.secondary : colors.primary}/>
-                    <Text style={[ styles.navLabel, activeTab === 'tasks' && { color: colors.secondary }]}>
-                    </Text>
-                </TouchableOpacity>
+                {tabs.map((tab, index) => {
+                    const isActive = route.name === tab.name;
+                    return (
+                        <TouchableOpacity
+                            key={tab.name} style={styles.navButton}
+                            onPress={() => navigation.navigate(tab.name)}
+                        >
+                            <Ionicons name={isActive ? tab.activeIcon : tab.icon} size={26}
+                                color={isActive ? colors.secondary : colors.primary}
+                            />
+                            <Text style={[ styles.navLabel,
+                                isActive && {color: colors.secondary}
+                            ]}
+                            >
+                                {tab.name}
+                            </Text>
+                        </TouchableOpacity>
+                    )
+                })}
             </View>
         </View>
     )

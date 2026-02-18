@@ -1,9 +1,13 @@
 import React, { useEffect, useState } from 'react';
-import { SafeAreaView, View } from 'react-native';
+import { NavigationContainer } from "@react-navigation/native";
 import HomePageCadets from "@/src/pages/cadets/HomePage";
 import {styles} from "@/src/constants/style";
 import config from "./tamagui.config"
-import {TamaguiProvider} from "tamagui";
+import {TamaguiProvider, View} from "tamagui";
+import {createStackNavigator} from "@react-navigation/stack";
+import {SafeAreaView} from "react-native";
+import MainStack from "@/src/navigation/MainStack";
+
 
 export default function App() {
     const [loading, setLoading] = useState(true);
@@ -14,20 +18,14 @@ export default function App() {
     }, []);
 
     if (loading) {
-        return (
-            <SafeAreaView>
-                {/*<LoadingPage />*/}
-            </SafeAreaView>
-        );
+        return null;
     }
 
     return (
         <TamaguiProvider config={config} defaultTheme="light">
-            <SafeAreaView>
-                <View style={styles.container}>
-                    <HomePageCadets />
-                </View>
-            </SafeAreaView>
+            <NavigationContainer>
+                <MainStack />
+            </NavigationContainer>
         </TamaguiProvider>
     );
 }

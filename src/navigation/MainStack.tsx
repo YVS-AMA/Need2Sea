@@ -1,0 +1,25 @@
+import {createNativeStackNavigator} from "@react-navigation/native-stack";
+import TasksPageCadets from "@/src/pages/cadets/TasksPage";
+import HomePageCadets from "@/src/pages/cadets/HomePage";
+
+export type RootStackParamList = {
+    Home: undefined;
+    Tasks: undefined;
+    Calendar: undefined;
+}
+
+const Stack = createNativeStackNavigator<RootStackParamList>();
+
+
+function MainStack() {
+    return (
+        <Stack.Navigator
+            screenOptions={{headerShown: false, animation: "slide_from_right"}}
+            initialRouteName="Home"
+        >
+            <Stack.Screen name="Home" component={HomePageCadets}/>
+            <Stack.Screen name="Tasks" component={TasksPageCadets} />
+        </Stack.Navigator>
+    )
+}
+export default MainStack;
