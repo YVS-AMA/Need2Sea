@@ -24,7 +24,7 @@ function CadetAllTaskCard({ task, onPress, onToggleFavorite }: CadetAllTaskCardP
                   backgroundColor={colors.white} borderColor={isStarted ? '#A7F3D0' : colors.border} padding="$3.5"
                   borderWidth={isStarted ? 1.5 : 1} borderRadius="$5"
                   shadowColor="rgba(0,0,0,0.08)"
-                  shadowRadius={12} shadowOffset={{ width: 0, height: 4 }} animation="bouncy"
+                  shadowRadius={12} shadowOffset={{ width: 0, height: 4 }}
             >
                 <XStack justifyContent="space-between" alignItems="center" marginBottom="$2" >
                     <XStack backgroundColor={statusConfig.bg}
@@ -100,3 +100,5 @@ function CadetAllTaskCard({ task, onPress, onToggleFavorite }: CadetAllTaskCardP
 
     )
 }
+
+export default CadetAllTaskCard;

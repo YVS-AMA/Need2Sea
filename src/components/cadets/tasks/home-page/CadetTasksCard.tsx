@@ -3,7 +3,7 @@ import { View, Text, YStack, XStack, Card} from 'tamagui';
 import {CadetTask} from "@/src/model/cadets/tasks";
 import { ChevronRight } from '@tamagui/lucide-icons';
 import {TouchableOpacity} from "react-native";
-import CadetTaskItems from "@/src/components/cadets/tasks/CadetTaskItems";
+import CadetTaskItems from "@/src/components/cadets/tasks/home-page/CadetTaskItems";
 import {stylesCadet} from "@/src/constants/cadet-task.style";
 
 
