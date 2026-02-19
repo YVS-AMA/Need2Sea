@@ -4,7 +4,7 @@ import { SafeAreaView } from "react-native-safe-area-context";
 import {styles} from "@/src/constants/style";
 import Navbar from "@/src/components/cadets/Navbar";
 import ProfileButton from "@/src/components/cadets/ProfileButton";
-import CadetTasksCard from "@/src/components/cadets/tasks/CadetTasksCard";
+import CadetTasksCard from "@/src/components/cadets/tasks/home-page/CadetTasksCard";
 import {CadetTask} from "@/src/model/cadets/tasks";
 import WelcomeCard from "@/src/components/cadets/WelcomeCard";
 import {useNavigation} from "@react-navigation/native";
