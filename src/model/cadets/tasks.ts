@@ -5,4 +5,8 @@ export interface CadetTask {
     status: string;
     completed: boolean;
     isFavorite?: boolean;
+    startDate?: Date;
 }
+
+export type TaskFilterType = 'all' | 'started' | 'finished' | 'signed' | 'undone';
+
