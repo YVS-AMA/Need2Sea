@@ -1,5 +1,6 @@
 import {colors} from "@/src/constants/style";
 import {CheckCircle2, Circle, Clock, PenTool} from "@tamagui/lucide-icons";
+import {TaskFilterType} from "@/src/model/cadets/tasks";
 
 interface StatusConfig {
     color: string;
@@ -24,6 +25,7 @@ function getStatusConfig  (status: string): StatusConfig {
             return { color: colors.textSecondary, bg: colors.border, icon: Circle, label: 'Undone',
             priority: 4};
     }
-};
+}
+
 
 export default getStatusConfig;
