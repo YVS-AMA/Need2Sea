@@ -56,10 +56,11 @@ export const styles = StyleSheet.create({
     },
     content: {
         flex: 1,
+        paddingBottom: 120,
     },
     contentContainer: {
         paddingHorizontal: 20,
-        paddingBottom: 100, // Space for navbar
+        paddingBottom: 100,
     },
     welcomeCard: {
         backgroundColor: colors.secondary,
@@ -189,6 +190,47 @@ export const styles = StyleSheet.create({
         alignItems: 'center',
         justifyContent: 'center',
         marginTop: -30,
+    },
+    wrapper: {
+        position: "absolute",
+        bottom: 25,
+        width: "100%",
+        alignItems: "center",
+    },
+    blurContainer: {
+        flexDirection: "row",
+        width: "80%",
+        borderRadius: 25,
+        overflow: "hidden",
+        paddingVertical: 12,
+        paddingHorizontal: 10,
+
+        backgroundColor: "rgba(255,255,255,0.2)",
+        borderWidth: 1,
+        borderColor: "rgba(255,255,255,0.3)",
+
+        shadowColor: "#000",
+        shadowOpacity: 0.15,
+        shadowRadius: 20,
+        shadowOffset: { width: 0, height: 10 },
+        elevation: 10,
+    },
+    tab: {
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    label: {
+        fontSize: 12,
+        marginTop: 4,
+        color: "#444",
+    },
+    indicator: {
+        position: "absolute",
+        bottom: 0,
+        height: 3,
+        backgroundColor: colors.secondary,
+        borderRadius: 2,
     },
     centerIconContainer: {
         width: 60,
