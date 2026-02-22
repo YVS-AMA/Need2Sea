@@ -90,8 +90,7 @@ function TasksPageCadets({tasks = [], onToggleFavorite, onOpenTask}: TasksPageCa
                         shadowOffset={{ width: 0, height: 2 }}
                 >
                     <XStack marginBottom="$1" alignItems="center" justifyContent="space-between">
-                       <SizableText size="$8" fontWeight="812" color={colors.primary}
-                                    letterSpacing={-1}
+                       <SizableText size="$8" fontWeight="812" color={colors.primary} letterSpacing={-1}
                        >
                            My Tasks
                        </SizableText>

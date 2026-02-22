@@ -10,7 +10,7 @@ export const colors = {
     textPrimary: '#333333',
     textSecondary: '#888888',
     border: '#E8E8E8',
-    success: '#10B981',
+    success: '#059669',
     warning: '#F59E0B',
     info: '#3B82F6',
     danger: '#EF4444',
