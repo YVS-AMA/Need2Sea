@@ -1,7 +1,6 @@
 import {TouchableOpacity, Text, View, Animated, Dimensions, Platform} from "react-native";
 import {colors, styles} from "@/src/constants/style";
 import {Ionicons} from "@expo/vector-icons";
-import {useNavigation, useNavigationState} from "@react-navigation/native";
 import {useCallback, useEffect, useRef} from "react";
 import {BlurView} from "expo-blur";
 import {RootStackParamList, TAB_ORDER} from "@/src/navigation/MainStack";
@@ -49,9 +48,9 @@ function Navbar({currentRoute}: NavbarProps) {
 
         Animated.parallel([
             Animated.spring(indicatorX, { toValue: stretchX, useNativeDriver: false,
-                speed: 30, bounciness: 0 }),
+                speed: 30, bounciness: 1 }),
             Animated.spring(indicatorW, { toValue: stretchW,  useNativeDriver: false,
-                speed: 30, bounciness: 0 }),
+                speed: 30, bounciness: 1 }),
         ]).start(() => {
             Animated.parallel([
                 Animated.spring(indicatorX, { toValue: toX, useNativeDriver: false, speed: 22, bounciness: 8 }),

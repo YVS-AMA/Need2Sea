@@ -4,6 +4,8 @@ import {colors} from "@/src/constants/style";
 import {ScrollView, XStack, YStack, Text, Button, SizableText} from "tamagui";
 import { Calendar, DateData } from 'react-native-calendars';
 import CalendarTaskCard from "@/src/components/cadets/tasks/calendar-page/CalendarTaskCard";
+import {Theme} from "@tamagui/web";
+import {Inbox} from "@tamagui/lucide-icons";
 
 
 const mockTasks: CadetTask[] = [
@@ -37,6 +39,7 @@ function CadetCalendarPage() {
     )
 
     return (
+        <Theme name="light">
         <YStack flex={1} backgroundColor={colors.background}>
             <YStack backgroundColor={colors.white} paddingTop="$6"
                     paddingBottom="$4" paddingHorizontal="$4" borderBottomColor={colors.border}
@@ -44,47 +47,60 @@ function CadetCalendarPage() {
                     shadowOffset={{ width: 0, height: 2 }}
             >
                 <XStack marginBottom="$1" alignItems="center" justifyContent="space-between">
-                    <SizableText size="$8" fontWeight="812" color={colors.primary} letterSpacing={-1}
-                    >
+                    <SizableText size="$8" fontWeight="812" color={colors.primary} letterSpacing={-1}>
                         My Tasks
                     </SizableText>
                 </XStack>
-
+                <Text fontSize={13} color={colors.textSecondary} marginBottom="$3">
+                    {tasksForSelectedDate.length} tasks scheduled
+                </Text>
             </YStack>
-            <Calendar current={selectedDate} markedDates={markedDates}
-                      onDayPress={(day: DateData) => setSelectedDate(day.dateString)}
-                      style={{ paddingBottom: 10, paddingLeft: 25, paddingRight: 25,}}
-                      theme={{backgroundColor: colors.background, calendarBackground: colors.white,
-                          textSectionTitleColor: colors.secondary, selectedDayBackgroundColor: colors.primary,
-                          selectedDayTextColor: colors.white, todayTextColor: colors.accent,
-                          dayTextColor: colors.textPrimary, arrowColor: colors.primary, monthTextColor: colors.primary,
-                          indicatorColor: colors.primary
-                      }}
-            />
-            <ScrollView p="$4">
-                <XStack jc="space-between" ai="center" mb="$4">
-                    <Text fontWeight="bold" fontSize={18} color={colors.textSecondary}>
+
+            <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 32 }} >
+                <Calendar current={selectedDate} markedDates={markedDates}
+                    onDayPress={(day: DateData) => setSelectedDate(day.dateString)}
+                    style={{ paddingBottom: 10, paddingLeft: 25, paddingRight: 25 }}
+                    theme={{ backgroundColor: colors.background, calendarBackground: colors.white,
+                        textSectionTitleColor: colors.secondary, selectedDayBackgroundColor: colors.primary,
+                        selectedDayTextColor: colors.white, todayTextColor: colors.accent,
+                        dayTextColor: colors.textPrimary, arrowColor: colors.primary, monthTextColor: colors.primary,
+                        indicatorColor: colors.primary, textDayFontWeight: '600', textMonthFontWeight: '700',
+                        textDayHeaderFontWeight: '700',
+                    }}
+                />
+
+                <XStack paddingHorizontal="$4" alignItems="center" justifyContent="space-between" marginBottom="$3"
+                        marginTop="$4"
+                >
+                    <Text fontSize={12} fontWeight="700" color={colors.textSecondary} textTransform="uppercase"
+                          letterSpacing={0.8}>
                         Tasks for {selectedDate}
                     </Text>
-                    {/*TO DO - when we have some data*/}
-                    {/*<Button size="$3" circular backgroundColor={colors.secondary} onPress={()}>} */}
-                    {/*    Add Undone*/}
-                    {/*</Button>*/}
+                    <Text fontSize={13} fontWeight="500" color={colors.textSecondary}>
+                        {tasksForSelectedDate.length} shown
+                    </Text>
                 </XStack>
-                {tasksForSelectedDate.length > 0 ? (
-                    tasksForSelectedDate.map(task => (
-                        <CalendarTaskCard key={task.id} task={task}/>
-                    ))
-                ) : (
-                    <YStack ai="center" p="$8" opacity={0.5}>
-                        <Text color={colors.textSecondary}>
-                            No tasks scheduled for this day.
-                        </Text>
-                    </YStack>
-                )}
+
+                <YStack paddingHorizontal="$4" gap="$3">
+                    {tasksForSelectedDate.length > 0 ? (
+                        tasksForSelectedDate.map(task => (
+                            <CalendarTaskCard key={task.id} task={task} />
+                        ))
+                    ) : (
+                        <YStack alignItems="center" justifyContent="center" paddingVertical="$10" gap="$2">
+                            <Inbox size={48} color={colors.accent} />
+                            <Text fontSize={16} fontWeight="700" color={colors.textSecondary} marginTop="$2">
+                                No tasks scheduled
+                            </Text>
+                            <Text fontSize={13} color={colors.accent}>
+                                Pick a different day
+                            </Text>
+                        </YStack>
+                    )}
+                </YStack>
             </ScrollView>
         </YStack>
-
+        </Theme>
     )
 }
 

@@ -115,7 +115,7 @@ function HomePageCadets() {
                 />
             </Animated.ScrollView>
 
-            <Navbar/>
+            {/*<Navbar/>*/}
         </SafeAreaView>
     );
 }
