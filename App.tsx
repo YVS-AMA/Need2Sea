@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import {View, Text, StyleSheet, Button} from 'react-native'
+import {View, Text, StyleSheet} from 'react-native'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { seedAll } from './database/seed'
 import {database} from "./database/index.native";
@@ -24,7 +24,7 @@ export default function App() {
         }
       }
 
-      setReady(true) // Always set ready, even if seeding fails
+      setReady(true)
     }
 
     init()
@@ -37,7 +37,6 @@ export default function App() {
   return (
     <View style={styles.container}>
       <Text>Open up App.tsx to start working on your app! hi guys lol</Text>
-      <Button title="Reset Seed" onPress={() => AsyncStorage.clear()} />
     </View>
   );
 }

@@ -6,7 +6,6 @@ export async function seedTasks() {
     try {
         const collection = database.collections.get('tasks')
 
-        // 1. Skip if already seeded
         const existingCount = await collection.query().fetchCount()
         if (existingCount > 0) {
             console.log(`Tasks already seeded (${existingCount} records). Skipping.`)
@@ -15,15 +14,17 @@ export async function seedTasks() {
 
         console.log('Seeding tasks…')
 
-        // 2. Load both CSV files
         const files = [
-            require('../../assets/seed-data/section_3_tasks.csv'),
-            require('../../assets/seed-data/section_7_tasks_with_compatible_ship_types.csv')
+            {
+                file: require('../../assets/seed-data/section_3_tasks.csv'), category: 'Hydrography'
+            }, {
+                file: require('../../assets/seed-data/section_7_tasks_with_compatible_ship_types.csv'), category: 'Cadet'
+            }
         ]
 
         let allRows: any[] = []
 
-        for (const file of files) {
+        for (const { file, category } of files) {
             const asset = Asset.fromModule(file)
             await asset.downloadAsync()
 
@@ -33,27 +34,24 @@ export async function seedTasks() {
             const csvText = await response.text()
 
             const rows = parseCSV(csvText)
-            allRows = allRows.concat(rows)
-        }
+            const rowsWithCategory = rows.map(r => ({ ...r, category }))
+
+            allRows = allRows.concat(rowsWithCategory) }
 
         console.log(`Parsed total ${allRows.length} task rows`)
 
-        // 3. Insert tasks
         await database.write(async () => {
             const records = allRows.map(row =>
                 collection.prepareCreate(rec => {
-                    rec.competence = Number(row.Competence)
-                    rec.skill = Number(row.Skill)
-                    rec.referenceNo = Number(row.Reference_no)
                     rec.title = row.Task
+                    rec.description = ""
+                    rec.category = row.category
+                    rec.isStarred = false
 
-                    // Section 7 only — may be undefined for section 3
                     rec.compatibleShipTypes = row.Compatible_ship_types
                         ? row.Compatible_ship_types.split(';').map(id => id.trim())
                         : []
-
                     // You can categorize based on competence/skill if needed
-                    rec.category = `competence_${row.Competence}`
 
                 })
             )

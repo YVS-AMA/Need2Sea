@@ -16,6 +16,7 @@ export default class Task extends Model {
     @field('title')       title!: string
     @field('description') description!: string
     @field('category')    category!: string
+    @field('isStarred')    isStarred!: boolean
     @date('created_at')   createdAt!: Date
     @date('updated_at')   updatedAt!: Date
 

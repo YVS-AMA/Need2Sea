@@ -1,12 +1,12 @@
 import { Database } from '@nozbe/watermelondb';
 import SQLiteAdapter from '@nozbe/watermelondb/adapters/sqlite';
 import schema from "./schema";
-import ShipType from "./models/ShipType";
-import TaskAttempt from "./models/TaskAttempt";
-import TaskAttemptMessage from "./models/TaskAttemptMessage";
-import TaskShipType from "./models/TaskShipType";
-import Task from "./models/Task";
-import Device from "./models/Device";
+import ShipType from "../models/ShipType";
+import TaskAttempt from "../models/TaskAttempt";
+import TaskAttemptMessage from "../models/TaskAttemptMessage";
+import TaskShipType from "../models/TaskShipType";
+import Task from "../models/Task";
+import Device from "../models/Device";
 
 const adapter = new SQLiteAdapter({
     schema,
