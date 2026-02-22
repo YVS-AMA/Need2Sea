@@ -1,11 +1,13 @@
 import React, {useState} from 'react';
-import {View, SafeAreaView, StatusBar, Animated} from 'react-native';
+import {View, StatusBar, Animated} from 'react-native';
+import { SafeAreaView } from "react-native-safe-area-context";
 import {styles} from "@/src/constants/style";
 import Navbar from "@/src/components/cadets/Navbar";
 import ProfileButton from "@/src/components/cadets/ProfileButton";
-import CadetTasksCard from "@/src/components/cadets/tasks/CadetTasksCard";
+import CadetTasksCard from "@/src/components/cadets/tasks/home-page/CadetTasksCard";
 import {CadetTask} from "@/src/model/cadets/tasks";
 import WelcomeCard from "@/src/components/cadets/WelcomeCard";
+import {useNavigation} from "@react-navigation/native";
 
 function HomePageCadets() {
 
@@ -40,14 +42,7 @@ function HomePageCadets() {
             status:'unsigned',
 
             completed: false,
-        },
-        // {
-        //     id: '4',
-        //     title: 'Engine Room Familiarization',
-        //     // priority: 'low',
-        //     status: 'signed',
-        //     completed: false,
-        // },
+        }
     ]);
 
     const [doneTasks] = useState<CadetTask[]>([
@@ -65,40 +60,11 @@ function HomePageCadets() {
             status:'not-started',
 
             completed: false,
-        },
-        // {
-        //     id: '3',
-        //     title: 'Deck Maintenance Assignment',
-        //     description: 'Complete assigned deck maintenance tasks',
-        //     // priority: 'medium',
-        //     status:'unsigned',
-        //
-        //     completed: false,
-        // },
-        // {
-        //     id: '4',
-        //     title: 'Engine Room Familiarization',
-        //     description: 'Tour and document engine room systems',
-        //     // priority: 'low',
-        //     status: 'signed',
-        //     completed: false,
-        // },
+        }
     ]);
 
     const handleProfilePress = () => {
         console.log('Profile pressed');
-    };
-
-    const handleCalendarPress = () => {
-        console.log('Calendar pressed');
-    };
-
-    const handleHomePress = () => {
-        console.log('Home pressed');
-    };
-
-    const handleTasksPress = () => {
-        console.log('Tasks pressed');
     };
 
     const handleSeeMoreUndone =  () => {
@@ -112,6 +78,8 @@ function HomePageCadets() {
     const handleTaskPress = (task: CadetTask) => {
         console.log('Task pressed:', task.id);
     };
+
+    const navigation = useNavigation<any>();
 
 
     return (
@@ -147,11 +115,7 @@ function HomePageCadets() {
                 />
             </Animated.ScrollView>
 
-            <Navbar
-            activeTab="home"
-            onCalendarPress={handleCalendarPress}
-            onHomePress={handleHomePress}
-            onTasksPress={handleTasksPress}/>
+            <Navbar/>
         </SafeAreaView>
     );
 }

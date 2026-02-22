@@ -1,4 +1,5 @@
-import { StyleSheet } from 'react-native';
+import {Platform, StyleSheet} from 'react-native';
+import {NAVBAR_WIDTH} from "@/src/components/cadets/Navbar";
 
 export const colors = {
     primary: '#09637E',
@@ -56,10 +57,11 @@ export const styles = StyleSheet.create({
     },
     content: {
         flex: 1,
+        paddingBottom: 120,
     },
     contentContainer: {
         paddingHorizontal: 20,
-        paddingBottom: 100, // Space for navbar
+        paddingBottom: 100,
     },
     welcomeCard: {
         backgroundColor: colors.secondary,
@@ -190,6 +192,82 @@ export const styles = StyleSheet.create({
         justifyContent: 'center',
         marginTop: -30,
     },
+    wrapper: {
+        position: "absolute",
+        bottom: 28,
+        left: 0,
+        right: 0,
+        alignItems: "center",
+        zIndex: 100,
+    },
+    navbarShadow: {
+        borderRadius: 32,
+        shadowColor: "#1E293B",
+        shadowOpacity: 0.18,
+        shadowRadius: 28,
+        shadowOffset: { width: 0, height: 12 },
+        elevation: 18,
+    },
+    blurContainer: {
+        flexDirection: "row",
+        width: NAVBAR_WIDTH,
+        borderRadius: 32,
+        overflow: "hidden",
+        paddingVertical: 10,
+        paddingHorizontal: 6,
+        position: "relative",
+        borderWidth: 0.8,
+        borderColor: "rgba(255,255,255,0.55)",
+        backgroundColor: Platform.OS === "android" ? "rgba(255,255,255,0.88)" : undefined,
+    },
+    glassTint: {
+        ...StyleSheet.absoluteFillObject,
+        backgroundColor: "rgba(248,250,252,0.35)",
+        borderRadius: 32,
+    },
+    topLine: {
+        position: "absolute",
+        top: 0,
+        left: 20,
+        right: 20,
+        height: 0.8,
+        backgroundColor: "rgba(255,255,255,0.9)",
+        borderRadius: 1,
+    },
+    pill: {
+        position: "absolute",
+        top: "18%",
+        height: "64%",
+        backgroundColor: "rgba(255,255,255,0.82)",
+        borderRadius: 20,
+        borderWidth: 0.5,
+        borderColor: "rgba(255,255,255,0.95)",
+        shadowColor: colors.secondary,
+        shadowOpacity: 0.12,
+        shadowRadius: 8,
+        shadowOffset: { width: 0, height: 2 },
+    },
+    tabButton: {
+        flex: 1,
+        alignItems: "center",
+        justifyContent: "center",
+        paddingVertical: 6,
+        minHeight: 52,
+        gap: 2,
+    },
+    label: {
+        fontSize: 10.5,
+        fontWeight: "700",
+        letterSpacing: 0.3,
+        marginTop: 1,
+    },
+    indicator: {
+        position: "absolute",
+        bottom: 0,
+        height: 3,
+        backgroundColor: colors.secondary,
+        borderRadius: 2,
+    },
     centerIconContainer: {
         width: 60,
         height: 60,
@@ -286,5 +364,12 @@ export const styles = StyleSheet.create({
         borderLeftColor: '#10b981',
         opacity: 0.7,
     },
-
+    activeIndicator: {
+        position: "absolute",
+        bottom: 0,
+        width: 100,
+        height: 4,
+        backgroundColor: colors.secondary,
+        borderRadius: 2,
+    }
 });
