@@ -16,9 +16,9 @@ export async function seedTasks() {
 
         const files = [
             {
-                file: require('../../assets/seed-data/section_3_tasks.csv'), category: 'Hydrography'
+                file: require('@/assets/seed-data/section_3_tasks.csv'), category: 'Hydrography'
             }, {
-                file: require('../../assets/seed-data/section_7_tasks_with_compatible_ship_types.csv'), category: 'Cadet'
+                file: require('@/assets/seed-data/section_7_tasks_with_compatible_ship_types.csv'), category: 'Cadet'
             }
         ]
 
@@ -33,7 +33,7 @@ export async function seedTasks() {
             const response = await fetch(asset.localUri)
             const csvText = await response.text()
 
-            const rows = parseCSV(csvText)
+            const rows = parseCSV(csvText, ",")
             const rowsWithCategory = rows.map(r => ({ ...r, category }))
 
             allRows = allRows.concat(rowsWithCategory) }

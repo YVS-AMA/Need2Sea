@@ -15,7 +15,7 @@ export async function seedShipTypes() {
 
         console.log('Seeding ship types…')
 
-        const asset = Asset.fromModule(require('../../assets/seed-data/MarineTraffic_Ship_Types.csv'))
+        const asset = Asset.fromModule(require('@/assets/seed-data/MarineTraffic_Ship_Types.csv'))
         await asset.downloadAsync()
 
         if (!asset.localUri) throw new Error('Asset failed to download — localUri is null')

@@ -40,15 +40,15 @@
         {
           "android": {
             "packagingOptions": {
-              "pickFirst": [
-                "**/libc++_shared.so"
-              ]
+              "pickFirst": ["**/libc++_shared.so"]
             }
           }
         }
       ],
       "expo-asset"
     ],
-    "assets": ["assets/seed-data/"]
+    "assets": [
+      "assets/seed-data/"
+    ]
   }
 }
