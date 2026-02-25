@@ -8,6 +8,8 @@ import MainStack from "@/src/navigation/MainStack";
 import Navbar from "@/src/components/cadets/Navbar";
 import {database} from "@/src/databaseConfig/index.native";
 import {seedAll} from "@/src/databaseConfig/seed";
+import '@tamagui/native/setup-zeego';
+import {registerRootComponent} from "expo";
 
 export default function App() {
     const [ready, setReady] = useState(false);
@@ -54,3 +56,5 @@ export default function App() {
         </TamaguiProvider>
     );
 }
+
+registerRootComponent(App);
