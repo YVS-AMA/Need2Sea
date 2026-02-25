@@ -1,18 +1,29 @@
 module.exports = function (api) {
     api.cache(true);
-
-    const plugins = [];
-
-    // Tamagui plugin (if TAMAGUI_TARGET is set)
-    if (process.env.TAMAGUI_TARGET) {
-        plugins.push('@tamagui/babel-plugin');
-    }
-
-    // Reanimated MUST be last
-    plugins.push('react-native-reanimated/plugin');
-
     return {
-        presets: ['babel-preset-expo'],
-        plugins,
+        presets: [
+            [
+                'babel-preset-expo',
+                {
+                    jsxRuntime: 'automatic',
+                    flow: false,
+                    typescript: {
+                        allowDeclareFields: true,
+                    },
+                },
+            ],
+        ],
+        plugins: [
+            [
+                '@tamagui/babel-plugin',
+                {
+                    components: ['tamagui'],
+                    config: './tamagui.config.ts',
+                    logTimings: true,
+                },
+            ],
+            ['transform-inline-environment-variables'],
+            ['@babel/plugin-proposal-decorators', { legacy: true }],
+        ],
     };
 };
