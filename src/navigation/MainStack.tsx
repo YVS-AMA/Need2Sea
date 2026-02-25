@@ -1,8 +1,6 @@
 import {createNativeStackNavigator} from "@react-navigation/native-stack";
 import HomePageCadets from "@/src/pages/cadets/HomePage";
 import TasksPageCadets from "@/src/pages/cadets/TasksPage";
-import {View} from "tamagui";
-import Navbar from "@/src/components/cadets/Navbar";
 
 export type RootStackParamList = {
     Home: undefined;
