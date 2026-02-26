@@ -1,8 +1,9 @@
 import {colors} from "@/src/constants/style";
 import {CadetTask} from "@/src/model/cadets/tasks";
-import {CheckCircle2, Clock, PenTool, Circle, Star} from "@tamagui/lucide-icons";
+import {CheckCircle2, Star} from "@tamagui/lucide-icons";
 import {Theme} from "@tamagui/web";
 import {Card, XStack, YStack, Text, SizableText, Button} from "tamagui";
+import getStatusConfig from "@/src/utils/tasks-status";
 
 interface CadetTaskItemsProps {
     task: CadetTask;
@@ -10,20 +11,7 @@ interface CadetTaskItemsProps {
     onToggleFavorite?: (id: string) => void;
 }
 
-const getStatusConfig = (status: string) => {
-    const s = status?.toLowerCase();
-    switch (s) {
-        case 'finished':
-            return { color: colors.warning, bg: '#FEF3C7', icon: CheckCircle2, label: 'Waiting for Approval' };
-        case 'started':
-            return { color: colors.success, bg: '#D1FAE5', icon: Clock, label: 'Started' };
-        case 'signed':
-            return { color: colors.info, bg: '#DBEAFE', icon: PenTool, label: 'Signed' };
-        case 'undone':
-        default:
-            return { color: colors.textSecondary, bg: colors.border, icon: Circle, label: 'Undone' };
-    }
-};
+
 
 function CadetTaskItems({ task, onPress, onToggleFavorite }: CadetTaskItemsProps) {
     const statusConfig = getStatusConfig(task.status);

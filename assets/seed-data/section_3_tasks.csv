@@ -1,0 +1,312 @@
+Competence,Skill,Reference_no,Task
+2,1,1,Set up a system for hydrographic use
+2,1,2,Install a new component on a system
+2,2,1,Operate a text processor program
+2,2,2,Operate a spreadsheet program
+2,2,3,Operate a database program
+2,2,4,Set up a spreadsheet for surface calculations
+2,2,5,Set up a spreadsheet for volume calculations
+2,2,6,Operate a GIS program
+2,3,1,Write an Excel routine to sort data
+2,3,2,Prepare an Excel routine for data conversion
+2,4,1,Set up of basic network (LAN) on board a vessel
+2,4,2,Set up of a basic network (LAN) in an office
+2,4,3,Connect different components to a survey computer
+2,5,1,"Operate and describe in a report a data management system (architecture, functions, operations and outcome)"
+2,5,2,Use a database system to compare different types of geospatial data
+4,1,1,Make a study of the erosion of the coastline
+4,2,1,Describe the changement in the riverbed due to erosion
+4,2,2,Calculate the amount of sediment in a river
+4,2,3,Describe the surficial sediment of your study area
+4,2,4,By comparing surveys predict area's which should be maintenance dredged
+5,1,1,Explain the different types of lateral marks
+5,1,2,Explain the different types of cardinal marks
+5,1,3,Prepare AIS equipment prior sailing
+5,1,4,Interpret the information received by AIS
+5,2,1,Prepare a NAVTEX system prior sailing
+5,2,2,Practice different communication systems on a simulator
+5,2,3,Use VHF channels during navigation on a simulator
+5,2,4,Use VHF channels during sailing
+5,3,1,"Prepare a voyage on a nautical chart using all relevant information (charts, symbols, list of lights etc.)"
+5,3,2,"Make a report for entering/leaving a port by using pilot books, admiralty list of radio signals, etc."
+5,3,3,Detect and report the difference between a raster and a vector chart
+5,3,4,Determine the importance of the possibilities of a vector chart
+5,3,5,Make a cross reference table of the standards of the different types of electronic charts
+5,3,6,Participate under supervision in the production of an electronic chart
+5,3,7,Determine the zone of confidence of the surveyed area
+5,4,1,Use sailing Directions and ship's routing information in voyage planning and during sailing
+5,4,2,Use the List of Lights and Fog Signals
+5,4,3,"Use Tide Tables, Tidal Stream and Current Atlases during voyage"
+5,5,1,Determine deviation of a magnetic compass and apply magnetic variation and deviation
+5,5,2,Determine the best location of a magnetic compass on board and determine the installations on board that can affect the compass
+5,5,3,Use the pelorus in positioning
+5,5,4,Determine marine gyro compass errors and apply in navigation
+5,5,5,Determine safe distance of electronic equipment to the magnetic compass
+5,6,1,Prepare a fire drill
+5,6,2,"Complete a monsterrol (fire, abandon ship, emergency)"
+5,6,3,Locate medical and first aid equipment – indicate on a ship's plan
+5,6,4,"Locate firefighting equipment: alarm, activating points, alarm bells, extinguishers, hydrants, fire axes and hoses – indicate on a ship's plan"
+5,6,5,"Locate: Rocket line throwing apparatus; Distress rockets, flares and other pyrotechnics; Breathing apparatus and firefighters outfit etc. – indicate on a ship's plan"
+5,6,6,Locate and describe the operation of emergency deck stop mechanism for main engines including other emergency stop valves in a report
+5,6,7,"Locate CO2 or halon bottle room, and control valves for smothering apparatus on a ship's plan"
+5,6,8,Test an emergency pump
+5,7,1,Participate in a fire drill and lifeboat drill for abandoning in ship at sea
+5,7,2,Participate in extinguishing a fire
+5,7,3,Make a cable diagram for connection of the different survey instruments
+5,7,4,Secure deck-equipment in an all-weather storage
+5,7,5,Safe working practice with high voltage equipment
+5,7,6,Using personal protective clothing
+5,7,7,Set up a risk analyses for dangerous jobs
+5,8,1,"Make different knots for maritime use (overhand, sailor square, figure eight, double sheet bend, timber hitch, sheet bend, clove hitch, chain hitch, bowline, slippery hitch, bowline in bight, two half hitches)"
+5,8,2,Share in a block and a tackle
+5,8,3,Secure deck equipment prior sailing
+5,8,4,Use knots and hitches in a proper way on board
+5,8,5,Select the proper rope for certain tasks
+5,8,6,"Participate in opening, closing and securing hatches"
+5,8,7,Participate in mooring and unmooring a vessel fore or aft
+5,8,8,Participate in cargo handling by cranes or derricks
+5,9,1,Assisted in launching/recovering of instruments over the side
+5,9,2,Assisted in launching/recovering of instruments through a moonpole
+5,9,3,Ship manoeuvring during launching/recovering of instruments
+5,9,4,Ship manoeuvring when towing instruments
+5,9,5,Participate in a dynamic positioning (simulator) action
+5,10,1,Participate in anchoring operations of a vessel
+5,10,2,Determine a safe anchoring place on the chart taking into account the vicinity of other vessels
+5,10,3,Go at anchor using multiple anchors and adjust position
+5,10,4,Assist in the rigging of an anchor at a small boat
+5,11,1,Preparing of seabed instruments
+5,11,2,Deploying seabed instruments
+5,11,3,Recovering of seabed instruments
+6,1,1,Execute registration of temperature and pressure
+6,1,2,Retrieve weather maps
+6,1,3,Record sky and sea state as per international standards
+6,1,4,"Retrieve wave height data and demonstrate understanding of mean, significant and 90th percentile wave heights"
+6,2,1,Determine true wind and apparent wind direction and speed
+6,2,2,Determination of low pressure zone from wind direction
+6,3,1,Make a short range weather forecast based on weather maps and observations
+6,3,2,Consult a weather forecast and decide if weather conditions are suitable for survey operations
+6,3,3,Consult a weather forecast and predict suitable area's to survey for different weather conditions
+1,1,1,Identify types of transducers and beam characteristics
+1,1,2,"Calculate sound speed from measurements of temperature, pressure and salinity"
+1,1,3,Create a sound profile of the water column using appropriate software (indicate software on the working sheet)
+1,1,4,Use the echosounder and apply corrections (mention type of instrument)
+1,1,5,Gather information about the seafloor and interpret the effects
+1,1,6,"Operate transponders, pingers, acoustic releases and sound speed meters. Make a report mentioning product identification and findings"
+1,1,7,Identify the sources of noise in the environment and use this information in your measurements
+1,1,8,Set up a system using acoustic waves
+1,2,1,"Verify the mounting of transducers (hull, towed, over the side and boom)"
+1,2,2,List the transducer characteristics that affect beam width
+1,2,3,Install and prepare a single beam echosounder
+1,2,4,"Check appropriate range, scale, and pulse repetition rate for each application you execute"
+1,2,5,Select the single beam frequency in response to the nature of the river bed
+1,2,6,Explain why only singlebeam echo sounders are used in certain areas
+1,2,7,Calibrate an echo sounder
+1,2,8,Apply sounding reduction
+1,2,9,Calculate the uncertainty in soundings due to errors
+1,2,10,Explain the importance of regular sound velocity profiles and how it will impact your survey over time
+1,2,11,"Set up, deploy and operate a side scan sonar"
+1,2,12,Process side scan sonar data
+1,2,13,Determine height and size of obstructions from sonar records. Report these obstructions
+1,2,14,Calibrated a side scan sonar
+1,3,1,Make a relationship between the characteristics of the beams and the transducer settings
+1,3,2,Determine correct beam settings in relationship to seafloor coverage
+1,3,3,Explain the Mills Cross technique
+1,3,4,Identify basic seafloor characteristics from backscatter
+1,3,5,Study and explain water column data
+1,3,6,Predict the nominal sounding density on the seafloor
+1,3,7,Determine the correct settings for a full seafloor converge
+1,3,8,Identify the uncertainty in sensor locations
+1,3,9,Locate different possible transducer positions when mounting a multi beam system
+1,3,10,"Identify the possibilities, coverage and accuracy of the used instrument"
+1,3,11,Differentiate between errors sources in phase and amplitude detection modes
+1,3,12,Identify sources of range and angle uncertainty depending on acoustic parameter configuration
+1,3,13,Describe the reference surface used
+1,3,14,Identify problems or artefacts in on-line data due to inappropriate configuration or changing environmental parameters
+1,3,15,Tune acoustic parameters for optimal performance
+1,3,16,Apply quality control procedures do data acquisition and on-line processing
+1,4,1,Define the danger in the tendency to put too much trust in computer-based systems and believe whatever is on the display
+1,4,2,"Understand the need to cross-check ECDIS information by all other means available, especially by visual means and use of the radar"
+1,4,3,Understand the difference between primary position and secondary position source and how it is activated
+1,4,4,Understand the process for updating base charts and the display of update history
+2,1,1,Interpret airborne data and techniques
+2,1,2,Check the possibility of airborne LiDAR due to topographic and bathymetric restrictions
+2,2,1,Define high and low water levels from airborne LiDAR data
+2,2,2,Construct a 3D model based on airborne LiDAR data
+2,3,1,Interpret shore-based LiDAR data
+2,3,2,Use different shore-based LiDAR techniques
+2,3,3,Construct a 3D model based on terrestrial LiDAR data
+2,4,1,Measure a Secchi Depth and list the affecting environmental factors
+2,4,2,Study the possibility for different remote sensing techniques for a certain region
+2,5,1,Interpret satellite information
+2,5,2,Determine shoreline based on aerial photographs
+2,5,3,Determine shoreline based on satellite images
+2,5,4,Determine historical evolution of the shoreline
+3,1,1,Explain the origins of tides
+3,1,2,Explain the morphological influence on tides
+3,1,3,Locate amphidromic points for a region
+3,1,4,Determine the regional tidal characteristics
+3,1,5,Make the difference between a diurnal and semi-diurnal tide
+3,1,6,Determine the harmonic constants for a region
+3,2,1,Compute tidal predictions using numerical models
+3,2,2,Participate in the production of co-tidal and co-range charts
+3,2,3,Produce tide tables
+3,2,4,Determine tidal currents
+3,3,1,Determine non-tidal variations in the water level
+3,3,2,Determine the effect of the atmospheric pressure on the water level
+3,4,1,Install or participate in installing water level gauges and poles and make them operational
+3,4,2,Daily check of tidal gauge and record tides
+3,4,3,Derive principal tidal characteristics from water level measurements
+3,4,4,Install a chain of tide gauges to measure the tides on a river
+3,5,1,"Establish different reference water levels from tidal observations (e.g. LAT, LLWS, HAT, MSL)"
+3,5,2,Establish the tidal pattern in a river
+3,6,1,Establish the accuracy of the result of the tidal measurements
+3,7,1,Apply tidal correction to soundings to produce sounding depths related to (local) chart datum
+3,7,2,Apply survey vessel characteristics to correct the measurements
+3,7,3,Establish a vertical sounding datum
+3,7,4,Establish a mean water level in a lake
+3,8,1,Use and correct GNSS data to obtain water heights
+3,9,1,Establish the current pattern in a river
+3,9,2,Explain why certain areas are surveyed only at specific tidal moments
+3,9,3,Explain how the tidal streams and wind can impact your survey
+3,10,1,Measure tidal water flows – use different techniques
+3,10,2,Derive principal tidal characteristics from water flow measurements
+4,1,1,Define different ellipsoid models
+4,1,2,Make a conversion between ellipsoidal models
+4,2,1,Set up a transformation between coordinate systems
+4,2,2,Define different vertical models
+4,3,1,Transform between geographic and grid coordinates
+4,3,2,"Compute, converge, scale factors and arc the chord corrections, using appropriate software. Give details of the software"
+4,3,3,Transform altitude/depth data from satellite based positions to geoid based reference systems
+4,4,1,Calculate forward and inverse computations on the ellipsoid using appropriate software. Give details of the software
+4,5,1,Constuction a mid-latitude map
+4,5,2,Define different chart projections
+4,5,3,Choose the most appropriate chart projections
+4,5,4,Analyse the properties and distortions in the used maps
+4,6,1,Apply and analyse filtering and cleaning functions using appropriate software for static survey measurements. Give details of the software
+4,6,2,Apply and analyse filtering and cleaning functions using appropriate software for dynamic survey measurements. Give details of the software
+4,6,3,"Establish, mark, control, and create a new hydrographic control station point by using all relevant instruments (sextant, theodolite, DGPS, ...)"
+4,7,1,Define the satellite observables and calculate satellite coverage and availability
+4,8,1,Specify and plan horizontal control surveys
+4,8,2,Specify appropriate instruments – make a list and indicate their use
+4,8,3,Operate distance measurement instruments
+4,8,4,Operate electromagnetic positioning systems
+4,9,1,Transform an historical survey to modern standards (geometric and semantic issues)
+4,10,1,Evaluate the errors of the instruments
+4,10,2,Make a checklist for sources and magnitudes of errors for each instrument and/or system
+4,10,3,Calibrate the instruments
+4,11,1,Convert height measurements to ellipsoidal heights
+4,12,1,Determine the difference between gravity-related and ellipsoidal heights measurements – make a drawing indicating both levels and the difference between both
+4,12,2,Determine for the survey the differences between the various vertical datums
+4,12,3,"Compute elevations/depth from observed data, both ellipsoidal and related to a gravity-related reference level (e.g. geoid, ...)"
+4,12,4,"Apply corrections for curvature, refraction and heave"
+4,13,1,Set up an acoustic system using a long base line system
+4,13,2,Set up an acoustic system using a short base line system
+4,13,3,Set up an acoustic system using an ultra short base line system
+4,14,1,Define the difference between the different acoustic positioning system
+4,14,2,"Use the systems for the positioning of ROV, AUV vessels"
+4,14,3,Use the system in combination with a side scan sonar and magnetometer survey
+4,14,4,Participate in the calibration and verification of an USBL system
+4,15,1,Use an IMU system for determination of the North direction
+4,15,2,Use an IMU system for heave compensation
+4,16,1,Integrate satellite and terrestrial observations in a 3D geodetic system using appropriate software. Give software possibilities
+4,16,2,Perform a set up of an INS
+4,17,1,Define the errors in the position for the used system
+4,17,2,Follow the errors in the position during a survey in absolute and relative position
+5,1,1,Select soundings and features for a nautical chart survey
+5,1,2,"Compare, interpret and apply hydrographic instructions and tenders associated with survey specifications"
+5,2,1,Identify the different phases and terminology associated with types of survey operations
+5,3,1,Collect hydrographic data manually and digitally
+5,3,2,Perform manual and automatic plotting
+5,3,3,Use vector and raster digitizing and plotting systems
+5,3,4,Use applications for 3D modelling and visualisation
+5,3,5,Distinguish the roles and responsibilities of individuals within a survey team
+5,3,6,Undertake a patch test
+5,4,1,Carry out digital data transfer
+5,4,2,Organise a data link between the survey infrastructure component and a survey system
+5,5,1,Operate integrated navigation systems and data logging systems
+5,5,2,Execute on-line data sampling
+5,5,3,Install and calibrate the different sensors of a survey system
+5,6,1,Identify and apply the various data logging rates
+5,6,2,Use gating and filtering parameters
+5,6,3,Establish reference points for an easy daily depth check
+5,6,4,Establish reference points for an easy daily heading check
+5,6,5,Provide reference points for an easy daily position check
+5,7,1,Make a survey planning for a multibeam vessel
+5,7,2,Make a survey planning for a single beam vessel
+5,7,3,Make a survey planning for a ROV
+5,8,1,Know the importance of a good line keeping for the quality of a survey
+5,8,2,Correct a survey in post processing for errors in line keeping
+5,9,1,Plan orientation measurements
+5,9,2,Use heading sensors for orientation and report
+5,9,3,Execute the input of alphanumeric data
+5,9,4,Execute raster scanning
+5,9,5,Execute vector digitalisation
+5,9,6,Use GNSS-based survey techniques to delineate coastline and attached cultural features
+5,9,7,Use ground survey techniques to delineate coastline and attached cultural features
+5,9,8,Create a coastline map with aerial photographs
+5,9,9,Use ground photography for the depiction of coastline and topography
+5,9,10,Make the relation between tidal datums and chartered shorelines
+5,9,11,"From obtained data, issue hydrographic data for navigational publications and messages"
+5,9,12,Produce a chart with contour lines based on a hydrographic survey
+5,9,13,Build a 3D model based on a hydrographic survey
+5,9,14,Compute the volume between a bathymetric model and a design model (e.g. a horizontal ref. level)
+5,9,15,Compute the volume between two bathymetric models
+5,10,1,Do a quality control of the survey data
+5,10,2,Evaluate the accuracy of a volume computation
+5,10,3,Perform daily QA checks prior to survey
+5,11,1,Apply approximation and estimation procedures to survey measurements
+5,11,2,Use of DBMS
+5,11,3,Use of GIS and EC
+5,11,4,Use of DEM
+5,12,1,Explain the different geographical models for 2D
+5,12,2,Explain the different geographical models for 3D
+5,12,3,"Use file types that support the exchange of hydrographic data to transfer data between acquisition, database and GIS environments"
+5,12,4,Describe the concepts of Spatial Data Infrastructures (SDI)
+5,13,1,Explain the concept and use of Geographical Information Systems (GIS) within the marine environments
+5,13,2,Create a GIS project using marine spatial data
+5,13,3,"Merge and mash up data sets of different origin by applying datum and projection transformations (including datum, projection, transformation, ...)"
+5,14,1,Configure elements of a viewing package to lay up in a GIS visualisation of marine/hydrographic data
+5,15,1,Describe hydrographic deliverables and produce paper products as well as digital products in accordance with specifications and standards
+5,15,2,Prepare a report on a hydrographic survey
+5,16,1,Being able to describe a situation during your practice touching up on the legal responsibilities of the hydrographer
+5,16,2,Describe a hypothetical situation or a situation you encountered during practice touching upon some aspect(s) of the Law of the Sea
+5,16,3,Describe how a specific delimitation has been achieved or in what respect the delimitation of a certain maritime zone has influenced a hydrographical activity during your practice
+6,1,1,"Configure the data collection and recording software for sensors and select sampling rates, gating and filtering settings"
+6,1,2,Describe the process of on-line data validation and selection
+6,2,1,Demonstrate that the data meets survey requirements through on-line monitoring of display and visualization tools
+6,2,2,Use monitoring software to detect possible biases and errors in the data
+6,3,1,Create the required data types that will be part of standard exchange formats
+6,3,2,"Configure systems for secure storage, transfer and back-up of survey data"
+6,4,1,Apply data cleaning techniques using appropriate software
+6,4,2,"Distinguish between noise, outliers & real features"
+6,4,3,Determine errors in data which could have been avoided during the survey and explain how to prevent those errors
+6,5,1,Assess the total propagated uncertainty of survey data relative to the survey specification
+6,5,2,"Apply procedures used to assess, accept and reject data"
+6,6,1,Apply spatial data processing methods to create digital terrain models or gridded surfaces and contouring
+6,6,2,Apply estimation procedures to survey measurements and volume computations
+6,7,1,Explain the different geographical models for 2D
+6,7,2,Explain the different geographical models for 3D
+6,7,3,"Use file types that support the exchange of hydrographic data to transfer data between acquisition, database and GIS environments"
+6,7,4,Describe the concepts of Spatial Data Infrastructures (SDI)
+6,8,1,Explain the concept and use of Geographical Information Systems (GIS) within the marine environments
+6,8,2,Create a GIS project using marine spatial data
+6,8,3,"Merge and mash up data sets of different origin by applying datum and projection transformations (including datum, projection, transformation, ...)"
+6,9,1,Configure elements of a viewing package to lay up in a GIS visualisation of marine/hydrographic data
+6,10,1,Describe hydrographic deliverables and produce paper products as well as digital products in accordance with specifications and standards
+6,10,2,Prepare a report on a hydrographic survey
+7,1,1,Create a sound profile of the water column using appropriate software (indicate software on the working sheet)
+7,1,2,Calculate sound speed from measurements of temperature
+7,1,3,"Identify from soundings the properties of the sea water (salinity, conductivity, temperature, pressure, density and colour)"
+7,2,1,Describe the methods for measuring common oceanographic parameters
+7,3,1,Identify wave parameters from observations
+7,3,2,Outline wave generation processes and discuss mitigation tactics against the impact of waves in planning survey operations
+7,3,3,Explain how the size and type of ship can influence the quality of a survey depending on the wave parameters
+7,4,1,Participate in a site investigation
+7,4,2,Explain the objectives of seabed sampling detailing sampling equipment and how samples are stored and analysed
+7,5,1,Participate in a magnetometry survey
+7,5,2,Describe Earth's magnetic field and explain the use of magnetometers and the objectives of magnetic surveys
+7,6,1,Participate in a seismic survey
+7,6,2,Explain the objectives of seismic surveys and the equipment used to conduct such surveys
+7,6,3,Participate in the generation of a sub bottom profile
+7,7,1,Apply the applications of environmental impact studies in the surveys
+7,7,2,Describe appropriate procedures and limitations for use of surveying equipment in compliance with environmental laws and marine protected area regulations
