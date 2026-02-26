@@ -2,29 +2,30 @@ import {createNativeStackNavigator} from "@react-navigation/native-stack";
 import HomePageCadets from "@/src/pages/cadets/HomePage";
 import TasksPageCadets from "@/src/pages/cadets/TasksPage";
 import CadetCalendarPage from "@/src/pages/cadets/CalendarPage";
+import {useDirection} from "@/src/navigation/NavigationDirection";
 
 export type RootStackParamList = {
     Home: undefined;
     Tasks: undefined;
-    Calendar: undefined;
+    Settings: undefined;
 }
-
-export const TAB_ORDER: (keyof RootStackParamList)[] = ["Calendar", "Home", "Tasks"];
+export const TAB_ORDER: (keyof RootStackParamList)[] = ["Settings", "Home", "Tasks"];
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 function MainStack() {
+    const { direction } = useDirection();
     return (
         <Stack.Navigator
             screenOptions={{
                 headerShown: false,
                 gestureEnabled: true,
                 gestureDirection: "horizontal",
-                animation: "slide_from_right",
+                animation: direction
             }}
             initialRouteName="Home"
         >
-            <Stack.Screen name="Calendar" component={CadetCalendarPage}/>
+            <Stack.Screen name="Settings" component={CadetCalendarPage}/>
             <Stack.Screen name="Home" component={HomePageCadets} />
             <Stack.Screen name="Tasks" component={TasksPageCadets} />
         </Stack.Navigator>
