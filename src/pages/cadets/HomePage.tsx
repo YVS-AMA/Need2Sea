@@ -1,13 +1,11 @@
 import React, {useState} from 'react';
 import {View, StatusBar, Animated} from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
-import {styles} from "@/src/constants/style";
-import Navbar from "@/src/components/cadets/Navbar";
 import ProfileButton from "@/src/components/cadets/ProfileButton";
 import CadetTasksCard from "@/src/components/cadets/tasks/home-page/CadetTasksCard";
 import {CadetTask} from "@/src/model/cadets/tasks";
 import WelcomeCard from "@/src/components/cadets/WelcomeCard";
-import {useNavigation} from "@react-navigation/native";
+import {globalStyles} from "@/src/constants/style";
 
 function HomePageCadets() {
 
@@ -79,20 +77,19 @@ function HomePageCadets() {
         console.log('Task pressed:', task.id);
     };
 
-    const navigation = useNavigation<any>();
 
 
     return (
-        <SafeAreaView style={styles.container}>
+        <SafeAreaView >
             <StatusBar barStyle="dark-content" />
 
-            <View style={styles.header}>
+            <View style={globalStyles.header}>
                 <ProfileButton name="Aletincy Popnova" onPress={handleProfilePress} />
             </View>
 
             <Animated.ScrollView
-                style={styles.content}
-                contentContainerStyle={styles.contentContainer}
+                style={globalStyles.scrollContent}
+                // contentContainerStyle={globalStyles.emptyContainer}
                 showsVerticalScrollIndicator={false}>
                 <WelcomeCard userName="Aletincy" subtitle="Ready for the sea" />
 
@@ -115,7 +112,6 @@ function HomePageCadets() {
                 />
             </Animated.ScrollView>
 
-            <Navbar/>
         </SafeAreaView>
     );
 }

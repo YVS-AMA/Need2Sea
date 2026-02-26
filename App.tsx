@@ -11,6 +11,7 @@ import {seedAll} from "@/src/databaseConfig/seed";
 import '@tamagui/native/setup-zeego';
 import {registerRootComponent} from "expo";
 
+
 export default function App() {
     const [ready, setReady] = useState(false);
     const [currentRoute, setCurrentRoute] = useState<string>("Home");
