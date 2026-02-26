@@ -37,8 +37,9 @@ function ButtonsTile({ item, index, onPress}: {
         <Animated.View
             style={[tileStyles.wrapper,
                 {
-                    width: isWide ? '100%' : CARD_W,
-                    height: isWide ? 110 : height, opacity,
+
+                    width: CARD_W,
+                    height: height,
                     transform:  [{ scale }, { translateY }],
                 },
             ]}
@@ -53,14 +54,11 @@ function ButtonsTile({ item, index, onPress}: {
                 <View style={[tileStyles.circle, { backgroundColor: item.accent + '22' }]} />
 
                 <View style={[tileStyles.iconBox, { backgroundColor: item.color }]}>
-                    <Ionicons name={item.icon as any} size={isWide ? 26 : 24} color="#fff" />
+                    <Ionicons name={item.icon as any} size={24} color="#fff" />
                 </View>
 
                 <Text style={[tileStyles.label, { color: item.color }]}>{item.label}</Text>
 
-                <View style={[tileStyles.arrow, { backgroundColor: item.color + '18' }]}>
-                    <Ionicons name="arrow-forward" size={13} color={item.color} />
-                </View>
             </TouchableOpacity>
         </Animated.View>
     );
