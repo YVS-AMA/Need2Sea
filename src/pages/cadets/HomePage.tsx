@@ -7,7 +7,6 @@ import ProfileButton from "@/src/components/cadets/ProfileButton";
 import CadetTasksCard from "@/src/components/cadets/tasks/home-page/CadetTasksCard";
 import {CadetTask} from "@/src/model/cadets/tasks";
 import WelcomeCard from "@/src/components/cadets/WelcomeCard";
-import {useNavigation} from "@react-navigation/native";
 
 function HomePageCadets() {
 
@@ -79,9 +78,6 @@ function HomePageCadets() {
         console.log('Task pressed:', task.id);
     };
 
-    const navigation = useNavigation<any>();
-
-
     return (
         <SafeAreaView style={styles.container}>
             <StatusBar barStyle="dark-content" />
@@ -115,7 +111,7 @@ function HomePageCadets() {
                 />
             </Animated.ScrollView>
 
-            <Navbar/>
+            <Navbar currentRoute="Home"/>
         </SafeAreaView>
     );
 }

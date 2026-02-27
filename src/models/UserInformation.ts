@@ -3,14 +3,18 @@ import { Query } from '@nozbe/watermelondb'
 import type TaskAttemptMessage from './TaskAttemptMessage'
 import {children, date, field} from "@nozbe/watermelondb/decorators";
 
-export default class Device extends Model {
-    static table = 'devices'
+export default class UserInformation extends Model {
+    static table = 'user_informations'
 
     static associations = {
         task_attempt_messages: { type: 'has_many' as const, foreignKey: 'device_id' },
     }
 
     @field('student_name') studentName!: string
+    @field('address') address!: string
+    @date('birthdate') birthdate!: Date
+    @field('seafarers_book_nr') seafarersBookNr!: string
+    @field('profile_photo_uri') profilePhotoUri!: string
     @date('created_at')    createdAt!: Date
     @date('updated_at')    updatedAt!: Date
 

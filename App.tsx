@@ -10,6 +10,7 @@ import {database} from "@/src/databaseConfig/index.native";
 import {seedAll} from "@/src/databaseConfig/seed";
 import '@tamagui/native/setup-zeego';
 import {registerRootComponent} from "expo";
+import {DatabaseProvider} from "@nozbe/watermelondb/react";
 
 export default function App() {
     const [ready, setReady] = useState(false);
@@ -41,6 +42,7 @@ export default function App() {
 
     return (
         <TamaguiProvider config={config} defaultTheme="light">
+            <DatabaseProvider database={database}>
             <NavigationContainer
                 ref={navigationRef}
                 onStateChange={() => {
@@ -53,6 +55,7 @@ export default function App() {
                     <Navbar currentRoute={currentRoute} />
                 </View>
             </NavigationContainer>
+            </DatabaseProvider>
         </TamaguiProvider>
     );
 }
