@@ -4,61 +4,59 @@ import {Animated, Dimensions, TouchableOpacity} from "react-native";
 import {View, Text} from "tamagui";
 import {Ionicons} from "@expo/vector-icons";
 
-const {width} = Dimensions.get('window');
-const CARD_GAP = 14;
-const H_PAD   = 20;
-const CARD_W  = (width - H_PAD * 2 - CARD_GAP) / 2;
-
-
 function ButtonsTile({ item, index, onPress}: {
     item: typeof TILES[number],
     index: number,
     onPress: (key: string) => void}) {
 
-    const scale = useRef(new Animated.Value(1)).current;
+    const scale = useRef(new Animated.Value(0.96)).current;
     const opacity = useRef(new Animated.Value(0)).current;
-    const translateY = useRef(new Animated.Value(24)).current;
+    const translateY = useRef(new Animated.Value(30)).current;
 
     useEffect(() => {
         Animated.parallel([
-            Animated.timing(opacity, { toValue: 1, duration: 380, delay: index * 70, useNativeDriver: true}),
-            Animated.spring(translateY, { toValue: 0, speed: 14, bounciness: 6, delay: index * 70,
-                useNativeDriver: true }),
-        ]).start();
+            Animated.timing(opacity, {toValue: 1, duration: 420, delay: index * 80, useNativeDriver: true}),
+            Animated.spring(translateY, { toValue: 0, speed: 12, bounciness: 6, delay: index * 80,
+                useNativeDriver: true}),
+            Animated.spring(scale, {toValue: 1,speed: 12, bounciness: 6, delay: index * 80, useNativeDriver: true })])
+            .start()
     }, []);
 
-    const onPressIn  = () => Animated.spring(scale, { toValue: 0.94, useNativeDriver: true, speed: 30, bounciness: 4 }).start();
-    const onPressOut = () => Animated.spring(scale, { toValue: 1, useNativeDriver: true, speed: 20, bounciness: 8 }).start();
-
-    const isWide = item.key === 'steering';
-    const height = item.key === 'tasks' ? CARD_W * 1.55 : CARD_W * 0.95;
+    const onPressIn = () => {
+        Animated.spring(scale, {toValue: 0.94, useNativeDriver: true, speed: 30, bounciness: 2,}).start();
+    };
+    const onPressOut = () => {
+        Animated.spring(scale, { toValue: 1, useNativeDriver: true, speed: 20, bounciness: 6}).start();
+    };
 
     return (
         <Animated.View
-            style={[tileStyles.wrapper,
+            style={[
                 {
-
-                    width: CARD_W,
-                    height: height,
-                    transform:  [{ scale }, { translateY }],
+                    opacity,
+                    transform: [{ scale }, { translateY }],
+                    flex: 1
                 },
             ]}
         >
             <TouchableOpacity
                 style={[tileStyles.card, { backgroundColor: item.light }]}
-                activeOpacity={1}
-                onPress={() => onPress(item.key)}
-                onPressIn={onPressIn}
-                onPressOut={onPressOut}
+                activeOpacity={0.95} onPress={() => onPress(item.key)}
+                onPressIn={onPressIn} onPressOut={onPressOut}
             >
-                <View style={[tileStyles.circle, { backgroundColor: item.accent + '22' }]} />
-
+                <View style={[tileStyles.glow, { backgroundColor: item.accent }]} />
                 <View style={[tileStyles.iconBox, { backgroundColor: item.color }]}>
-                    <Ionicons name={item.icon as any} size={24} color="#fff" />
+                    <Ionicons name={item.icon as any} size={26} color="#fff" />
                 </View>
+                <View>
+                    <Text style={[tileStyles.label, { color: item.color }]}>
+                        {item.label}
+                    </Text>
 
-                <Text style={[tileStyles.label, { color: item.color }]}>{item.label}</Text>
-
+                    <Text style={tileStyles.subLabel}>
+                        Tap to open
+                    </Text>
+                </View>
             </TouchableOpacity>
         </Animated.View>
     );

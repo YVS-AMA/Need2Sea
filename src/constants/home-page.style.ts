@@ -27,14 +27,14 @@ export const TILES = [
         light:   '#DBEAFE',
         accent:  '#3B82F6',
     },
-    // {
-    //     key:     'colregs',
-    //     label:   'COLREGS',
-    //     icon:    'compass',
-    //     color:   '#7C3AED',
-    //     light:   '#EDE9FE',
-    //     accent:  '#8B5CF6',
-    // },
+    {
+        key:     'colregs',
+        label:   'COLREGS',
+        icon:    'compass',
+        color:   '#7C3AED',
+        light:   '#EDE9FE',
+        accent:  '#8B5CF6',
+    },
     {
         key:     'steering',
         label:   'Steering\nCertificates',
@@ -45,53 +45,52 @@ export const TILES = [
     },
 ]
 
-
 export const tileStyles = StyleSheet.create({
-    wrapper: {
-        marginBottom: 14,
-        flex: 1
-    },
     card: {
-        flex:         1,
-        borderRadius: 22,
-        padding: 16,
-        overflow: 'hidden',
-        justifyContent: 'space-between',
-        shadowColor:  '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.08,
-        shadowRadius: 12,
+        borderRadius: 26,
+        padding: 18,
+        minHeight: 170,
+        justifyContent: "space-between",
+        overflow: "hidden",
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 8 },
+        shadowOpacity: 0.06,
+        shadowRadius: 16,
         elevation: 4,
-        minHeight: 160,
     },
-    circle: {
-        position:     'absolute',
-        width:        120,
-        height:       120,
-        borderRadius: 60,
-        right:        -30,
-        top:          -30,
+    glow: {
+        position: "absolute",
+        width: 140,
+        height: 140,
+        borderRadius: 70,
+        right: -40,
+        top: -40,
+        opacity: 0.18,
     },
     iconBox: {
-        width:        46,
-        height:       46,
-        borderRadius: 14,
-        justifyContent: 'center',
-        alignItems:   'center',
-        shadowColor:  '#000',
-        shadowOffset: { width: 0, height: 3 },
-        shadowOpacity: 0.2,
-        shadowRadius: 6,
-        elevation:    4,
+        width: 52,
+        height: 52,
+        borderRadius: 16,
+        justifyContent: "center",
+        alignItems: "center",
+
+        shadowColor: "#000",
+        shadowOffset: { width: 0, height: 4 },
+        shadowOpacity: 0.18,
+        shadowRadius: 8,
+        elevation: 4,
     },
     label: {
-        fontSize:     21,
-        fontWeight:   '700',
-        letterSpacing: 0.1,
-        lineHeight:   21,
-        marginTop:    8,
-        marginBottom: 12,
+        fontSize: 20,
+        fontWeight: "700",
+        lineHeight: 24,
+        marginTop: 14,
     },
+    subLabel: {
+        fontSize: 12,
+        color: "#64748B",
+        marginTop: 4,
+    }
 });
 
 export const pageStyles = StyleSheet.create({
@@ -142,26 +141,26 @@ export const pageStyles = StyleSheet.create({
         flexDirection: 'row',
         flexWrap: 'wrap',
         justifyContent: 'space-between',
-        rowGap: 14,
+        rowGap: 18,
     },
     tileContainer: {
         width: '48%',
+        marginBottom: 6,
     },
     wideTileWrapper: {
-        marginTop: 14,
+        marginTop: 10,
         width: '100%',
     },
     sectionLabel: {
-        fontSize: 13,
+        fontSize: 12,
         fontWeight: '700',
-        letterSpacing: 1.1,
+        letterSpacing: 1.4,
         textTransform: 'uppercase',
         color: colors.textSecondary,
-        marginBottom: 16,
-        marginTop: 10,
+        marginBottom: 14,
+        marginTop: 22,
     },
     column: {
         flex: 1,
     },
 });
-
