@@ -283,7 +283,7 @@ function ProfileCreationPage() {
                         opacity={!isFormValid || saving ? 0.6 : 1}
                         onPress={handleSubmit}
                     >
-                        <Button.Text fontWeight="700" color={colors.white}>
+                        <Button.Text fontWeight="bold" color={colors.white}>
                             {saving ? "Saving..." : "Save Profile"}
                         </Button.Text>
                     </Button>

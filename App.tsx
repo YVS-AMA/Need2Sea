@@ -28,7 +28,7 @@ export default function App() {
     }, []);
 
     console.log("App state - ready:", ready);
-    if (!ready) return null;
+    if (!ready) return;
 
     return (
         <TamaguiProvider config={config} defaultTheme="light">

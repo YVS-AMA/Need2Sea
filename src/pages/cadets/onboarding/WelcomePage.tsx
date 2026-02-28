@@ -48,11 +48,11 @@ function WelcomePage() {
                     </SizableText>
 
                     <Button
-                        size="$5"
+                        size="$9"
                         backgroundColor={colors.primary}
                         onPress={() => navigation.navigate("CreateProfile")}
                     >
-                        <Button.Text fontWeight="bold" color={colors.white}>
+                        <Button.Text size={"$7"} fontWeight="bold" color={colors.white}>
                             Let's sail together!
                         </Button.Text>
                     </Button>

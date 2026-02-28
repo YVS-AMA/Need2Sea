@@ -42,17 +42,13 @@ export async function seedTasks() {
 
         await database.write(async () => {
             const records = allRows.map(row =>
-                collection.prepareCreate(rec => {
-                    rec.title = row.Task
-                    rec.description = ""
-                    rec.category = row.category
-                    rec.isStarred = false
-
-                    rec.compatibleShipTypes = row.Compatible_ship_types
-                        ? row.Compatible_ship_types.split(';').map(id => id.trim())
-                        : []
-                    // You can categorize based on competence/skill if needed
-
+                collection.prepareCreate((rec: any) => {
+                    rec.title = row.Task || row.title || "";
+                    rec.description = row.description || "";
+                    rec.category = row.category || "";
+                    rec.isStarred = false;
+                    rec.createdAt = new Date();
+                    rec.updatedAt = new Date();
                 })
             )
 
