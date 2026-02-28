@@ -8,8 +8,6 @@ export type RootStackParamList = {
     Calendar: undefined;
 }
 
-export const TAB_ORDER: (keyof RootStackParamList)[] = ["Calendar", "Home", "Tasks"];
-
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 function MainStack() {

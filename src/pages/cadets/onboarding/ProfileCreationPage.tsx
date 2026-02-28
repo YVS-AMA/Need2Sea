@@ -106,7 +106,7 @@ function ProfileCreationPage() {
                         user.address = fullAddress;
                         user.birthdate = birthdate!;
                         user.seafarersBookNr = seafarersBookNr;
-                        user.photoUri = photoUri!;
+                        user.profilePhotoUri = photoUri!;
                         user.createdAt = new Date();
                         user.updatedAt = new Date();
                     });
@@ -172,7 +172,7 @@ function ProfileCreationPage() {
                                     mode="date"
                                     display={Platform.OS === "ios" ? "spinner" : "default"}
                                     onChange={onDateChange}
-                                    maximumDate={new Date()}
+                                    maximumDate={new Date(new Date().setFullYear(new Date().getFullYear() - 16))}
                                 />
                             )}
                         </YStack>
