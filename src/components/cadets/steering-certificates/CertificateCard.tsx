@@ -23,12 +23,12 @@ function CertificateCard({title, hours, Icon, onPress}: CertificateCardProps) {
                         <Icon size={24} color={colors.primary}/>
                     </YStack>
                     <YStack gap="$1">
-                        <Text color={colors.textPrimary} fontSize={16} fontWeight="721">
+                        <Text color={colors.textPrimary} fontSize={16} fontWeight="825">
                             {title}
                         </Text>
                         <XStack alignItems="center" gap="$1.5">
                             <Clock size={14} color={colors.textSecondary}/>
-                            <Text color={colors.textSecondary} fontSize={12} fontWeight="670">
+                            <Text color={colors.textSecondary} fontSize={13} fontWeight="670">
                                 Hours steered: {hours} hours
                             </Text>
                         </XStack>
