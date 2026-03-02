@@ -4,7 +4,7 @@ import getStatusConfig from "@/src/utils/tasks-status";
 import {Theme} from "@tamagui/web";
 import {SizableText, XStack, YStack, Text, ScrollView} from "tamagui";
 import {colors} from "@/src/constants/style";
-import {Circle, Flame} from "@tamagui/lucide-icons";
+import {Search, Flame} from "@tamagui/lucide-icons";
 import CadetTaskFilters from "@/src/components/cadets/tasks/CadetTaskFilters";
 import StatsBar from "@/src/components/cadets/tasks/StatsBar";
 import CadetAllTaskCard from "@/src/components/cadets/tasks/all-task-page/CadetAllTaskCard";
@@ -90,8 +90,7 @@ function TasksPageCadets({tasks = [], onToggleFavorite, onOpenTask}: TasksPageCa
                         shadowOffset={{ width: 0, height: 2 }}
                 >
                     <XStack marginBottom="$1" alignItems="center" justifyContent="space-between">
-                       <SizableText size="$8" fontWeight="812" color={colors.primary}
-                                    letterSpacing={-1}
+                       <SizableText size="$8" fontWeight="812" color={colors.primary} letterSpacing={-1}
                        >
                            My Tasks
                        </SizableText>
@@ -160,11 +159,11 @@ function TasksPageCadets({tasks = [], onToggleFavorite, onOpenTask}: TasksPageCa
 
                         {filteredTasks.length === 0 && (
                             <YStack alignItems="center" justifyContent="center" paddingVertical="$10" gap="$2">
-                                <Circle size={48} color={colors.border} />
+                                <Search size={48} color={colors.accent} />
                                 <Text fontSize={16} fontWeight="700" color={colors.textSecondary} marginTop="$2">
                                     No tasks found
                                 </Text>
-                                <Text fontSize={13} color={colors.border}>
+                                <Text fontSize={13} color={colors.accent}>
                                     Try a different filter
                                 </Text>
                             </YStack>

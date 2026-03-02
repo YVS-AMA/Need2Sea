@@ -4,374 +4,369 @@ const { width } = Dimensions.get("window");
 export const NAVBAR_WIDTH = width * 0.82;
 
 export const colors = {
-    primary: '#09637E',
-    secondary: '#088395',
-    accent: '#7AB2B2',
-    background: '#EBF4F6',
-    white: '#FFFFFF',
-    textPrimary: '#333333',
-    textSecondary: '#888888',
-    border: '#E8E8E8',
-    success: '#10B981',
-    warning: '#F59E0B',
-    info: '#3B82F6',
-    danger: '#EF4444',
+    primary:         '#09637E',
+    secondary:       '#088395',
+    accent:          '#7AB2B2',
+
+    background:      '#EBF4F6',
+    white:           '#FFFFFF',
+    surface:         'rgba(248,250,252,0.92)',
+
+    textPrimary:     '#1E293B',
+    textSecondary:   '#64748B',
+    textMuted:       '#94A3B8',
+
+    border:          '#E8E8E8',
+    success:         '#059669',
+    warning:         '#F59E0B',
+    info:            '#3B82F6',
+    danger:          '#EF4444',
+
+    // NAVBAR
+    glass: {
+        background:  'rgba(248,250,252,0.35)',
+        border:      'rgba(255,255,255,0.55)',
+        topLine:     'rgba(255,255,255,0.90)',
+        pill:        'rgba(255,255,255,0.82)',
+        pillBorder:  'rgba(255,255,255,0.95)',
+        pillShadow:  'rgba(8,131,149,0.12)',
+        androidBg:   'rgba(255,255,255,0.88)',
+        inactiveIcon:'rgba(30,41,59,0.45)',
+    },
 };
 
-export const styles = StyleSheet.create({
-    container: {
-        flex: 1,
+export const navbarStyles = StyleSheet.create({
+
+    wrapper: {
+        position:   'absolute',
+        bottom:     28,
+        left:       0,
+        right:      0,
+        alignItems: 'center',
+        zIndex:     100,
+    },
+
+    shadow: {
+        borderRadius:   32,
+        shadowColor:    '#1E293B',
+        shadowOpacity:  0.18,
+        shadowRadius:   28,
+        shadowOffset:   { width: 0, height: 12 },
+        elevation:      18,
+    },
+
+    blur: {
+        flexDirection:   'row',
+        width:           NAVBAR_WIDTH,
+        borderRadius:    32,
+        overflow:        'hidden',
+        paddingVertical: 10,
+        paddingHorizontal: 6,
+        position:        'relative',
+        borderWidth:     0.8,
+        borderColor:     colors.glass.border,
+        backgroundColor: Platform.OS === 'android' ? colors.glass.androidBg : undefined,
+    },
+
+    glassTint: {
+        ...StyleSheet.absoluteFillObject,
+        backgroundColor: colors.glass.background,
+        borderRadius:    32,
+    },
+
+    topHighlight: {
+        position:         'absolute',
+        top:              0,
+        left:             20,
+        right:            20,
+        height:           0.8,
+        backgroundColor:  colors.glass.topLine,
+        borderRadius:     1,
+    },
+
+    pill: {
+        position:        'absolute',
+        top:             '18%',
+        height:          '64%',
+        backgroundColor: colors.glass.pill,
+        borderRadius:    20,
+        borderWidth:     0.5,
+        borderColor:     colors.glass.pillBorder,
+
+        shadowColor:    colors.glass.pillShadow,
+        shadowOpacity:  1,
+        shadowRadius:   10,
+        shadowOffset:   { width: 0, height: 2 },
+    },
+
+    tab: {
+        flex:            1,
+        alignItems:      'center',
+        justifyContent:  'center',
+        paddingVertical: 6,
+        minHeight:       52,
+        gap:             2,
+    },
+
+    label: {
+        fontSize:      10.5,
+        fontWeight:    '700',
+        letterSpacing: 0.3,
+        marginTop:     1,
+        color:         colors.secondary,
+    },
+});
+
+export const globalStyles = StyleSheet.create({
+
+
+    screen: {
+        flex:            1,
         backgroundColor: colors.white,
     },
+
+    scrollContent: {
+        flex:           1,
+        paddingBottom:  120,
+    },
+
+    contentPadded: {
+        paddingHorizontal: 20,
+        paddingBottom:     100,
+    },
+
+
     header: {
         paddingHorizontal: 20,
-        paddingTop: 10,
-        paddingBottom: 15,
+        paddingTop:        10,
+        paddingBottom:     15,
     },
+
+    headerTitle: {
+        fontSize:   20,
+        fontWeight: '700',
+        color:      colors.textPrimary,
+    },
+
+
     profileButton: {
-        flexDirection: 'row',
-        alignItems: 'center',
+        flexDirection:   'row',
+        alignItems:      'center',
         backgroundColor: colors.background,
         paddingVertical: 8,
         paddingHorizontal: 12,
-        borderRadius: 25,
-        alignSelf: 'flex-start',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 4,
-        elevation: 3,
+        borderRadius:    25,
+        alignSelf:       'flex-start',
+        shadowColor:     '#000',
+        shadowOffset:    { width: 0, height: 2 },
+        shadowOpacity:   0.10,
+        shadowRadius:    4,
+        elevation:       3,
     },
-    profileImageContainer: {
-        width: 40,
-        height: 40,
-        borderRadius: 20,
+
+    profileAvatar: {
+        width:           40,
+        height:          40,
+        borderRadius:    20,
         backgroundColor: colors.white,
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginRight: 10,
+        justifyContent:  'center',
+        alignItems:      'center',
+        marginRight:     10,
     },
+
     profileName: {
-        fontSize: 16,
-        fontWeight: '600',
-        color: colors.primary,
+        fontSize:    16,
+        fontWeight:  '600',
+        color:       colors.primary,
         marginRight: 8,
     },
-    content: {
-        flex: 1,
-        paddingBottom: 120,
-    },
-    contentContainer: {
-        paddingHorizontal: 20,
-        paddingBottom: 100,
-    },
-    welcomeCard: {
+
+
+    heroCard: {
         backgroundColor: colors.secondary,
-        borderRadius: 20,
-        padding: 24,
-        marginBottom: 20,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.15,
-        shadowRadius: 8,
-        elevation: 5,
+        borderRadius:    20,
+        padding:         24,
+        marginBottom:    20,
+        shadowColor:     '#000',
+        shadowOffset:    { width: 0, height: 4 },
+        shadowOpacity:   0.15,
+        shadowRadius:    8,
+        elevation:       5,
     },
-    welcomeTitle: {
-        fontSize: 24,
-        fontWeight: 'bold',
-        color: colors.white,
+
+    heroTitle: {
+        fontSize:     24,
+        fontWeight:   'bold',
+        color:        colors.white,
         marginBottom: 6,
     },
-    welcomeSubtitle: {
+
+    heroSubtitle: {
         fontSize: 16,
-        color: colors.background,
+        color:    colors.background,
     },
-    statsContainer: {
-        flexDirection: 'row',
+
+
+    statsRow: {
+        flexDirection:  'row',
         justifyContent: 'space-between',
-        marginBottom: 24,
+        marginBottom:   24,
     },
+
     statCard: {
-        flex: 1,
+        flex:          1,
         marginHorizontal: 5,
-        borderRadius: 16,
-        padding: 16,
-        alignItems: 'center',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 2 },
-        shadowOpacity: 0.1,
-        shadowRadius: 4,
-        elevation: 3,
+        borderRadius:  16,
+        padding:       16,
+        alignItems:    'center',
+        shadowColor:   '#000',
+        shadowOffset:  { width: 0, height: 2 },
+        shadowOpacity: 0.10,
+        shadowRadius:  4,
+        elevation:     3,
     },
+
     statNumber: {
-        fontSize: 24,
+        fontSize:   24,
         fontWeight: 'bold',
-        color: colors.primary,
-        marginTop: 8,
+        color:      colors.primary,
+        marginTop:  8,
     },
+
     statLabel: {
-        fontSize: 12,
-        color: colors.primary,
+        fontSize:  12,
+        color:     colors.primary,
         marginTop: 4,
     },
+
+
     section: {
         marginBottom: 20,
     },
+
     sectionTitle: {
-        fontSize: 20,
-        fontWeight: 'bold',
-        color: colors.textPrimary,
+        fontSize:     20,
+        fontWeight:   'bold',
+        color:        colors.textPrimary,
         marginBottom: 12,
     },
+
+
     activityCard: {
-        flexDirection: 'row',
-        alignItems: 'center',
+        flexDirection:  'row',
+        alignItems:     'center',
         backgroundColor: colors.white,
-        borderRadius: 12,
-        padding: 14,
-        marginBottom: 10,
-        borderWidth: 1,
-        borderColor: colors.border,
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: 1 },
-        shadowOpacity: 0.05,
-        shadowRadius: 3,
-        elevation: 2,
+        borderRadius:   12,
+        padding:        14,
+        marginBottom:   10,
+        borderWidth:    1,
+        borderColor:    colors.border,
+        shadowColor:    '#000',
+        shadowOffset:   { width: 0, height: 1 },
+        shadowOpacity:  0.05,
+        shadowRadius:   3,
+        elevation:      2,
     },
+
     activityIcon: {
-        width: 44,
-        height: 44,
-        borderRadius: 12,
-        justifyContent: 'center',
-        alignItems: 'center',
-        marginRight: 12,
+        width:         44,
+        height:        44,
+        borderRadius:  12,
+        justifyContent:'center',
+        alignItems:    'center',
+        marginRight:   12,
     },
-    activityContent: {
+
+    activityBody: {
         flex: 1,
     },
+
     activityTitle: {
-        fontSize: 15,
-        fontWeight: '600',
-        color: colors.textPrimary,
+        fontSize:     15,
+        fontWeight:   '600',
+        color:        colors.textPrimary,
         marginBottom: 4,
     },
+
     activitySubtitle: {
         fontSize: 13,
-        color: colors.textSecondary,
+        color:    colors.textSecondary,
     },
-    navbarContainer: {
-        position: 'absolute',
-        bottom: 0,
-        left: 0,
-        right: 0,
-        paddingHorizontal: 20,
-        paddingBottom: 20,
-    },
-    navbar: {
-        flexDirection: 'row',
-        backgroundColor: colors.white,
-        borderRadius: 25,
-        paddingVertical: 12,
-        paddingHorizontal: 20,
-        justifyContent: 'space-around',
-        alignItems: 'center',
-        shadowColor: '#000',
-        shadowOffset: { width: 0, height: -3 },
-        shadowOpacity: 0.15,
-        shadowRadius: 12,
-        elevation: 10,
-        borderWidth: 1,
-        borderColor: '#F0F0F0',
-    },
-    navButton: {
-        alignItems: 'center',
-        justifyContent: 'center',
-        paddingVertical: 8,
-        paddingHorizontal: 16,
-    },
-    navButtonCenter: {
-        alignItems: 'center',
-        justifyContent: 'center',
-        marginTop: -30,
-    },
-    wrapper: {
-        position: "absolute",
-        bottom: 28,
-        left: 0,
-        right: 0,
-        alignItems: "center",
-        zIndex: 100,
-    },
-    navbarShadow: {
-        borderRadius: 32,
-        shadowColor: "#1E293B",
-        shadowOpacity: 0.18,
-        shadowRadius: 28,
-        shadowOffset: { width: 0, height: 12 },
-        elevation: 18,
-    },
-    blurContainer: {
-        flexDirection: "row",
-        width: NAVBAR_WIDTH,
-        borderRadius: 32,
-        overflow: "hidden",
-        paddingVertical: 10,
-        paddingHorizontal: 6,
-        position: "relative",
-        borderWidth: 0.8,
-        borderColor: "rgba(255,255,255,0.55)",
-        backgroundColor: Platform.OS === "android" ? "rgba(255,255,255,0.88)" : undefined,
-    },
-    glassTint: {
-        ...StyleSheet.absoluteFillObject,
-        backgroundColor: "rgba(248,250,252,0.35)",
-        borderRadius: 32,
-    },
-    topLine: {
-        position: "absolute",
-        top: 0,
-        left: 20,
-        right: 20,
-        height: 0.8,
-        backgroundColor: "rgba(255,255,255,0.9)",
-        borderRadius: 1,
-    },
-    pill: {
-        position: "absolute",
-        top: "18%",
-        height: "64%",
-        backgroundColor: "rgba(255,255,255,0.82)",
-        borderRadius: 20,
-        borderWidth: 0.5,
-        borderColor: "rgba(255,255,255,0.95)",
-        shadowColor: colors.secondary,
-        shadowOpacity: 0.12,
-        shadowRadius: 8,
-        shadowOffset: { width: 0, height: 2 },
-    },
-    tabButton: {
-        flex: 1,
-        alignItems: "center",
-        justifyContent: "center",
-        paddingVertical: 6,
-        minHeight: 52,
-        gap: 2,
-    },
-    label: {
-        fontSize: 10.5,
-        fontWeight: "700",
-        letterSpacing: 0.3,
-        marginTop: 1,
-    },
-    indicator: {
-        position: "absolute",
-        bottom: 0,
-        height: 3,
-        backgroundColor: colors.secondary,
-        borderRadius: 2,
-    },
-    centerIconContainer: {
-        width: 60,
-        height: 60,
-        borderRadius: 30,
-        backgroundColor: colors.primary,
-        justifyContent: 'center',
-        alignItems: 'center',
-        shadowColor: colors.primary,
-        shadowOffset: { width: 0, height: 4 },
-        shadowOpacity: 0.3,
-        shadowRadius: 8,
-        elevation: 8,
-        marginBottom: 4,
-    },
-    navLabel: {
-        fontSize: 11,
-        color: colors.primary,
-        marginTop: 4,
-        fontWeight: '600',
-    },
-    title: {
-        fontSize: 20,
-        fontWeight: '700',
-        color: '#1a1a1a',
-    },
+
+
     badge: {
-        backgroundColor: '#3b82f6',
-        borderRadius: 12,
+        backgroundColor:  colors.info,
+        borderRadius:     12,
         paddingHorizontal: 12,
-        paddingVertical: 4,
-        minWidth: 32,
-        alignItems: 'center',
+        paddingVertical:  4,
+        minWidth:         32,
+        alignItems:       'center',
     },
+
     badgeText: {
-        fontSize: 14,
+        fontSize:   14,
         fontWeight: '700',
-        color: '#fff',
+        color:      colors.white,
     },
-    taskList: {
-        marginBottom: 8,
-    },
-    seeMoreButton: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'center',
-        backgroundColor: '#f3f4f6',
-        borderRadius: 12,
-        padding: 16,
-        marginTop: 4,
-    },
-    seeMoreText: {
-        fontSize: 16,
-        fontWeight: '600',
-        color: '#3b82f6',
-        marginRight: 8,
-    },
-    arrow: {
-        fontSize: 18,
-        color: '#3b82f6',
-        fontWeight: '600',
-    },
-    emptyContainer: {
-        backgroundColor: '#f9fafb',
-        borderRadius: 12,
-        padding: 24,
-        alignItems: 'center',
-    },
-    emptyText: {
-        fontSize: 14,
-        color: '#9ca3af',
-        fontStyle: 'italic',
-    },
-    completedText: {
-        textDecorationLine: 'line-through',
-        color: '#9ca3af',
-    },
-    description: {
-        fontSize: 14,
-        color: '#6b7280',
-        marginBottom: 8,
-        lineHeight: 20,
-    },
+
     priorityBadge: {
         paddingHorizontal: 8,
-        paddingVertical: 4,
-        borderRadius: 6,
+        paddingVertical:   4,
+        borderRadius:      6,
     },
+
     priorityText: {
-        fontSize: 10,
+        fontSize:   10,
         fontWeight: '700',
-        color: '#fff',
+        color:      colors.white,
     },
-    completedContainer: {
-        borderLeftColor: '#10b981',
-        opacity: 0.7,
+
+
+    completedOverlay: {
+        borderLeftColor: colors.success,
+        opacity:         0.70,
     },
-    activeIndicator: {
-        position: "absolute",
-        bottom: 0,
-        width: 100,
-        height: 4,
-        backgroundColor: colors.secondary,
-        borderRadius: 2,
-    }
+
+    completedText: {
+        textDecorationLine: 'line-through',
+        color:              colors.textMuted,
+    },
+
+    description: {
+        fontSize:    14,
+        color:       colors.textSecondary,
+        marginBottom: 8,
+        lineHeight:  20,
+    },
+
+
+    seeMoreButton: {
+        flexDirection:  'row',
+        alignItems:     'center',
+        justifyContent: 'center',
+        backgroundColor: '#F3F4F6',
+        borderRadius:   12,
+        padding:        16,
+        marginTop:      4,
+    },
+
+    seeMoreText: {
+        fontSize:    16,
+        fontWeight:  '600',
+        color:       colors.info,
+        marginRight: 8,
+    },
+
+    emptyContainer: {
+        backgroundColor: '#F9FAFB',
+        borderRadius:    12,
+        padding:         24,
+        alignItems:      'center',
+    },
+
+    emptyText: {
+        fontSize:   14,
+        color:      colors.textMuted,
+        fontStyle:  'italic',
+    },
 });

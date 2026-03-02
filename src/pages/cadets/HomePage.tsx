@@ -1,117 +1,51 @@
-import React, {useState} from 'react';
-import {View, StatusBar, Animated} from 'react-native';
+import React from 'react';
 import { SafeAreaView } from "react-native-safe-area-context";
-import {styles} from "@/src/constants/style";
-import Navbar from "@/src/components/cadets/Navbar";
-import ProfileButton from "@/src/components/cadets/ProfileButton";
-import CadetTasksCard from "@/src/components/cadets/tasks/home-page/CadetTasksCard";
-import {CadetTask} from "@/src/model/cadets/tasks";
-import WelcomeCard from "@/src/components/cadets/WelcomeCard";
+import {pageStyles, TILES} from "@/src/constants/home-page.style";
+import {StatusBar, TouchableOpacity} from "react-native";
+import { Ionicons } from "@expo/vector-icons";
+import {ScrollView, View, Text } from "tamagui";
+import ButtonsTile from "@/src/components/cadets/tasks/home-page/ButtonsTile";
+import {colors} from "@/src/constants/style";
 
 function HomePageCadets() {
+    const handleChatPress= () => console.log('Chat / messages pressed')
+    const handleTilePress= (key: string) => console.log('Tile pressed:', key)
 
-    const [undoneTasks] = useState<CadetTask[]>([
-        {
-            id: '1',
-            title: 'Complete Flight Log',
-            status: 'Started',
-            completed: false,
-            isFavorite: true
-        },
-        {
-            id: '2',
-            title: 'Aerodynamics Exam',
-            description: 'Blah blah blah something cool.',
-            status: 'Undone',
-            completed: false,
-            isFavorite: false
-        },
-        {
-            id: '3',
-            title: 'Aerodynamics Blah',
-            description: 'Blah blah blah something cool.',
-            status: 'Signed',
-            completed: true,
-            isFavorite: true
-        },
-        {
-            id: '4',
-            title: 'Deck Maintenance Assignment',
-            // priority: 'medium',
-            status:'unsigned',
-
-            completed: false,
-        }
-    ]);
-
-    const [doneTasks] = useState<CadetTask[]>([
-        {
-            id: '1',
-            title: 'Complete Navigation Training',
-            // priority: 'high',
-            status: 'started',
-            completed: false,
-        },
-        {
-            id: '2',
-            title: 'Safety Equipment Inspection',
-            // priority: 'medium',
-            status:'not-started',
-
-            completed: false,
-        }
-    ]);
-
-    const handleProfilePress = () => {
-        console.log('Profile pressed');
-    };
-
-    const handleSeeMoreUndone =  () => {
-        console.log('See more unndone');
-    }
-
-    const handleSeeMoreDone  = () => {
-        console.log('See more of the done tasks');
-    }
-
-    const handleTaskPress = (task: CadetTask) => {
-        console.log('Task pressed:', task.id);
-    };
+    const gridTiles = TILES.slice(0, 4);
+    const wideTile = TILES[4];
 
     return (
-        <SafeAreaView style={styles.container}>
+        <SafeAreaView style={pageStyles.safe}>
             <StatusBar barStyle="dark-content" />
 
-            <View style={styles.header}>
-                <ProfileButton name="Aletincy Popnova" onPress={handleProfilePress} />
+            <View style={pageStyles.header}>
+
+                <TouchableOpacity style={pageStyles.chatBtn} onPress={handleChatPress} activeOpacity={0.80}>
+                    <Ionicons name="chatbubble-ellipses" size={18} color={colors.secondary} />
+                    <View style={pageStyles.unreadDot} />
+                </TouchableOpacity>
             </View>
 
-            <Animated.ScrollView
-                style={styles.content}
-                contentContainerStyle={styles.contentContainer}
-                showsVerticalScrollIndicator={false}>
-                <WelcomeCard userName="Aletincy" subtitle="Ready for the sea" />
+            <ScrollView style={pageStyles.scroll} contentContainerStyle={pageStyles.scrollContent}
+                        showsVerticalScrollIndicator={false}>
+                <Text style={pageStyles.sectionLabel}>Quick Access</Text>
 
-                <CadetTasksCard
-                    title="Undone Tasks"
-                    tasks={undoneTasks}
-                    maxVisible={3}
-                    onSeeMore={handleSeeMoreUndone}
-                    onTaskPress={handleTaskPress}
-                    emptyMessage="All tasks completed! Great job!"
-                />
+                <View style={pageStyles.grid}>
+                    {gridTiles.map((t, i) => (
+                        <View key={t.key} style={pageStyles.tileContainer}>
+                            <ButtonsTile item={t} index={i} onPress={handleTilePress} />
+                        </View>
+                    ))}
+                </View>
+                {wideTile && (
+                    <>
+                        <View style={pageStyles.wideTileWrapper}>
+                            <ButtonsTile item={wideTile} index={4} onPress={handleTilePress} />
+                        </View>
+                    </>
+                )}
 
-                <CadetTasksCard
-                    title="Done Tasks"
-                    tasks={doneTasks}
-                    maxVisible={3}
-                    onSeeMore={handleSeeMoreDone}
-                    onTaskPress={handleTaskPress}
-                    emptyMessage="No completed tasks yet"
-                />
-            </Animated.ScrollView>
-
-            <Navbar currentRoute="Home"/>
+            </ScrollView>
         </SafeAreaView>
     );
 }

@@ -11,6 +11,7 @@ import { navigationRef } from "@/src/refs/navigation-ref";
 import {initDatabase} from "@/src/databaseConfig/initDatabase";
 import RootNavigator from "@/src/navigation/RootNavigator";
 
+
 export default function App() {
     const [ready, setReady] = useState(false);
 

@@ -1,5 +1,5 @@
 import {TouchableOpacity,Text, Image, View} from "react-native";
-import {colors, styles} from "@/src/constants/style";
+import {colors, globalStyles} from "@/src/constants/style";
 import {Ionicons} from "@expo/vector-icons";
 
 interface ProfileButtonProps {
@@ -10,16 +10,16 @@ interface ProfileButtonProps {
 
 function ProfileButton({ name, imageUrl, onPress }: ProfileButtonProps) {
     return (
-        <TouchableOpacity style={styles.profileButton}
+        <TouchableOpacity style={globalStyles.profileButton}
                           onPress={onPress}>
-            <View style={styles.profileImageContainer}>
+            <View style={globalStyles.profileAvatar}>
                 {imageUrl ? (
                     <Image source={{uri: imageUrl}}  style={{width: 40, height: 40, borderRadius: 20}}/>
                 ) : (
                     <Ionicons name="person" size={24} color={colors.primary}/>
                 )}
             </View>
-            <Text style={styles.profileName}>{name}</Text>
+            <Text style={globalStyles.profileName}>{name}</Text>
         </TouchableOpacity>
     );
 }
