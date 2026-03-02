@@ -2,6 +2,7 @@ import {createNativeStackNavigator} from "@react-navigation/native-stack";
 import HomePageCadets from "@/src/pages/cadets/HomePage";
 import TasksPageCadets from "@/src/pages/cadets/TasksPage";
 import {useDirection} from "@/src/navigation/NavigationDirection";
+import CadetCalendarPage from "@/src/pages/cadets/CalendarPage";
 
 export type RootStackParamList = {
     Home: undefined;

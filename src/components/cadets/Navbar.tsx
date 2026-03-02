@@ -1,16 +1,13 @@
-import {TouchableOpacity, View, Animated, Dimensions, Platform} from "react-native";
-import {colors, navbarStyles} from "@/src/constants/style";
-import {TouchableOpacity, View, Animated, Platform} from "react-native";
-import {colors, NAVBAR_WIDTH, styles} from "@/src/constants/style";
-import {Ionicons} from "@expo/vector-icons";
-import {useCallback, useEffect, useRef} from "react";
-import {BlurView} from "expo-blur";
-import {RootStackParamList, TAB_ORDER} from "@/src/navigation/MainStack";
-import { navigationRef } from "@/src/refs/navigation-ref";
-import {useDirection} from "@/src/navigation/NavigationDirection";
-
+import {Animated, Dimensions, Platform, TouchableOpacity} from "react-native";
 import {RootStackParamList} from "@/src/navigation/MainStack";
+import {useCallback, useEffect, useRef} from "react";
+import {useDirection} from "@/src/navigation/NavigationDirection";
 import {navigationRef} from "@/src/refs/navigation-ref";
+import {View} from "tamagui";
+import {colors, navbarStyles} from "@/src/constants/style";
+import {BlurView} from "expo-blur";
+import {Ionicons} from "@expo/vector-icons";
+
 
 const tabs = [
     { name: "Settings", icon: "settings-outline", activeIcon: "settings" },
@@ -20,7 +17,7 @@ const tabs = [
 
 const { width } = Dimensions.get('window');
 export const NAVBAR_WIDTH = width * 0.82;
-const TAB_ORDER: (keyof RootStackParamList)[] = ["Calendar", "Home", "Tasks"];
+const TAB_ORDER: (keyof RootStackParamList)[] = ["Settings", "Home", "Tasks"];
 const TAB_WIDTH = NAVBAR_WIDTH / tabs.length;
 
 interface NavbarProps {
