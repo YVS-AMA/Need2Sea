@@ -6,10 +6,20 @@ import { Ionicons } from "@expo/vector-icons";
 import {ScrollView, View, Text } from "tamagui";
 import ButtonsTile from "@/src/components/cadets/tasks/home-page/ButtonsTile";
 import {colors} from "@/src/constants/style";
+import {useNavigation} from "@react-navigation/core";
 
 function HomePageCadets() {
-    const handleChatPress= () => console.log('Chat / messages pressed')
-    const handleTilePress= (key: string) => console.log('Tile pressed:', key)
+    const navigation = useNavigation();
+    const handleChatPress= () => {
+        navigation.navigate('Chat' as never);
+    }
+
+    const handleTilePress= (key: string) => {
+        console.log(`Tile pressed: ${key}`);
+        if (key === 'steering') {
+            navigation.navigate('SteeringCertificates' as never);
+        }
+    }
 
     const gridTiles = TILES.slice(0, 4);
     const wideTile = TILES[4];
