@@ -1,7 +1,7 @@
 import {Card, XStack, YStack, Text} from "tamagui";
 import {colors} from "@/src/constants/style";
 import {IconProps} from "@tamagui/helpers-icon";
-import {ChevronRight, Clock} from "@tamagui/lucide-icons";
+import {ChevronRightCircle, Clock} from "@tamagui/lucide-icons";
 import {FC} from "react";
 
 
@@ -34,7 +34,7 @@ function CertificateCard({title, hours, Icon, onPress}: CertificateCardProps) {
                         </XStack>
                     </YStack>
                 </XStack>
-                <ChevronRight size={20} color={colors.textMuted}/>
+                <ChevronRightCircle size={16} color={colors.textMuted} style={{ transform: [{ rotate: '90deg' }] }} />
             </XStack>
         </Card>
     )
