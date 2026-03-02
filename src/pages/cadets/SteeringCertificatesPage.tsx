@@ -1,4 +1,4 @@
-import {H2, ScrollView, YStack, Text, XStack, Separator, Spacer} from "tamagui";
+import {H2, ScrollView, YStack, Text, XStack, Separator} from "tamagui";
 import {colors, globalStyles} from "@/src/constants/style";
 import CertificateCard from "@/src/components/cadets/steering-certificates/CertificateCard";
 import {Anchor, Eye, Moon, Sun} from "@tamagui/lucide-icons";
