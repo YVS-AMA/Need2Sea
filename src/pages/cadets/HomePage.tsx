@@ -6,6 +6,7 @@ import { Ionicons } from "@expo/vector-icons";
 import {ScrollView, View, Text } from "tamagui";
 import ButtonsTile from "@/src/components/cadets/tasks/home-page/ButtonsTile";
 import {colors} from "@/src/constants/style";
+import Navbar from "@/src/components/cadets/Navbar";
 
 function HomePageCadets() {
     const handleChatPress= () => console.log('Chat / messages pressed')
@@ -46,6 +47,7 @@ function HomePageCadets() {
                 )}
 
             </ScrollView>
+            <Navbar currentRoute={"Home"}/>
         </SafeAreaView>
     );
 }
