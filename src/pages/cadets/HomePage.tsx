@@ -7,6 +7,7 @@ import {ScrollView, View, Text } from "tamagui";
 import ButtonsTile from "@/src/components/cadets/tasks/home-page/ButtonsTile";
 import {colors} from "@/src/constants/style";
 import {useNavigation} from "@react-navigation/core";
+import Navbar from "@/src/components/cadets/Navbar";
 
 function HomePageCadets() {
     const navigation = useNavigation();
@@ -56,6 +57,7 @@ function HomePageCadets() {
                 )}
 
             </ScrollView>
+            <Navbar currentRoute={"Home"}/>
         </SafeAreaView>
     );
 }

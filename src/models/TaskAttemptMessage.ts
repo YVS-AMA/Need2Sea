@@ -1,7 +1,7 @@
 import { Model } from '@nozbe/watermelondb'
 import { field, date, relation } from '@nozbe/watermelondb/decorators'
 import TaskAttempt from "@/src/models/TaskAttempt";
-import Device from "@/src/models/Device";
+import Device from "@/src/models/UserInformation";
 
 export default class TaskAttemptMessage extends Model {
     static table = 'task_attempt_messages'

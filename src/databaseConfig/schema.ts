@@ -6,9 +6,13 @@ export default appSchema({
 
         // Student schema
         tableSchema({
-            name: 'devices',
+            name: 'user_informations',
             columns: [
                 { name: 'student_name', type: 'string' },
+                { name: 'address', type: 'string' },
+                { name: 'birthdate', type: 'number' },
+                { name: 'seafarers_book_nr', type: 'string' },
+                { name: 'profile_photo_uri', type: 'string' },
                 { name: 'created_at', type: 'number' },
                 { name: 'updated_at', type: 'number' },
             ]

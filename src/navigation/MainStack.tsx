@@ -1,8 +1,8 @@
 import {createNativeStackNavigator} from "@react-navigation/native-stack";
 import HomePageCadets from "@/src/pages/cadets/HomePage";
 import TasksPageCadets from "@/src/pages/cadets/TasksPage";
-import CadetCalendarPage from "@/src/pages/cadets/CalendarPage";
 import {useDirection} from "@/src/navigation/NavigationDirection";
+import CadetCalendarPage from "@/src/pages/cadets/CalendarPage";
 import SteeringCertificatesPage from "@/src/pages/cadets/SteeringCertificatesPage";
 
 export type RootStackParamList = {
@@ -12,7 +12,6 @@ export type RootStackParamList = {
     Chat: undefined;
     SteeringCertificates: undefined;
 }
-export const TAB_ORDER: (keyof RootStackParamList)[] = ["Settings", "Home", "Tasks"];
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
