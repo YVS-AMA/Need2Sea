@@ -1,15 +1,20 @@
 import {Button, Card, Progress, Text, XStack, YStack} from "tamagui";
 import {colors} from "@/src/constants/style";
 import {CheckCircle2, Ship} from "@tamagui/lucide-icons";
+import Task from "@/src/models/Task";
 
 interface GeneralProgressProps {
-    completedTasks: number;
+    completedTasksList: Task[];
     totalTasks: number;
     onPress: () => void;
 }
 
-function GeneralProgressCard({completedTasks, totalTasks, onPress}: GeneralProgressProps) {
-    const percentage = (completedTasks / totalTasks) * 100;
+function GeneralProgressCard({completedTasksList, totalTasks, onPress}: GeneralProgressProps) {
+    const completedCount = completedTasksList.length;
+    const percentage = totalTasks > 0 ? (completedCount / totalTasks) * 100 : 0;
+
+    const visibleTags = completedTasksList.slice(0, 3);
+    const remainingCount = completedCount - 3;
 
     return (
         <Card border="1px solid" padding="$5"
@@ -37,7 +42,7 @@ function GeneralProgressCard({completedTasks, totalTasks, onPress}: GeneralProgr
                             {Math.round(percentage)}%
                         </Text>
                         <Text color={colors.textMuted} fontSize={14} marginBottom={4}>
-                            {completedTasks} of {totalTasks} competencies
+                            {completedCount} of {totalTasks} tasks
                         </Text>
                     </XStack>
                     <Progress value={percentage} height={10} backgroundColor={colors.background}>
@@ -47,16 +52,21 @@ function GeneralProgressCard({completedTasks, totalTasks, onPress}: GeneralProgr
 
 
                 <XStack flexWrap="wrap" gap="$2">
-                    {/*TO DO: add the tags from the tasks when they are fully added*/}
-                    {['Wheel Handover', 'Rudder Angle', 'OOW Comms'].map((tag) => (
-                        <XStack key={tag} backgroundColor="rgba(9, 99, 126, 0.08)"
+                    {visibleTags.map((tag) => (
+                        <XStack key={tag.id} backgroundColor="rgba(9, 99, 126, 0.08)"
                                 px="$2" py="$1" borderRadius={6} alignItems="center" gap="$1"
                         >
                             <CheckCircle2 size={12} color={colors.primary} />
-                            <Text fontSize={11} color={colors.primary} fontWeight="600">{tag}</Text>
+                            <Text fontSize={11} color={colors.primary} fontWeight="600">
+                                {tag.title}
+                            </Text>
                         </XStack>
                     ))}
-                    {/*<Text color={colors.textMuted} fontSize={11} alignSelf="center">+1 more</Text>*/}
+                    {remainingCount > 0 && (
+                            <Text fontSize={11} color={colors.textMuted} alignSelf="center" fontWeight="600" marginLeft="$1">
+                                +{remainingCount} more
+                            </Text>
+                    )}
                 </XStack>
                 <Button onPress={onPress} backgroundColor={colors.primary} borderRadius={12}>
                     <Button.Text color={colors.white} fontWeight="$5">

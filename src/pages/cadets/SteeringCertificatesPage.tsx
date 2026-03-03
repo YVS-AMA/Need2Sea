@@ -3,9 +3,31 @@ import {colors, globalStyles} from "@/src/constants/style";
 import CertificateCard from "@/src/components/cadets/steering-certificates/CertificateCard";
 import {Anchor, Eye, Moon, Sun} from "@tamagui/lucide-icons";
 import GeneralProgressCard from "@/src/components/cadets/steering-certificates/GeneralProgress";
+import Task from "@/src/models/Task";
+import TaskAttempt from "@/src/models/TaskAttempt";
 
-function SteeringCertificatesPage() {
-    return(
+
+interface SteeringPageProps {
+    allSteeringTasks: Task[];
+    allAttempts: TaskAttempt[];
+}
+
+function SteeringCertificatesPage({allSteeringTasks, allAttempts}: SteeringPageProps ) {
+
+    const getHoursForCategory = (category: string) => {
+        const categoryTaskIds = new Set(allSteeringTasks.filter(t => t.category === category).map(t => t.id)
+        );
+
+        const totalMs = allAttempts.filter(attempt => categoryTaskIds.has(attempt.taskId))
+            .reduce((sum, attempt) => {
+                const duration = attempt.completedAt.getTime() - attempt.createdAt.getTime();
+                return sum + (duration > 0 ? duration : 0);
+            }, 0);
+
+        return parseFloat((totalMs / (1000 * 60 * 60)).toFixed(1));
+    };
+
+        return(
         <YStack f={1} backgroundColor={colors.white}>
             <ScrollView contentContainerStyle={globalStyles.contentPadded} showsVerticalScrollIndicator={false}>
 
@@ -13,11 +35,7 @@ function SteeringCertificatesPage() {
                     <H2 color={colors.textPrimary} fontWeight="795">
                         Steering Certificates
                     </H2>
-                    {/*<Text color={colors.textSecondary}>*/}
-                    {/*    Track the progress of your steering certificates.*/}
-                    {/*</Text>*/}
-                    {/*TO DO: add the real data from the DB*/}
-                    <GeneralProgressCard completedTasks={4} totalTasks={7}
+                    <GeneralProgressCard completedTasksList={allSteeringTasks} totalTasks={allSteeringTasks.length}
                                          onPress={() => {}}/>
                 </YStack>
 
@@ -35,22 +53,22 @@ function SteeringCertificatesPage() {
                 {/* TO DO: MAKE IT STATIC FOR ALL OF THE TASKS*/}
                 <YStack gap="$1">
                     <CertificateCard title="Steering by Compass, by Day"
-                                     hours={12} // should be {tasks.hours} something something
+                                     hours={getHoursForCategory('compass_day')}
                                      Icon={Sun}
                                      onPress={() => {}} // the function to redirect
                     />
                     <CertificateCard title="Steering by Compass, by Night"
-                                     hours={8} // should be {tasks.hours} something something
+                                     hours={getHoursForCategory('compass_night')}
                                      Icon={Moon}
                                      onPress={() => {}} // the function to redirect
                     />
                     <CertificateCard title="Steering by Sight (No Compass)"
-                                     hours={12} // should be {tasks.hours} something something
+                                     hours={getHoursForCategory('sight')}
                                      Icon={Eye}
                                      onPress={() => {}} // the function to redirect
                     />
                     <CertificateCard title="Entering and Leaving port"
-                                     hours={4} // should be {tasks.hours} something something
+                                     hours={getHoursForCategory('port')}
                                      Icon={Anchor}
                                      onPress={() => {}} // the function to redirect
                     />
