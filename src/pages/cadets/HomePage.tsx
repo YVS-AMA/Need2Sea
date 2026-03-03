@@ -8,8 +8,10 @@ import ButtonsTile from "@/src/components/cadets/tasks/home-page/ButtonsTile";
 import {colors} from "@/src/constants/style";
 import {useNavigation} from "@react-navigation/core";
 import Navbar from "@/src/components/cadets/Navbar";
+import useSteeringData from "@/src/hooks/steering-data-hook";
 
 function HomePageCadets() {
+    const { steeringData } = useSteeringData();
     const navigation = useNavigation();
     const handleChatPress= () => {
         navigation.navigate('Chat' as never);
@@ -18,9 +20,10 @@ function HomePageCadets() {
     const handleTilePress= (key: string) => {
         console.log(`Tile pressed: ${key}`);
         if (key === 'steering') {
-            navigation.navigate('SteeringCertificates' as never);
+            navigation.navigate('SteeringCertificates', steeringData);
         }
-    }
+    };
+
 
     const gridTiles = TILES.slice(0, 4);
     const wideTile = TILES[4];

@@ -3,17 +3,14 @@ import {colors, globalStyles} from "@/src/constants/style";
 import CertificateCard from "@/src/components/cadets/steering-certificates/CertificateCard";
 import {Anchor, Eye, Moon, Sun} from "@tamagui/lucide-icons";
 import GeneralProgressCard from "@/src/components/cadets/steering-certificates/GeneralProgress";
-import Task from "@/src/models/Task";
-import TaskAttempt from "@/src/models/TaskAttempt";
+import {RootStackParamList} from "@/src/navigation/MainStack";
+import {NativeStackScreenProps} from "@react-navigation/native-stack";
 
 
-interface SteeringPageProps {
-    allSteeringTasks: Task[];
-    allAttempts: TaskAttempt[];
-}
+type Props = NativeStackScreenProps<RootStackParamList, "SteeringCertificates">;
 
-function SteeringCertificatesPage({allSteeringTasks, allAttempts}: SteeringPageProps ) {
-
+function SteeringCertificatesPage({route}: Props ) {
+    const { allSteeringTasks = [], allAttempts = [] } = route.params || {}
     const getHoursForCategory = (category: string) => {
         const categoryTaskIds = new Set(allSteeringTasks.filter(t => t.category === category).map(t => t.id)
         );
@@ -31,7 +28,7 @@ function SteeringCertificatesPage({allSteeringTasks, allAttempts}: SteeringPageP
         <YStack f={1} backgroundColor={colors.white}>
             <ScrollView contentContainerStyle={globalStyles.contentPadded} showsVerticalScrollIndicator={false}>
 
-                <YStack marginVertical="$6" gap="$2" paddingTop="$6" >
+                <YStack marginVertical="$6" gap="$2" >
                     <H2 color={colors.textPrimary} fontWeight="795">
                         Steering Certificates
                     </H2>
@@ -39,11 +36,9 @@ function SteeringCertificatesPage({allSteeringTasks, allAttempts}: SteeringPageP
                                          onPress={() => {}}/>
                 </YStack>
 
-                {/*<Spacer size="$6"></Spacer>*/}
-
                 <XStack alignItems="center" gap="$3" marginVertical="$6">
                     <Separator borderColor={colors.border} f={1}/>
-                    <Text color={colors.textMuted} fontSize={12} letterSpacing={1.4} fontWeight="500">
+                    <Text color={colors.textMuted} fontSize={13} letterSpacing={1.4} fontWeight="600">
                         CERTIFICATE CATEGORIES
                     </Text>
                     <Separator borderColor={colors.border} f={1}/>
