@@ -20,6 +20,7 @@ import DateTimePicker from "@react-native-community/datetimepicker";
 import { useDatabase } from "@nozbe/watermelondb/hooks";
 import UserInformation from "@/src/models/UserInformation";
 import * as ImagePicker from "expo-image-picker";
+import * as LocalAuthentication from "expo-local-authentication";
 
 function ProfileCreationPage() {
     const database = useDatabase();
@@ -93,8 +94,21 @@ function ProfileCreationPage() {
         setSubmitted(true);
         if (!isFormValid || saving) return;
 
-        setSaving(true);
+        // Authenticate before saving the profile
+        const hasHardware = await LocalAuthentication.hasHardwareAsync();
+        const isEnrolled = await LocalAuthentication.isEnrolledAsync();
 
+        if (hasHardware && isEnrolled) {
+            const result = await LocalAuthentication.authenticateAsync({
+                promptMessage: "Authenticate to save your profile",
+                fallbackLabel: "Use passcode",
+                cancelLabel: "Cancel",
+            });
+
+            if (!result.success) return; // silently abort — user cancelled or failed
+        }
+
+        setSaving(true);
         try {
             const fullAddress = `${street}, ${city}, ${postalCode}, ${country}`;
 
