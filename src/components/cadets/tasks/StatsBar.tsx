@@ -1,6 +1,10 @@
 import {CadetTask} from "@/src/model/cadets/tasks";
+import {useEffect, useState} from "react";
 import {XStack, YStack, Text} from "tamagui";
 import {colors} from "@/src/constants/style";
+import {database} from "@/src/databaseConfig/index.native";
+import TaskShipType from "@/src/models/TaskShipType";
+import {getSelectedShipTypeId} from "@/src/storage/shipType";
 
 interface StatsBarProps {
     tasks: CadetTask[];
@@ -22,9 +26,49 @@ function StatDivider() {
 }
 
 function StatsBar({tasks} : StatsBarProps) {
+    const [totalTasks, setTotalTasks] = useState(tasks.length);
+
+    useEffect(() => {
+        let isMounted = true;
+
+        async function loadTotalTasks() {
+            try {
+                const [allTasksCount, selectedShipTypeId, taskShipTypeLinks] = await Promise.all([
+                    database.collections.get('tasks').query().fetchCount(),
+                    getSelectedShipTypeId(),
+                    database.collections.get<TaskShipType>('task_ship_types').query().fetch(),
+                ]);
+
+                const linkedTaskIds = new Set(taskShipTypeLinks.map(link => link.taskId));
+                const generalTasksCount = allTasksCount - linkedTaskIds.size;
+                const selectedShipTypeTaskIds = selectedShipTypeId
+                    ? new Set(
+                        taskShipTypeLinks
+                            .filter(link => link.shipTypeId === selectedShipTypeId)
+                            .map(link => link.taskId)
+                    )
+                    : new Set<string>();
+
+                if (isMounted) {
+                    setTotalTasks(generalTasksCount + selectedShipTypeTaskIds.size);
+                }
+            } catch (error) {
+                console.error('Failed to load total task count for stats bar:', error);
+                if (isMounted) {
+                    setTotalTasks(tasks.length);
+                }
+            }
+        }
+
+        loadTotalTasks();
+
+        return () => {
+            isMounted = false;
+        };
+    }, [tasks.length]);
+
     const started = tasks.filter(t => t.status?.toLowerCase() === 'started').length;
     const finished = tasks.filter(t => t.status?.toLowerCase() === 'finished').length;
-    const signed = tasks.filter(t => t.status?.toLowerCase() === 'signed').length;
     const completed = tasks.filter(t => t.completed).length;
 
     return (
@@ -37,7 +81,7 @@ function StatsBar({tasks} : StatsBarProps) {
                 shadowRadius={8}
                 shadowOffset={{ width: 0, height: 2 }}
         >
-            <StatItem value={tasks.length} label="Total" color={colors.primary} />
+            <StatItem value={totalTasks} label="Total" color={colors.primary} />
             <StatDivider/>
             <StatItem value={started} label="Active" color="#059669" />
             <StatDivider />
