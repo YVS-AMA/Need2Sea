@@ -5,6 +5,7 @@ import { Asset } from 'expo-asset'
 export async function seedTasks() {
     try {
         const collection = database.collections.get('tasks')
+        const taskShipTypesCollection = database.collections.get('task_ship_types')
 
         const existingCount = await collection.query().fetchCount()
         if (existingCount > 0) {
@@ -41,26 +42,38 @@ export async function seedTasks() {
         console.log(`Parsed total ${allRows.length} task rows`)
 
         await database.write(async () => {
-            const records = allRows.map(row =>
-                collection.prepareCreate(rec => {
+            const taskRecords: any[] = []
+            const linkRecords: any[] = []
+
+            for (const row of allRows) {
+                const compatibleShipTypes: string[] = row.Compatible_ship_types
+                    ? row.Compatible_ship_types.split(';').map((id: string) => id.trim()).filter(Boolean)
+                    : []
+
+                const taskRecord = collection.prepareCreate((rec: any) => {
                     rec.title = row.Task
                     rec.description = ""
                     rec.category = row.category
                     rec.isStarred = false
-
-                    rec.compatibleShipTypes = row.Compatible_ship_types
-                        ? row.Compatible_ship_types.split(';').map(id => id.trim())
-                        : []
                     // You can categorize based on competence/skill if needed
-
                 })
-            )
 
-            await database.batch(...records)
+                taskRecords.push(taskRecord)
+
+                for (const shipTypeId of compatibleShipTypes) {
+                    const linkRecord = taskShipTypesCollection.prepareCreate((rec: any) => {
+                        rec.taskId = taskRecord.id
+                        rec.shipTypeId = shipTypeId
+                    })
+                    linkRecords.push(linkRecord)
+                }
+            }
+
+            await database.batch(...taskRecords, ...linkRecords)
             console.log('Batch operation completed')
+            console.log(`Seeded ${taskRecords.length} tasks`)
+            console.log(`Seeded ${linkRecords.length} task_ship_types links`)
         })
-
-        console.log(`Seeded ${allRows.length} tasks`)
     } catch (error) {
         console.error('Error in seedTasks:', error)
         throw error

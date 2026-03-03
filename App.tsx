@@ -47,7 +47,7 @@ export default function App() {
             const shipTypes = await database.get('ship_types').query().fetch();
             const tasks = await database.get('tasks').query().fetch();
             const links = await database.get('task_ship_types').query().fetch();
-
+            setShipTypes(shipTypes);
             console.log('SHIP TYPES SAMPLE (first 10):');
             console.log('SHIP TYPES SAMPLE (first 10):');
             shipTypes.slice(0, 10).forEach((st, i) => {
