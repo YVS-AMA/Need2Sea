@@ -69,6 +69,24 @@ export default appSchema({
                 { name: 'created_at', type: 'number' },
                 { name: 'updated_at', type: 'number' },
             ]
+        }),
+
+        tableSchema({
+            name: 'journeys',
+            columns: [
+                { name: 'journey_id', type: 'string', isIndexed: true },
+                { name: 'imo_number', type: 'string', isIndexed: true },
+                { name: 'ship_name', type: 'string' },
+                { name: 'ship_callsign', type: 'string' },
+                { name: 'name_supervising_officer', type: 'string' },
+                { name: 'name_captain', type: 'string' },
+                { name: 'start_date', type: 'number' },
+                { name: 'end_date', type: 'number' },
+                { name: 'created_at', type: 'number' },
+                { name: 'updated_at', type: 'number' },
+                { name: 'ship_type_id', type: 'string', isIndexed: true },
+            ]
+
         })
     ]
 })

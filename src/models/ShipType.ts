@@ -9,6 +9,7 @@ export default class ShipType extends Model {
 
     static associations = {
         task_ship_types: { type: 'has_many' as const, foreignKey: 'ship_type_id' },
+        journeys: { type: 'has_many' as const, foreignKey: 'ship_type_id' }, // 👈 add this
     }
 
     @field('ship_type') shipType!: string
