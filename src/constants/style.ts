@@ -1,5 +1,7 @@
-import {Platform, StyleSheet} from 'react-native';
-import {NAVBAR_WIDTH} from "@/src/components/cadets/Navbar";
+import {Dimensions, Platform, StyleSheet} from 'react-native';
+
+const { width } = Dimensions.get("window");
+export const NAVBAR_WIDTH = width * 0.82;
 
 export const colors = {
     primary:         '#09637E',
