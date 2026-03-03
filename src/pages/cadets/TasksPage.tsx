@@ -1,5 +1,5 @@
 import {CadetTask, TaskFilterType} from "@/src/model/cadets/tasks";
-import {useMemo, useState} from "react";
+import {useEffect, useMemo, useState} from "react";
 import getStatusConfig from "@/src/utils/tasks-status";
 import {Theme} from "@tamagui/web";
 import {SizableText, XStack, YStack, Text, ScrollView} from "tamagui";
@@ -9,6 +9,11 @@ import CadetTaskFilters from "@/src/components/cadets/tasks/CadetTaskFilters";
 import StatsBar from "@/src/components/cadets/tasks/StatsBar";
 import CadetAllTaskCard from "@/src/components/cadets/tasks/all-task-page/CadetAllTaskCard";
 import TaskDetails from "@/src/components/cadets/tasks/all-task-page/TaskDetails";
+import {database} from "@/src/databaseConfig/index.native";
+import Task from "@/src/models/Task";
+import TaskAttempt from "@/src/models/TaskAttempt";
+import TaskShipType from "@/src/models/TaskShipType";
+import {getSelectedShipTypeId} from "@/src/storage/shipType";
 
 
 
@@ -26,37 +31,123 @@ interface TasksPageCadetsProps {
     onOpenTask?: (task: CadetTask) => void;
 }
 
+function mapAttemptStatusToTaskStatus(status?: string): TaskFilterType {
+    switch (status) {
+        case "approved":
+            return "signed";
+        case "awaiting_approval":
+            return "finished";
+        case "redo":
+        case "incomplete":
+            return "started";
+        default:
+            return "undone";
+    }
+}
 
 function TasksPageCadets({tasks = [], onToggleFavorite, onOpenTask}: TasksPageCadetsProps){
 
     const [activeFilter, setActiveFilter] = useState<TaskFilterType>('all');
     const [selectedTask, setSelectedTask] = useState<CadetTask | null>(null);
     const [sheetOpen, setSheetOpen] = useState(false);
+    const [loadedTasks, setLoadedTasks] = useState<CadetTask[]>(tasks);
+
+    useEffect(() => {
+        let isMounted = true;
+
+        async function loadTasks() {
+            if (tasks.length > 0) {
+                if (isMounted) {
+                    setLoadedTasks(tasks);
+                }
+                return;
+            }
+
+            try {
+                const [allTasks, taskShipTypeLinks, taskAttempts, selectedShipTypeId] = await Promise.all([
+                    database.collections.get<Task>("tasks").query().fetch(),
+                    database.collections.get<TaskShipType>("task_ship_types").query().fetch(),
+                    database.collections.get<TaskAttempt>("task_attempts").query().fetch(),
+                    getSelectedShipTypeId(),
+                ]);
+
+                const linkedTaskIds = new Set(taskShipTypeLinks.map(link => link.taskId));
+                const selectedShipTypeTaskIds = new Set(
+                    taskShipTypeLinks
+                        .filter(link => link.shipTypeId === selectedShipTypeId)
+                        .map(link => link.taskId)
+                );
+
+                const latestAttemptByTaskId = new Map<string, TaskAttempt>();
+                taskAttempts.forEach(attempt => {
+                    const existingAttempt = latestAttemptByTaskId.get(attempt.taskId);
+                    if (!existingAttempt || existingAttempt.updatedAt.getTime() < attempt.updatedAt.getTime()) {
+                        latestAttemptByTaskId.set(attempt.taskId, attempt);
+                    }
+                });
+
+                const scopedTasks = allTasks
+                    .filter(task => !linkedTaskIds.has(task.id) || selectedShipTypeTaskIds.has(task.id))
+                    .map(task => {
+                        const latestAttempt = latestAttemptByTaskId.get(task.id);
+                        const status = latestAttempt
+                            ? mapAttemptStatusToTaskStatus(String(latestAttempt.status))
+                            : "undone";
+
+                        return {
+                            id: task.id,
+                            title: task.title,
+                            description: task.description || undefined,
+                            category: task.category || undefined,
+                            status,
+                            completed: status === "signed",
+                            isFavorite: task.isStarred,
+                            startDate: latestAttempt?.createdAt ?? undefined,
+                        } satisfies CadetTask;
+                    });
+
+                if (isMounted) {
+                    setLoadedTasks(scopedTasks);
+                }
+            } catch (error) {
+                console.error("Failed to load tasks for TasksPage:", error);
+                if (isMounted) {
+                    setLoadedTasks(tasks);
+                }
+            }
+        }
+
+        loadTasks();
+
+        return () => {
+            isMounted = false;
+        };
+    }, [tasks]);
 
     const sortedTasks = useMemo(() => {
-        return [...tasks].sort((a, b) => {
+        return [...loadedTasks].sort((a, b) => {
             const pa = getStatusConfig(a.status).priority;
             const pb = getStatusConfig(b.status).priority;
             return pa - pb;
         });
-    }, [tasks]);
+    }, [loadedTasks]);
 
 
 
     const filterCounts = useMemo(() => {
         const counts: Record<TaskFilterType, number> = {
-            all: tasks.length,
+            all: loadedTasks.length,
             started: 0,
             finished: 0,
             signed: 0,
             undone: 0
-        }
-        tasks.forEach(t => {
+        };
+        loadedTasks.forEach(t => {
             const s = t.status?.toLowerCase() as TaskFilterType;
             if (s in counts) counts[s]++;
-        })
+        });
         return counts;
-    }, [tasks]);
+    }, [loadedTasks]);
 
     const filteredTasks = useMemo(() => {
         if (activeFilter === 'all') return sortedTasks;
@@ -78,7 +169,7 @@ function TasksPageCadets({tasks = [], onToggleFavorite, onOpenTask}: TasksPageCa
     }, [filteredTasks])
 
 
-    const startedCount = tasks.filter(t => t.status?.toLowerCase() === 'started').length;
+    const startedCount = loadedTasks.filter(t => t.status?.toLowerCase() === 'started').length;
 
 
     return (
@@ -106,7 +197,7 @@ function TasksPageCadets({tasks = [], onToggleFavorite, onOpenTask}: TasksPageCa
                         )}
                     </XStack>
                     <Text fontSize={13} color={colors.textSecondary} marginBottom="$3" >
-                        {tasks.length} tasks · {startedCount} in progress
+                        {loadedTasks.length} tasks · {startedCount} in progress
                     </Text>
                     <ScrollView horizontal showsHorizontalScrollIndicator={false}>
                         <XStack paddingBottom="$1">
