@@ -22,9 +22,11 @@ import DateTimePicker from "@react-native-community/datetimepicker";
 import { useDatabase } from "@nozbe/watermelondb/hooks";
 import Journey from "@/src/models/Journey";
 import ShipType from "@/src/models/ShipType";
+import {useNavigation} from "@react-navigation/native";
 
 function CreateJourneyPage() {
     const database = useDatabase();
+    const navigation = useNavigation();
 
     const [shipName, setShipName] = useState("");
     const [shipCallsign, setShipCallsign] = useState("");
@@ -90,9 +92,11 @@ function CreateJourneyPage() {
                     journey.startDate = startDate!;
                     journey.endDate = endDate!;
                     journey.shipTypeId = selectedShipType!.id;
+                    journey.isActive = true;
                 });
             });
             alert("Journey created successfully!");
+            navigation.navigate("Home");
         } catch (error) {
             console.error(error);
             alert("Failed to create journey.");

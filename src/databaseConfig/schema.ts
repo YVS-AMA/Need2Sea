@@ -82,6 +82,7 @@ export default appSchema({
                 { name: 'name_captain', type: 'string' },
                 { name: 'start_date', type: 'number' },
                 { name: 'end_date', type: 'number' },
+                { name: 'is_active', type: 'boolean' },
                 { name: 'created_at', type: 'number' },
                 { name: 'updated_at', type: 'number' },
                 { name: 'ship_type_id', type: 'string', isIndexed: true },
