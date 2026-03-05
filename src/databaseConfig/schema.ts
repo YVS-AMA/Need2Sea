@@ -8,11 +8,15 @@ export default appSchema({
         tableSchema({
             name: 'user_informations',
             columns: [
-                { name: 'student_name', type: 'string' },
+                { name: 'name', type: 'string' },
                 { name: 'address', type: 'string' },
                 { name: 'birthdate', type: 'number' },
                 { name: 'seafarers_book_nr', type: 'string' },
                 { name: 'profile_photo_uri', type: 'string' },
+                { name: 'institution', type: 'string' },
+                { name: 'email_address', type: 'string' },
+                { name: 'phone_number', type: 'string' },
+                { name: 'role', type: 'string' },
                 { name: 'created_at', type: 'number' },
                 { name: 'updated_at', type: 'number' },
             ]

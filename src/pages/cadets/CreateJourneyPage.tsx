@@ -1,4 +1,4 @@
-import {colors, globalStyles} from "@/src/constants/style";
+import {colors} from "@/src/constants/style";
 import {
     Button,
     Card,
@@ -15,9 +15,6 @@ import {
     Platform,
     Pressable,
     ScrollView,
-    Modal,
-    FlatList,
-    TouchableOpacity,
 } from "react-native";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { useDatabase } from "@nozbe/watermelondb/hooks";
@@ -25,6 +22,8 @@ import Journey from "@/src/models/Journey";
 import ShipType from "@/src/models/ShipType";
 import {useNavigation} from "@react-navigation/native";
 import { Q } from "@nozbe/watermelondb";
+import {SelectModal} from "@/src/components/SelectModal";
+import {Ionicons} from "@expo/vector-icons";
 
 function CreateJourneyPage() {
     const database = useDatabase();
@@ -126,9 +125,20 @@ function CreateJourneyPage() {
         >
             <ScrollView contentContainerStyle={{ paddingBottom: 48 }}>
                 <YStack padding="$4" gap="$5">
+                    <XStack paddingTop={"$4"} alignItems="center" justifyContent="flex-start">
+                    <Button>
+                        <Ionicons
+                            name="arrow-back"
+                            size={24}
+                            color={colors.primary}
+                            onPress={() => navigation.navigate("Settings")}
+                        />
+
+                    </Button>
                     <SizableText size="$9" fontWeight="800" color={colors.primary}>
                         Create Journey
                     </SizableText>
+                    </XStack>
 
                     {/* Ship Information */}
                     <Card padding="$3.5" borderRadius="$6" backgroundColor={colors.white}>
@@ -265,53 +275,28 @@ function CreateJourneyPage() {
                 </YStack>
             </ScrollView>
 
-            {/* Ship Type Modal */}
-            <Modal
+            <SelectModal
                 visible={showShipTypeDropdown}
-                transparent
-                animationType="fade"
-                onRequestClose={() => setShowShipTypeDropdown(false)}
-            >
-                <Pressable
-                    style={globalStyles.modalOverlay}
-                    onPress={() => setShowShipTypeDropdown(false)}
-                >
-                    <View style={globalStyles.modalSheet}>
-                        <SizableText size="$6" fontWeight="700" marginBottom="$3">
-                            Select Ship Type
-                        </SizableText>
-                        <FlatList
-                            data={shipTypes}
-                            keyExtractor={(item) => item.id}
-                            renderItem={({ item }) => (
-                                <TouchableOpacity
-                                    style={[
-                                        globalStyles.modalOption,
-                                        selectedShipType?.id === item.id && globalStyles.modalOptionSelected,
-                                    ]}
-                                    onPress={() => {
-                                        setSelectedShipType(item);
-                                        setShowShipTypeDropdown(false);
-                                    }}
-                                >
-                                    <SizableText
-                                        size="$4"
-                                        color={selectedShipType?.id === item.id ? colors.primary : colors.secondary}
-                                        fontWeight={selectedShipType?.id === item.id ? "700" : "400"}
-                                    >
-                                        {item.shipType}
-                                    </SizableText>
-                                </TouchableOpacity>
-                            )}
-                            ListEmptyComponent={
-                                <SizableText size="$3" color={colors.secondary} textAlign="center">
-                                    No ship types available.
-                                </SizableText>
-                            }
-                        />
-                    </View>
-                </Pressable>
-            </Modal>
+                onClose={() => setShowShipTypeDropdown(false)}
+                title="Select Ship Type"
+                options={shipTypes.map((shipType) => ({
+                    id: shipType.id,
+                    label: shipType.shipType,
+                    value: shipType,
+                }))}
+                selectedValue={
+                    selectedShipType
+                        ? {
+                            id: selectedShipType.id,
+                            label: selectedShipType.shipType,
+                            value: selectedShipType,
+                        }
+                        : undefined
+                }
+                onSelect={(option) => setSelectedShipType(option.value)}
+            />
+
+
         </KeyboardAvoidingView>
     );
 }

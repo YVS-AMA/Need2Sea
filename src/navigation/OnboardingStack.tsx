@@ -1,5 +1,5 @@
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
-import ProfileCreationPage from "@/src/pages/cadets/onboarding/ProfileCreationPage";
+import CreateProfilePage from "@/src/pages/cadets/onboarding/CreateProfilePage";
 import WelcomePage from "@/src/pages/cadets/onboarding/WelcomePage";
 
 const Stack = createNativeStackNavigator();
@@ -21,7 +21,7 @@ export default function OnboardingStack() {
             />
             <Stack.Screen
                 name="CreateProfile"
-                component={ProfileCreationPage}
+                component={CreateProfilePage}
             />
         </Stack.Navigator>
     );

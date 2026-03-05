@@ -68,6 +68,8 @@ function JourneyPage() {
                                     j.isActive = false;
                                 });
                             });
+                            toast.success("Journey ended successfully!");
+                            navigation.navigate("Settings")
                         } catch (e) {
                             console.error(e);
                             toast.error("Failed to end journey.");
@@ -97,6 +99,7 @@ function JourneyPage() {
                                 await journey.destroyPermanently();
                             });
                             navigation.navigate("Settings")
+                            toast.success("Journey deleted successfully!");
                         } catch (e) {
                             console.error(e);
                             toast.error( "Failed to delete journey.");
