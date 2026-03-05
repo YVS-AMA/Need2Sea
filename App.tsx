@@ -4,12 +4,15 @@ import { NavigationContainer } from "@react-navigation/native";
 import { DatabaseProvider } from "@nozbe/watermelondb/react";
 import { registerRootComponent } from "expo";
 import "@tamagui/native/setup-zeego";
+import { Toaster } from "sonner-native";
 
 import config from "./tamagui.config";
 import { database } from "@/src/databaseConfig/index.native";
 import { navigationRef } from "@/src/refs/navigation-ref";
 import {initDatabase} from "@/src/databaseConfig/initDatabase";
 import RootNavigator from "@/src/navigation/RootNavigator";
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import { GestureHandlerRootView } from "react-native-gesture-handler";
 
 
 export default function App() {
@@ -32,15 +35,20 @@ export default function App() {
     if (!ready) return;
 
     return (
+        <GestureHandlerRootView>
         <TamaguiProvider config={config} defaultTheme="light">
-            <DatabaseProvider database={database}>
-                <NavigationContainer ref={navigationRef}>
-                    <View style={{ flex: 1 }}>
-                        <RootNavigator />
-                    </View>
-                </NavigationContainer>
-            </DatabaseProvider>
+            <SafeAreaProvider>
+                <DatabaseProvider database={database}>
+                    <NavigationContainer ref={navigationRef}>
+                            <View style={{flex: 1}}>
+                                <RootNavigator/>
+                                <Toaster/>
+                            </View>
+                    </NavigationContainer>
+                </DatabaseProvider>
+            </SafeAreaProvider>
         </TamaguiProvider>
+        </GestureHandlerRootView>
     );
 }
 

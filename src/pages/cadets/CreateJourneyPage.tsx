@@ -9,6 +9,7 @@ import {
     XStack,
 } from "tamagui";
 import { useState, useMemo, useEffect } from "react";
+import { toast } from "sonner-native";
 import {
     KeyboardAvoidingView,
     Platform,
@@ -23,6 +24,7 @@ import { useDatabase } from "@nozbe/watermelondb/hooks";
 import Journey from "@/src/models/Journey";
 import ShipType from "@/src/models/ShipType";
 import {useNavigation} from "@react-navigation/native";
+import { Q } from "@nozbe/watermelondb";
 
 function CreateJourneyPage() {
     const database = useDatabase();
@@ -80,6 +82,16 @@ function CreateJourneyPage() {
         setSubmitted(true);
         if (!isFormValid || saving) return;
 
+        const activeJourneys = await database
+            .get<Journey>("journeys")
+            .query(Q.where("is_active", true))
+            .fetch();
+
+        if (activeJourneys.length > 0) {
+            toast.success("You already have an active journey.");
+            return;
+        }
+
         setSaving(true);
         try {
             await database.write(async () => {
@@ -95,11 +107,11 @@ function CreateJourneyPage() {
                     journey.isActive = true;
                 });
             });
-            alert("Journey created successfully!");
+            toast.success("Journey created successfully!");
             navigation.navigate("Home");
         } catch (error) {
             console.error(error);
-            alert("Failed to create journey.");
+            toast.error( "Failed to create journey.");
         } finally {
             setSaving(false);
         }

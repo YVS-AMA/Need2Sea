@@ -21,6 +21,7 @@ import {useNavigation} from "@react-navigation/native";
 import {Ionicons} from "@expo/vector-icons";
 import {RouteProp, useRoute} from "@react-navigation/core";
 import { RootStackParamList } from "@/src/navigation/MainStack";
+import { toast } from "sonner-native";
 
 function JourneyPage() {
     const route = useRoute<RouteProp<RootStackParamList, "Journey">>();
@@ -69,7 +70,7 @@ function JourneyPage() {
                             });
                         } catch (e) {
                             console.error(e);
-                            Alert.alert("Error", "Failed to end journey.");
+                            toast.error("Failed to end journey.");
                         } finally {
                             setActing(false);
                         }
@@ -98,7 +99,7 @@ function JourneyPage() {
                             navigation.navigate("Settings")
                         } catch (e) {
                             console.error(e);
-                            Alert.alert("Error", "Failed to delete journey.");
+                            toast.error( "Failed to delete journey.");
                         } finally {
                             setActing(false);
                         }

@@ -21,6 +21,7 @@ import { useDatabase } from "@nozbe/watermelondb/hooks";
 import UserInformation from "@/src/models/UserInformation";
 import * as ImagePicker from "expo-image-picker";
 import * as LocalAuthentication from "expo-local-authentication";
+import { toast } from "sonner-native";
 
 function ProfileCreationPage() {
     const database = useDatabase();
@@ -41,9 +42,8 @@ function ProfileCreationPage() {
     const pickImage = async () => {
         const permission =
             await ImagePicker.requestMediaLibraryPermissionsAsync();
-
         if (!permission.granted) {
-            alert("Photo permission is required.");
+            toast.error("Photo permission is required.");
             return;
         }
 
@@ -125,11 +125,10 @@ function ProfileCreationPage() {
                         user.updatedAt = new Date();
                     });
             });
-
-            alert("Profile saved successfully!");
+            toast.success("Profile saved successfully!");
         } catch (error) {
             console.error(error);
-            alert("Failed to save profile.");
+            toast.error( "Failed to save profile.");
         } finally {
             setSaving(false);
         }

@@ -1,13 +1,12 @@
 import { colors } from "@/src/constants/style";
 import { Card, ScrollView, SizableText, View, YStack } from "tamagui";
 import { useEffect, useState } from "react";
-import { FlatList, Pressable, StyleSheet } from "react-native";
+import {  Pressable } from "react-native";
 import { useDatabase } from "@nozbe/watermelondb/hooks";
 import Journey from "@/src/models/Journey";
 import {RootStackParamList} from "@/src/navigation/MainStack";
 import {useNavigation} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
-
 
 function JourneysPage() {
     const database = useDatabase();
@@ -28,8 +27,11 @@ function JourneysPage() {
     const renderJourney = ({ item }: { item: Journey }) => (
         <Pressable
             style={({ pressed }) => [
-                styles.cardWrapper,
-                { opacity: pressed ? 0.85 : 1, width: "100%" }
+                { opacity: pressed ? 0.85 : 1,
+                    flex: 1,
+                    width: "100%"
+
+                }
             ]}
             onPress={() => navigation.navigate("Journey", { journeyId: item.id })}
         >
@@ -58,8 +60,10 @@ function JourneysPage() {
     const AddButton = () => (
         <Pressable
             style={({ pressed }) => [
-                styles.cardWrapper,
-                { opacity: pressed ? 0.85 : 1, width: "100%" }
+                { opacity: pressed ? 0.85 : 1,
+                    flex: 1,
+                    width: "100%"
+                }
             ]}
             onPress={() => navigation.navigate("CreateJourney")}
         >
@@ -92,58 +96,21 @@ function JourneysPage() {
     return (
         <ScrollView contentContainerStyle={{ paddingTop: 28, paddingBottom: 48 }} backgroundColor={colors.background}>
             <YStack padding="$4" gap="$5">
-                <FlatList
-                    data={items}
-                    keyExtractor={(item, i) => item.type === "journey" ? item.data.id : `add-${i}`}
-                    contentContainerStyle={styles.list}
-                    ListHeaderComponent={
-                        <SizableText size="$9" fontWeight="800" color={colors.primary} style={styles.header}>
-                            Journeys
-                        </SizableText>
-                    }
-                    ListEmptyComponent={null}
-                    renderItem={({ item }) => (
-                        <View style={styles.row}>
-                            {item.type === "journey" ? (
-                                <View style={styles.cell}>
-                                    {renderJourney({ item: item.data })}
-                                </View>
-                            ) : (
-                                <View style={styles.cell}>
-                                    <AddButton />
-                                </View>
-                            )}
-                        </View>
-                    )}
-                />
-
-            </YStack></ScrollView>
-);
+                <SizableText size="$9" fontWeight="800" color={colors.primary}>
+                    Journeys
+                </SizableText>
+                {items.map((item, i) => (
+                    <View key={item.type === "journey" ? item.data.id : `add-${i}`} style={{ width: "100%" }}>
+                        {item.type === "journey" ? (
+                            renderJourney({ item: item.data })
+                        ) : (
+                            <AddButton />
+                        )}
+                    </View>
+                ))}
+            </YStack>
+        </ScrollView>
+    );
 }
-
-    const PADDING = 16;
-
-    const styles = StyleSheet.create({
-        list: {
-            padding: PADDING,
-            paddingBottom: 48,
-        },
-        header: {
-            marginBottom: 20,
-        },
-        row: {
-            flexDirection: "row",
-            marginBottom: GAP,
-            width: "100%",
-        },
-        cell: {
-            flex: 1,
-            width: "100%",
-        },
-        cardWrapper: {
-            flex: 1,
-            width: "100%",
-        },
-    });
 
     export default JourneysPage;
