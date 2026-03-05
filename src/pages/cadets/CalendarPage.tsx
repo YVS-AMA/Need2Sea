@@ -1,11 +1,12 @@
 import {CadetTask} from "@/src/model/cadets/tasks";
-import {useMemo, useState} from "react";
+import React, {useMemo, useState} from "react";
 import {colors} from "@/src/constants/style";
-import {ScrollView, XStack, YStack, Text, Button, SizableText} from "tamagui";
+import {ScrollView, XStack, YStack, Text, SizableText} from "tamagui";
 import { Calendar, DateData } from 'react-native-calendars';
 import CalendarTaskCard from "@/src/components/cadets/tasks/calendar-page/CalendarTaskCard";
 import {Theme} from "@tamagui/web";
 import {Inbox} from "@tamagui/lucide-icons";
+import Navbar from "@/src/components/cadets/Navbar";
 
 
 const mockTasks: CadetTask[] = [
@@ -99,6 +100,7 @@ function CadetCalendarPage() {
                     )}
                 </YStack>
             </ScrollView>
+            <Navbar currentRoute={"Settings"}/>
         </YStack>
         </Theme>
     )

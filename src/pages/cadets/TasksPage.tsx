@@ -1,5 +1,5 @@
 import {CadetTask, TaskFilterType} from "@/src/model/cadets/tasks";
-import {useMemo, useState} from "react";
+import React, {useMemo, useState} from "react";
 import getStatusConfig from "@/src/utils/tasks-status";
 import {Theme} from "@tamagui/web";
 import {SizableText, XStack, YStack, Text, ScrollView} from "tamagui";
@@ -9,6 +9,7 @@ import CadetTaskFilters from "@/src/components/cadets/tasks/CadetTaskFilters";
 import StatsBar from "@/src/components/cadets/tasks/StatsBar";
 import CadetAllTaskCard from "@/src/components/cadets/tasks/all-task-page/CadetAllTaskCard";
 import TaskDetails from "@/src/components/cadets/tasks/all-task-page/TaskDetails";
+import Navbar from "@/src/components/cadets/Navbar";
 
 
 
@@ -173,6 +174,7 @@ function TasksPageCadets({tasks = [], onToggleFavorite, onOpenTask}: TasksPageCa
                 <TaskDetails task={selectedTask} open={sheetOpen} onClose={() => setSheetOpen(false)}
                                  onToggleFavorite={onToggleFavorite}
                 />
+                <Navbar currentRoute={"Tasks"}/>
 
             </YStack>
         </Theme>
