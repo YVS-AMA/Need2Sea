@@ -8,11 +8,15 @@ export default appSchema({
         tableSchema({
             name: 'user_informations',
             columns: [
-                { name: 'student_name', type: 'string' },
+                { name: 'name', type: 'string' },
                 { name: 'address', type: 'string' },
                 { name: 'birthdate', type: 'number' },
                 { name: 'seafarers_book_nr', type: 'string' },
                 { name: 'profile_photo_uri', type: 'string' },
+                { name: 'institution', type: 'string' },
+                { name: 'email_address', type: 'string' },
+                { name: 'phone_number', type: 'string' },
+                { name: 'role', type: 'string' },
                 { name: 'created_at', type: 'number' },
                 { name: 'updated_at', type: 'number' },
             ]
@@ -69,6 +73,25 @@ export default appSchema({
                 { name: 'created_at', type: 'number' },
                 { name: 'updated_at', type: 'number' },
             ]
+        }),
+
+        tableSchema({
+            name: 'journeys',
+            columns: [
+                { name: 'journey_id', type: 'string', isIndexed: true },
+                { name: 'imo_number', type: 'string', isIndexed: true },
+                { name: 'ship_name', type: 'string' },
+                { name: 'ship_callsign', type: 'string' },
+                { name: 'name_supervising_officer', type: 'string' },
+                { name: 'name_captain', type: 'string' },
+                { name: 'start_date', type: 'number' },
+                { name: 'end_date', type: 'number' },
+                { name: 'is_active', type: 'boolean' },
+                { name: 'created_at', type: 'number' },
+                { name: 'updated_at', type: 'number' },
+                { name: 'ship_type_id', type: 'string', isIndexed: true },
+            ]
+
         })
     ]
 })

@@ -369,4 +369,27 @@ export const globalStyles = StyleSheet.create({
         color:      colors.textMuted,
         fontStyle:  'italic',
     },
+
+    modalOverlay: {
+        flex: 1,
+        backgroundColor: "rgba(0,0,0,0.4)",
+        justifyContent: "flex-end",
+    },
+    modalSheet: {
+        backgroundColor: colors.white,
+        borderTopLeftRadius: 20,
+        borderTopRightRadius: 20,
+        padding: 24,
+        maxHeight: "60%",
+    },
+    modalOption: {
+        paddingVertical: 14,
+        paddingHorizontal: 8,
+        borderBottomWidth: StyleSheet.hairlineWidth,
+        borderBottomColor: colors.surface,
+    },
+    modalOptionSelected: {
+        backgroundColor: colors.background,
+        borderRadius: 8,
+    },
 });
