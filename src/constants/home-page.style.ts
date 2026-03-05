@@ -5,6 +5,7 @@ export const TILES = [
     {
         key:     'ship',
         label:   'Ship\nInformation',
+        pageName: 'ShipInformation',
         icon:    'boat',
         color:   '#0E7490',
         light:   '#CFFAFE',

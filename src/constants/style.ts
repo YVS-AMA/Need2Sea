@@ -392,4 +392,11 @@ export const globalStyles = StyleSheet.create({
         backgroundColor: colors.background,
         borderRadius: 8,
     },
+
+    // Use on View
+    divider: {
+        height: StyleSheet.hairlineWidth,
+        backgroundColor: "#e5e7eb",
+        marginBottom: 4,
+    },
 });
