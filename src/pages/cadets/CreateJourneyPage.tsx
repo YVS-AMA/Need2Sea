@@ -131,7 +131,7 @@ function CreateJourneyPage() {
                             name="arrow-back"
                             size={24}
                             color={colors.primary}
-                            onPress={() => navigation.navigate("Settings")}
+                            onPress={() => navigation.navigate("Journeys")}
                         />
 
                     </Button>

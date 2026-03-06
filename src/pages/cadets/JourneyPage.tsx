@@ -69,7 +69,7 @@ function JourneyPage() {
                                 });
                             });
                             toast.success("Journey ended successfully!");
-                            navigation.navigate("Settings")
+                            navigation.navigate("Journeys")
                         } catch (e) {
                             console.error(e);
                             toast.error("Failed to end journey.");
@@ -98,7 +98,7 @@ function JourneyPage() {
                             await database.write(async () => {
                                 await journey.destroyPermanently();
                             });
-                            navigation.navigate("Settings")
+                            navigation.navigate("Journeys")
                             toast.success("Journey deleted successfully!");
                         } catch (e) {
                             console.error(e);
@@ -138,7 +138,7 @@ function JourneyPage() {
                                     name="arrow-back"
                                     size={24}
                                     color={colors.primary}
-                                    onPress={() => navigation.navigate("Settings")}
+                                    onPress={() => navigation.navigate("Journeys")}
                                 />
 
                             </Button>
