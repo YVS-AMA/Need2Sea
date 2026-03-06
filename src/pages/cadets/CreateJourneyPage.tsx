@@ -20,14 +20,17 @@ import DateTimePicker from "@react-native-community/datetimepicker";
 import { useDatabase } from "@nozbe/watermelondb/hooks";
 import Journey from "@/src/models/Journey";
 import ShipType from "@/src/models/ShipType";
-import {useNavigation} from "@react-navigation/native";
+import {useNavigation, useRoute, RouteProp} from "@react-navigation/native";
 import { Q } from "@nozbe/watermelondb";
 import {SelectModal} from "@/src/components/SelectModal";
 import {Ionicons} from "@expo/vector-icons";
+import {RootStackParamList} from "@/src/navigation/MainStack";
 
 function CreateJourneyPage() {
     const database = useDatabase();
     const navigation = useNavigation();
+    const route = useRoute<RouteProp<RootStackParamList, "CreateJourney">>();
+    const isFirstJourney = route.params?.isFirstJourney;
 
     const [shipName, setShipName] = useState("");
     const [shipCallsign, setShipCallsign] = useState("");
@@ -123,18 +126,19 @@ function CreateJourneyPage() {
             style={{ flex: 1, backgroundColor: colors.background }}
             behavior={Platform.OS === "ios" ? "padding" : undefined}
         >
-            <ScrollView contentContainerStyle={{ paddingBottom: 48 }}>
+            <ScrollView contentContainerStyle={{ paddingVertical: 48 }}>
                 <YStack padding="$4" gap="$5">
                     <XStack paddingTop={"$4"} alignItems="center" justifyContent="flex-start">
-                    <Button>
-                        <Ionicons
-                            name="arrow-back"
-                            size={24}
-                            color={colors.primary}
-                            onPress={() => navigation.navigate("Journeys")}
-                        />
-
-                    </Button>
+                    {!isFirstJourney && (
+                        <Button>
+                            <Ionicons
+                                name="arrow-back"
+                                size={24}
+                                color={colors.primary}
+                                onPress={() => navigation.navigate("Journeys")}
+                            />
+                        </Button>
+                    )}
                     <SizableText size="$9" fontWeight="800" color={colors.primary}>
                         Create Journey
                     </SizableText>

@@ -10,6 +10,7 @@ export const TILES = [
         color:   '#0E7490',
         light:   '#CFFAFE',
         accent:  '#06B6D4',
+        availableInOverview: false,
     },
     {
         key:     'tasks',
@@ -19,6 +20,7 @@ export const TILES = [
         light:   '#CCFBF1',
         accent:  '#14B8A6',
         tall:    true,
+        availableInOverview: false,
     },
     {
         key:     'projects',
@@ -27,6 +29,7 @@ export const TILES = [
         color:   '#1D4ED8',
         light:   '#DBEAFE',
         accent:  '#3B82F6',
+        availableInOverview: true,
     },
     {
         key:     'colregs',
@@ -35,6 +38,7 @@ export const TILES = [
         color:   '#7C3AED',
         light:   '#EDE9FE',
         accent:  '#8B5CF6',
+        availableInOverview: true,
     },
     {
         key:     'steering',
@@ -43,6 +47,7 @@ export const TILES = [
         color:   '#B45309',
         light:   '#FEF3C7',
         accent:  '#F59E0B',
+        availableInOverview: true,
     },
 ]
 

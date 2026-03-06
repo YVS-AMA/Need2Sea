@@ -7,7 +7,7 @@ import {
     XStack,
     Spinner, Button,
 } from "tamagui";
-import {Alert, Image, ScrollView} from "react-native";
+import {Alert, DevSettings, Image, ScrollView} from "react-native";
 import {
     User,
     Mail,
@@ -25,7 +25,7 @@ import Navbar from "@/src/components/cadets/Navbar";
 import {useNavigation} from "@react-navigation/native";
 import InfoRow from "@/src/components/cadets/profile/InfoRow";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import {database} from "@/src/databaseConfig/index.native";
+import {toast} from "sonner-native";
 
 function ProfilePage() {
     const database = useDatabase();
@@ -58,10 +58,16 @@ function ProfilePage() {
                 {
                     text: "Reset",
                     onPress: async () => {
-                        await AsyncStorage.clear();
-                        await database.write(async () => {
-                            await database.unsafeResetDatabase();
-                        });
+                        try {
+                            await database.write(async () => {
+                                await database.unsafeResetDatabase();
+                            });
+                            await AsyncStorage.clear();
+                            DevSettings.reload();
+                        } catch (e) {
+                            console.error("Reset failed:", e);
+                            toast.error("Failed to reset database.");
+                        }
                     },
                     style: "destructive",
                 },
@@ -250,7 +256,7 @@ function ProfilePage() {
 
             </YStack>
         </ScrollView>
-            <Navbar currentRoute={"Profile"}  /> />
+            <Navbar currentRoute={"Profile"}  />
         </View>
     );
 }

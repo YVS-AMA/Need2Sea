@@ -1,5 +1,5 @@
 import { colors } from "@/src/constants/style";
-import { Card, ScrollView, SizableText, View, YStack } from "tamagui";
+import {Button, Card, ScrollView, SizableText, View, XStack, YStack} from "tamagui";
 import { useEffect, useState } from "react";
 import {  Pressable } from "react-native";
 import { useDatabase } from "@nozbe/watermelondb/hooks";
@@ -7,6 +7,9 @@ import Journey from "@/src/models/Journey";
 import {RootStackParamList} from "@/src/navigation/MainStack";
 import {useNavigation} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
+import {Ionicons} from "@expo/vector-icons";
+import OverviewButton from "@/src/components/cadets/journeys/OverviewButton";
+import AddButton from "@/src/components/cadets/journeys/AddButton";
 
 function JourneysPage() {
     const database = useDatabase();
@@ -57,48 +60,31 @@ function JourneysPage() {
         </Pressable>
     );
 
-    const AddButton = () => (
-        <Pressable
-            style={({ pressed }) => [
-                { opacity: pressed ? 0.85 : 1,
-                    flex: 1,
-                    width: "100%"
-                }
-            ]}
-            onPress={() => navigation.navigate("CreateJourney")}
-        >
-            <Card
-                padding="$4"
-                borderRadius="$6"
-                backgroundColor={colors.white}
-                borderWidth={2}
-                borderColor={colors.border}
-                borderStyle="dashed"
-                flex={1}
-                justifyContent="center"
-                alignItems="center"
-                minHeight={100}
-                width="100%"
-            >
-                <SizableText size="$9" color={colors.secondary} lineHeight={40}>
-                    +
-                </SizableText>
-            </Card>
-        </Pressable>
-    );
-
-
     const items: Array<{ type: "journey"; data: Journey } | { type: "add" }> = [
         ...journeys.map((j) => ({ type: "journey" as const, data: j })),
         { type: "add" as const },
     ];
 
     return (
-        <ScrollView contentContainerStyle={{ paddingTop: 28, paddingBottom: 48 }} backgroundColor={colors.background}>
+        <ScrollView contentContainerStyle={{ paddingVertical: 48 }} backgroundColor={colors.background}>
             <YStack padding="$4" gap="$5">
-                <SizableText size="$9" fontWeight="800" color={colors.primary}>
-                    Journeys
-                </SizableText>
+                <XStack paddingTop={"$4"} alignItems="center" justifyContent="flex-start">
+                    <Button>
+                        <Ionicons
+                            name="arrow-back"
+                            size={24}
+                            color={colors.primary}
+                            onPress={() => navigation.navigate("Profile")}
+                        />
+                    </Button>
+                    <SizableText size="$9" fontWeight="800" color={colors.primary}>
+                        Journeys
+                    </SizableText>
+                </XStack>
+
+                {/* Overview card — always shown at top */}
+                <OverviewButton />
+
                 {items.map((item, i) => (
                     <View key={item.type === "journey" ? item.data.id : `add-${i}`} style={{ width: "100%" }}>
                         {item.type === "journey" ? (
@@ -113,4 +99,4 @@ function JourneysPage() {
     );
 }
 
-    export default JourneysPage;
+export default JourneysPage;
