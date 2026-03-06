@@ -2,7 +2,7 @@ import {colors, globalStyles} from "@/src/constants/style";
 import {
     SizableText,
     YStack,
-    XStack, View, Card,
+    XStack, View, Card, Button,
 } from "tamagui";
 import {useState, useEffect, useCallback, useRef, useMemo} from "react";
 import {
@@ -19,16 +19,17 @@ import Section from "@/src/components/cadets/shipInformation/Section";
 import Journey from "@/src/models/Journey";
 import {Ionicons} from "@expo/vector-icons";
 import {toast} from "sonner-native";
+import {useNavigation} from "@react-navigation/native";
 
 
 
 function ShipInformationPage() {
     const database = useDatabase();
+    const navigation = useNavigation();
     const [shipInfoId, setShipInfoId] = useState<string | null>(null);
     const [activeJourney, setActiveJourney] = useState<Journey | null>(null);
     const shipInfoIdRef = useRef<string | null>(null);
 
-// keep in sync
     shipInfoIdRef.current = shipInfoId;
 
     const [lengthOverall, setLengthOverall] = useState("");
@@ -380,9 +381,21 @@ function ShipInformationPage() {
             <ScrollView contentContainerStyle={{ paddingVertical: 48 }}>
                 <YStack padding="$4" gap="$4">
                     <YStack gap="$1">
+                        <XStack alignItems="center" justifyContent="space-between">
+                        <Button>
+                            <Ionicons
+                                name="arrow-back"
+                                size={24}
+                                color={colors.primary}
+                                onPress={() => navigation.navigate("Home")}
+                            />
+
+                        </Button>
+
                         <SizableText size="$9" fontWeight="bold" color={colors.primary}>
                             Ship Information
                         </SizableText>
+                        </XStack>
 
                         <Card borderRadius="$6" backgroundColor={colors.white} overflow="hidden">
                             <YStack

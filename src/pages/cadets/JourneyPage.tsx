@@ -127,7 +127,7 @@ function JourneyPage() {
             style={{ flex: 1, backgroundColor: colors.background }}
             behavior={Platform.OS === "ios" ? "padding" : undefined}
         >
-            <ScrollView contentContainerStyle={{ paddingTop: 28, paddingBottom: 48 }}>
+            <ScrollView contentContainerStyle={{ paddingVertical: 48}}>
                 <YStack padding="$4" gap="$5">
 
                     <YStack gap="$1">

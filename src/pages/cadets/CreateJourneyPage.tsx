@@ -123,7 +123,7 @@ function CreateJourneyPage() {
             style={{ flex: 1, backgroundColor: colors.background }}
             behavior={Platform.OS === "ios" ? "padding" : undefined}
         >
-            <ScrollView contentContainerStyle={{ paddingBottom: 48 }}>
+            <ScrollView contentContainerStyle={{ paddingVertical: 48 }}>
                 <YStack padding="$4" gap="$5">
                     <XStack paddingTop={"$4"} alignItems="center" justifyContent="flex-start">
                     <Button>
