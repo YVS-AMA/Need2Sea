@@ -50,9 +50,11 @@ export default class ShipInformation extends Model {
     @field('cargo_tanks') cargoTanks!: number;
     @field('cargo_pumps') cargoPumps!: number;
     @field('pipelines') pipelines!: string;
-    @field('anchors') anchors!: number;
-    @field('cables') cables!: number;
-    @field('shackles') shackles!: number;
+    @field('anchor_port') anchorPort!: number;
+    @field('anchor_starboard') anchorStarboard!: number;
+    @field('anchor_spare') anchorSpare!: number;
+    @field('cable_diameter') cableDiameter!: number;
+    @field('cable_length') cableLength!: number;
     @field('navigational_equipment') navigationalEquipment!: string;
     @field('journey_id') journeyId!: string;
 
