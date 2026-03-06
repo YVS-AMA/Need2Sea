@@ -69,6 +69,23 @@ export default appSchema({
                 { name: 'created_at', type: 'number' },
                 { name: 'updated_at', type: 'number' },
             ]
-        })
+        }),
+        tableSchema({
+            name: 'voyage',
+            columns: [
+                { name: 'voyage_id', type: 'string' },
+                { name: 'voyage_type', type: 'string' },
+                { name: 'starting_time', type: 'number' },
+                { name: 'ending_time', type: 'number' },
+                { name: 'start_location', type: 'string' },
+                { name: 'start_country', type: 'string' },
+                { name: 'end_location', type: 'string' },
+                { name: 'end_country', type: 'string' },
+                { name: 'remarks', type: 'string', isOptional: true },
+                { name: 'status', type: 'string' },
+            ],
+
+        }),
+
     ]
 })
