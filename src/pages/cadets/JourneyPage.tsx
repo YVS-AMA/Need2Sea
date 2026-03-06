@@ -22,6 +22,7 @@ import {Ionicons} from "@expo/vector-icons";
 import {RouteProp, useRoute} from "@react-navigation/core";
 import { RootStackParamList } from "@/src/navigation/MainStack";
 import { toast } from "sonner-native";
+import { Q } from "@nozbe/watermelondb";
 
 function JourneyPage() {
     const route = useRoute<RouteProp<RootStackParamList, "Journey">>();
@@ -80,6 +81,37 @@ function JourneyPage() {
                 },
             ]
         );
+    };
+
+    const handleMarkAsActive = async () => {
+        if (!journey || acting) return;
+        setActing(true);
+        try {
+            await database.write(async () => {
+                // Deactivate any currently active journeys first
+                const activeJourneys = await database
+                    .get<Journey>("journeys")
+                    .query(Q.where("is_active", true))
+                    .fetch();
+                for (const active of activeJourneys) {
+                    await active.update((j) => {
+                        j.isActive = false;
+                    });
+                }
+                // Mark this journey as active
+                await journey.update((j) => {
+                    j.isActive = true;
+                    j.endDate = undefined;
+                });
+            });
+            toast.success("Journey marked as active!");
+            navigation.navigate("Home")
+        } catch (e) {
+            console.error(e);
+            toast.error("Failed to activate journey.");
+        } finally {
+            setActing(false);
+        }
     };
 
     const handleDeleteJourney = () => {
@@ -221,19 +253,33 @@ function JourneyPage() {
                     )}
 
                     {!isActive && (
-                        <Button
-                            size="$5"
-                            backgroundColor={colors.white}
-                            borderWidth={1}
-                            borderColor={colors.danger}
-                            disabled={acting}
-                            opacity={acting ? 0.6 : 1}
-                            onPress={handleDeleteJourney}
-                        >
-                            <Button.Text fontWeight="bold" color={colors.danger}>
-                                {acting ? "Deleting..." : "Delete Journey"}
-                            </Button.Text>
-                        </Button>
+                        <YStack gap="$3">
+                            <Button
+                                size="$5"
+                                backgroundColor={colors.success}
+                                disabled={acting}
+                                opacity={acting ? 0.6 : 1}
+                                onPress={handleMarkAsActive}
+                            >
+                                <Button.Text fontWeight="bold" color={colors.white}>
+                                    {acting ? "Activating..." : "Mark as Active"}
+                                </Button.Text>
+                            </Button>
+
+                            <Button
+                                size="$5"
+                                backgroundColor={colors.white}
+                                borderWidth={1}
+                                borderColor={colors.danger}
+                                disabled={acting}
+                                opacity={acting ? 0.6 : 1}
+                                onPress={handleDeleteJourney}
+                            >
+                                <Button.Text fontWeight="bold" color={colors.danger}>
+                                    {acting ? "Deleting..." : "Delete Journey"}
+                                </Button.Text>
+                            </Button>
+                        </YStack>
                     )}
                 </YStack>
             </ScrollView>

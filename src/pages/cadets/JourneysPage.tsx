@@ -8,6 +8,8 @@ import {RootStackParamList} from "@/src/navigation/MainStack";
 import {useNavigation} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {Ionicons} from "@expo/vector-icons";
+import OverviewButton from "@/src/components/cadets/journeys/OverviewButton";
+import AddButton from "@/src/components/cadets/journeys/AddButton";
 
 function JourneysPage() {
     const database = useDatabase();
@@ -58,37 +60,6 @@ function JourneysPage() {
         </Pressable>
     );
 
-    const AddButton = () => (
-        <Pressable
-            style={({ pressed }) => [
-                { opacity: pressed ? 0.85 : 1,
-                    flex: 1,
-                    width: "100%"
-                }
-            ]}
-            onPress={() => navigation.navigate("CreateJourney")}
-        >
-            <Card
-                padding="$4"
-                borderRadius="$6"
-                backgroundColor={colors.white}
-                borderWidth={2}
-                borderColor={colors.border}
-                borderStyle="dashed"
-                flex={1}
-                justifyContent="center"
-                alignItems="center"
-                minHeight={100}
-                width="100%"
-            >
-                <SizableText size="$9" color={colors.secondary} lineHeight={40}>
-                    +
-                </SizableText>
-            </Card>
-        </Pressable>
-    );
-
-
     const items: Array<{ type: "journey"; data: Journey } | { type: "add" }> = [
         ...journeys.map((j) => ({ type: "journey" as const, data: j })),
         { type: "add" as const },
@@ -105,12 +76,15 @@ function JourneysPage() {
                             color={colors.primary}
                             onPress={() => navigation.navigate("Profile")}
                         />
-
                     </Button>
                     <SizableText size="$9" fontWeight="800" color={colors.primary}>
                         Journeys
                     </SizableText>
                 </XStack>
+
+                {/* Overview card — always shown at top */}
+                <OverviewButton />
+
                 {items.map((item, i) => (
                     <View key={item.type === "journey" ? item.data.id : `add-${i}`} style={{ width: "100%" }}>
                         {item.type === "journey" ? (
@@ -125,4 +99,4 @@ function JourneysPage() {
     );
 }
 
-    export default JourneysPage;
+export default JourneysPage;

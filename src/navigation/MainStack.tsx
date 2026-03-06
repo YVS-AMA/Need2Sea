@@ -13,7 +13,7 @@ export type RootStackParamList = {
     Tasks: undefined;
     Journeys: undefined;
     ShipInformation: undefined;
-    CreateJourney: undefined;
+    CreateJourney: { isFirstJourney?: boolean };
     Journey: { journeyId: string };
     Profile: undefined;
 };
