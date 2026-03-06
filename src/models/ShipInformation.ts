@@ -55,7 +55,27 @@ export default class ShipInformation extends Model {
     @field('anchor_spare') anchorSpare!: number;
     @field('cable_diameter') cableDiameter!: number;
     @field('cable_length') cableLength!: number;
-    @field('navigational_equipment') navigationalEquipment!: string;
+    @field('nav_log') navLog!: string;
+    @field('nav_epirb_count') navEpirbCount!: number;
+    @field('nav_magnetic_compass_count') navMagneticCompassCount!: number;
+    @field('nav_magnetic_compass_type') navMagneticCompassType!: string;
+    @field('nav_gyro_compass_count') navGyroCompassCount!: number;
+    @field('nav_gyro_compass_type') navGyroCompassType!: string;
+    @field('nav_autopilot_type') navAutopilotType!: string;
+    @field('nav_radar_count') navRadarCount!: number;
+    @field('nav_radar_type') navRadarType!: string;
+    @field('nav_ecdis_count') navEcdisCount!: number;
+    @field('nav_ecdis_type') navEcdisType!: string;
+    @field('nav_echo_sounder_count') navEchoSounderCount!: number;
+    @field('nav_echo_sounder_type') navEchoSounderType!: string;
+    @field('nav_gps_count') navGpsCount!: number;
+    @field('nav_gps_type') navGpsType!: string;
+    @field('nav_integrated_nav_system') navIntegratedNavSystem!: string;
+    @field('nav_dp_system') navDpSystem!: string;
+    @field('nav_satcom_count') navSatcomCount!: number;
+    @field('nav_satcom_type') navSatcomType!: string;
+    @field('nav_gmdss_type') navGmdssType!: string;
+    @field('nav_other_equipment') navOtherEquipment!: string;
     @field('journey_id') journeyId!: string;
 
     @relation('journeys', 'journey_id') journey!: Journey;
