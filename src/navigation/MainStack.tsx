@@ -6,14 +6,16 @@ import JourneysPage from "@/src/pages/cadets/JourneysPage";
 import CreateJourneyPage from "@/src/pages/cadets/CreateJourneyPage";
 import JourneyPage from "@/src/pages/cadets/JourneyPage";
 import ShipInformationPage from "@/src/pages/cadets/ShipInformationPage";
+import ProfilePage from "@/src/pages/cadets/ProfilePage";
 
 export type RootStackParamList = {
     Home: undefined;
     Tasks: undefined;
-    Settings: undefined;
+    Journeys: undefined;
     ShipInformation: undefined;
     CreateJourney: undefined;
     Journey: { journeyId: string };
+    Profile: undefined;
 };
 
 const Stack = createNativeStackNavigator<RootStackParamList>();
@@ -30,14 +32,14 @@ function MainStack() {
             }}
             initialRouteName="Home"
         >
-            <Stack.Screen name="Settings" component={JourneysPage} />
+            <Stack.Screen name="Journeys" component={JourneysPage} />
             <Stack.Screen name="Home" component={HomePageCadets} />
             <Stack.Screen name="Tasks" component={TasksPageCadets} />
 
             <Stack.Screen name="ShipInformation" component={ShipInformationPage} />
-
             <Stack.Screen name="CreateJourney" component={CreateJourneyPage} />
             <Stack.Screen name="Journey" component={JourneyPage} />
+            <Stack.Screen name="Profile" component={ProfilePage} />
         </Stack.Navigator>
     );
 }
