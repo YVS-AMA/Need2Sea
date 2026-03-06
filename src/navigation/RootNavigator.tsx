@@ -78,7 +78,7 @@ export default function RootNavigator() {
 
     switch (state.status) {
         case "loading":
-        case "authenticating":      // reuse LoadingPage or swap for a Lock screen
+        case "authenticating":
             return <LoadingPage />;
 
         case "error":
