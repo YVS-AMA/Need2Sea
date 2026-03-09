@@ -4,7 +4,7 @@ import {colors} from "@/src/constants/style";
 import {steeringPageStyle} from "@/src/constants/steering-page.style";
 import {CalendarDays, Clock} from "@tamagui/lucide-icons";
 
-interface TimeValue {
+ export interface TimeValue {
     date: string,
     fromHour: string,
     toHour: string,

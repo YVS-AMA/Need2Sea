@@ -1,15 +1,34 @@
-import {H2, ScrollView, YStack} from "tamagui";
-import {colors, globalStyles} from "@/src/constants/style";
+import {VoyageType} from "@/src/models/voyages/VoyageType";
+import {DatabaseProvider, withObservables} from "@nozbe/watermelondb/react";
+import Voyage from "@/src/models/voyages/Voyage";
+import {Q} from "@nozbe/watermelondb";
+import SteeringRecordPageInner from "@/src/components/cadets/steering-certificates/voyage/SteeringRecordPageInner";
 
-function SteeringRecordPage() {
+interface SteeringRecordPageProps {
+    database: any,
+    voyageType?: VoyageType,
+    onBack?: () => void,
+}
+
+const SteeringRecordPageObserved = withObservables(
+    ['voyageType'],
+    ({ database, voyageType }: any) => ({
+        voyages: database.get<Voyage>('voyage').query(
+                Q.and(
+                    Q.where('voyage_type', voyageType),
+                    Q.where('status', 'completed'),
+                ),
+            )
+            .observe(),
+    }),
+)(SteeringRecordPageInner);
+
+
+function SteeringRecordPage({database, voyageType, onBack}: SteeringRecordPageProps) {
     return(
-        <YStack f={1} backgroundColor={colors.white}>
-            <ScrollView contentContainerStyle={globalStyles.contentPadded} showsVerticalScrollIndicator={false}>
-                <YStack marginVertical="$6" gap="$2" paddingTop="$6">
-                    <H2>Steering record: {}</H2>
-                </YStack>
-            </ScrollView>
-        </YStack>
+        <DatabaseProvider database={database}>
+            <SteeringRecordPageObserved voyageType={voyageType} onBack={onBack}/>
+        </DatabaseProvider>
 
     )
 }

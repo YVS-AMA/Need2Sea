@@ -13,6 +13,16 @@ export const steeringPageStyle = StyleSheet.create({
         marginBottom: 3,
     },
 
+    cardHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 2,
+        marginBottom: 3,
+        paddingBottom: 2,
+        borderBottomWidth: 1,
+        borderBottomColor: colors.accent,
+    },
+    headerAccent: { width: 4, height: 22, borderRadius: 2, backgroundColor: colors.primary },
     stripe: {
         width: 36,
         backgroundColor: colors.background,
@@ -147,5 +157,20 @@ export const steeringPageStyle = StyleSheet.create({
         backgroundColor: colors.surface,
         textAlign: 'center',
     },
+    sectionTitle: { fontSize: 12, fontWeight: '700', color: colors.textMuted, textTransform: 'uppercase',
+        letterSpacing: 0.8 },
+    divider: { height: 1, backgroundColor: colors.surface, marginVertical: 2 },
+    statusChip: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 5,
+        backgroundColor: colors.accent,
+        borderRadius: 20,
+        paddingHorizontal: 10,
+        paddingVertical: 4,
+        borderWidth: 1,
+        borderColor: colors.border,
+    },
+    statusChipSaved: { backgroundColor: colors.success, borderColor: colors.success + '40' },
 });
 
