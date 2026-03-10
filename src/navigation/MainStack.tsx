@@ -8,7 +8,7 @@ import JourneyPage from "@/src/pages/cadets/JourneyPage";
 import ShipInformationPage from "@/src/pages/cadets/ShipInformationPage";
 import ProfilePage from "@/src/pages/cadets/ProfilePage";
 
-export type RootStackParamList = {
+export type CadetMainStackParamList = {
     Home: undefined;
     Tasks: undefined;
     Journeys: undefined;
@@ -18,7 +18,7 @@ export type RootStackParamList = {
     Profile: undefined;
 };
 
-const Stack = createNativeStackNavigator<RootStackParamList>();
+const Stack = createNativeStackNavigator<CadetMainStackParamList>();
 
 function MainStack() {
     const { direction } = useDirection();

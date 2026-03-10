@@ -24,12 +24,12 @@ import {useNavigation, useRoute, RouteProp} from "@react-navigation/native";
 import { Q } from "@nozbe/watermelondb";
 import {SelectModal} from "@/src/components/SelectModal";
 import {Ionicons} from "@expo/vector-icons";
-import {RootStackParamList} from "@/src/navigation/MainStack";
+import {CadetMainStackParamList} from "@/src/navigation/MainStack";
 
 function CreateJourneyPage() {
     const database = useDatabase();
     const navigation = useNavigation();
-    const route = useRoute<RouteProp<RootStackParamList, "CreateJourney">>();
+    const route = useRoute<RouteProp<CadetMainStackParamList, "CreateJourney">>();
     const isFirstJourney = route.params?.isFirstJourney;
 
     const [shipName, setShipName] = useState("");

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import {  Pressable } from "react-native";
 import { useDatabase } from "@nozbe/watermelondb/hooks";
 import Journey from "@/src/models/Journey";
-import {RootStackParamList} from "@/src/navigation/MainStack";
+import {CadetMainStackParamList} from "@/src/navigation/MainStack";
 import {useNavigation} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {Ionicons} from "@expo/vector-icons";
@@ -14,7 +14,7 @@ import AddButton from "@/src/components/cadets/journeys/AddButton";
 function JourneysPage() {
     const database = useDatabase();
     const [journeys, setJourneys] = useState<Journey[]>([]);
-    const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+    const navigation = useNavigation<NativeStackNavigationProp<CadetMainStackParamList>>();
 
     useEffect(() => {
         if (!database) return;

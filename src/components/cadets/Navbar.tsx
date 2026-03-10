@@ -1,5 +1,5 @@
 import {Animated, Dimensions, Platform, TouchableOpacity} from "react-native";
-import {RootStackParamList} from "@/src/navigation/MainStack";
+import {CadetMainStackParamList} from "@/src/navigation/MainStack";
 import {useCallback, useEffect, useRef} from "react";
 import {useDirection} from "@/src/navigation/NavigationDirection";
 import {navigationRef} from "@/src/refs/navigation-ref";
@@ -17,7 +17,7 @@ const tabs = [
 
 const { width } = Dimensions.get('window');
 export const NAVBAR_WIDTH = width * 0.82;
-const TAB_ORDER: (keyof RootStackParamList)[] = ["Profile", "Home", "Tasks"];
+const TAB_ORDER: (keyof CadetMainStackParamList)[] = ["Profile", "Home", "Tasks"];
 const TAB_WIDTH = NAVBAR_WIDTH / tabs.length;
 
 interface NavbarProps {
@@ -75,8 +75,8 @@ function Navbar({currentRoute}: NavbarProps) {
 
     const handlePress = useCallback((tabName: string) => {
         if (tabName === currentRoute) return;
-        const currentIdx = TAB_ORDER.indexOf(currentRoute as keyof RootStackParamList);
-        const targetIdx  = TAB_ORDER.indexOf(tabName as keyof RootStackParamList);
+        const currentIdx = TAB_ORDER.indexOf(currentRoute as keyof CadetMainStackParamList);
+        const targetIdx  = TAB_ORDER.indexOf(tabName as keyof CadetMainStackParamList);
 
         setDirection(targetIdx > currentIdx ? 'slide_from_right' : 'slide_from_left');
 

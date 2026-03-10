@@ -20,12 +20,12 @@ import ShipType from "@/src/models/ShipType";
 import {useNavigation} from "@react-navigation/native";
 import {Ionicons} from "@expo/vector-icons";
 import {RouteProp, useRoute} from "@react-navigation/core";
-import { RootStackParamList } from "@/src/navigation/MainStack";
+import { CadetMainStackParamList } from "@/src/navigation/MainStack";
 import { toast } from "sonner-native";
 import { Q } from "@nozbe/watermelondb";
 
 function JourneyPage() {
-    const route = useRoute<RouteProp<RootStackParamList, "Journey">>();
+    const route = useRoute<RouteProp<CadetMainStackParamList, "Journey">>();
     const { journeyId } = route.params;
     const database = useDatabase();
     const navigation = useNavigation();
