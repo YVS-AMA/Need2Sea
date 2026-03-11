@@ -1,11 +1,10 @@
 import Voyage from "@/src/models/voyages/Voyage";
 import {useVoyageActions} from "@/src/hooks/cadets/useVoyage";
 import {useState} from "react";
-import {Alert, LayoutAnimation, TouchableOpacity} from "react-native";
-import {View, Text} from "tamagui";
-import {colors} from "@/src/constants/style";
+import {Alert, LayoutAnimation} from "react-native";
+import {View, Text, XStack, YStack} from "tamagui";
 import {formatHours} from "@/src/utils/voyage";
-import {Calendar, Clock} from "@tamagui/lucide-icons";
+import {ChevronDown, ChevronUp, Trash2} from "@tamagui/lucide-icons";
 import {steeringPageStyle} from "@/src/constants/steering-page.style";
 
 interface SaveEntryCardProps {
@@ -29,85 +28,81 @@ function SaveEntryCard({voyage, index}: SaveEntryCardProps) {
         hour: '2-digit', minute: '2-digit'
     })
 
+    const toggle = () => {
+        LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
+        setExpanded(e => !e);
+    }
+
     const confirmDelete = () => {
         Alert.alert('Delete entry', 'Remove this record permanently?', [
             {text: 'Cancel', style: 'cancel'},
             {
-                text: 'Delete', style: 'destructive', onPress: async () => {
-
+                text: 'Delete',
+                style: 'destructive',
+                onPress: () => {
                     LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
                     deleteVoyage(voyage);
-
-                }
-            }
+                },
+            },
         ])
-        const toggle = () => {
-            LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-            setExpanded(e => !e);
-        }
-        return (
-            <View style={steeringPageStyle.card}>
-                <View style={steeringPageStyle.stripe}>
-                    <Text style={steeringPageStyle.stripeNum}>
-                        {String(index + 1).padStart(2, '0')}
-                    </Text>
-                </View>
-
-                <TouchableOpacity style={steeringPageStyle.body} onPress={toggle}
-                                  activeOpacity={0.85}
-                                  accessibilityRole="button"
-                                  accessibilityLabel={`Entry ${index + 1}, ${voyage.routeLabel}`}>
-                    <View style={steeringPageStyle.topRow}>
-                        <Text style={steeringPageStyle.route}>
-                            {voyage.routeLabel}
-                        </Text>
-                        <Text style={steeringPageStyle.hours}>
-                            {formatHours(voyage.durationInHours)}
-                        </Text>
-                    </View>
-
-                    <View style={steeringPageStyle.metaRow}>
-                        <Calendar color={colors.primary} size={28} />
-                        <Text style={steeringPageStyle.meta}>{dateStr}</Text>
-                        <Text>-</Text>
-                        <Clock color={colors.primary} size={10} />
-                        <Text style={steeringPageStyle.meta}>{fromStr} - {tillStr}</Text>
-                    </View>
-
-                    {expanded && (
-                        <View style={steeringPageStyle.expanded}>
-                            {voyage.remarks ? (
-                                <View style={steeringPageStyle.remarksBox}>
-                                    <Text style={steeringPageStyle.remarksLabel}>
-                                        Remarks
-                                    </Text>
-                                    <Text style={steeringPageStyle.remarksText}>
-                                        {voyage.remarks}
-                                    </Text>
-                                </View>
-                            ) : (
-                                <Text style={steeringPageStyle.noRemarks}>
-                                    No remarks
-                                </Text>
-                            )}
-                            <TouchableOpacity style={steeringPageStyle.deleteBtn} onPress={confirmDelete} accessibilityRole="button"
-                                              accessibilityLabel="Delete this entry">
-                                <Text style={steeringPageStyle.deleteBtnText}>
-                                    Delete entry
-                                </Text>
-                            </TouchableOpacity>
-                        </View>
-                    )}
-                </TouchableOpacity>
-                <TouchableOpacity style={steeringPageStyle.chevronBtn} onPress={toggle}
-                                  hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-                    <Text style={steeringPageStyle.chevron}>
-                        {expanded ? '▲' : '▼'}
-                    </Text>
-                </TouchableOpacity>
-            </View>
-        )
     }
+    return (
+        <View style={steeringPageStyle.card} onPress={toggle}>
+            <View style={steeringPageStyle.stripe}>
+                <Text style={steeringPageStyle.stripeNum}>{String(index + 1).padStart(2, '0')}</Text>
+            </View>
+
+            <YStack flex={1} padding="$2" gap="$1" onPress={toggle}>
+
+                <XStack justifyContent="space-between" alignItems="flex-start">
+                    <Text style={steeringPageStyle.route} numberOfLines={1} flex={1}>
+                        {voyage.routeLabel}
+                    </Text>
+                    <Text style={steeringPageStyle.hours}>
+                        {formatHours(voyage.durationInHours)}
+                    </Text>
+                </XStack>
+
+                <XStack alignItems="center" gap="$1">
+                    <Text style={steeringPageStyle.meta}>{dateStr}</Text>
+                    <Text style={steeringPageStyle.metaSep}>·</Text>
+                    <Text style={steeringPageStyle.meta}>{fromStr} – {tillStr}</Text>
+                </XStack>
+
+                {expanded && (
+                    <YStack marginTop="$2" gap="$2">
+                        {voyage.remarks ? (
+                            <YStack style={steeringPageStyle.remarksBox}>
+                                <Text style={steeringPageStyle.remarksLabel}>Remarks</Text>
+                                <Text style={steeringPageStyle.remarksText}>{voyage.remarks}</Text>
+                            </YStack>
+                        ) : (
+                            <Text style={steeringPageStyle.noRemarks}>No remarks recorded.</Text>
+                        )}
+
+                        <XStack
+                            style={steeringPageStyle.deleteBtn}
+                            onPress={confirmDelete}
+                            alignItems="center"
+                            justifyContent="center"
+                            gap="$2"
+                        >
+                            <Trash2 size={14} color="red"/>
+                            <Text style={steeringPageStyle.deleteBtnText}>Delete entry</Text>
+                        </XStack>
+                    </YStack>
+                )}
+            </YStack>
+
+            <View style={steeringPageStyle.chevronBtn} onPress={toggle}>
+                {expanded
+                    ? <ChevronUp size={14} color="#8FA8C0"/>
+                    : <ChevronDown size={14} color="#8FA8C0"/>
+                }
+            </View>
+
+        </View>
+    );
 }
 
 

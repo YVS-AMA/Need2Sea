@@ -2,8 +2,8 @@ import Voyage from "@/src/models/voyages/Voyage";
 import {VoyageType} from "@/src/models/voyages/VoyageType";
 
 export function sumHoursForType(voyages: Voyage[], type: VoyageType): number {
-    return voyages.filter(v => v.voyageType === type).reduce(
-        (acc, v) => acc + v.durationInHours, 0);
+    return voyages.filter(v => v.voyageType === type)
+        .reduce((acc, v) => acc + v.durationInHours, 0);
 }
 
 export function formatHours(h: number): string {

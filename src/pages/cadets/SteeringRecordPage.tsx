@@ -1,36 +1,53 @@
 import {VoyageType} from "@/src/models/voyages/VoyageType";
 import {DatabaseProvider, withObservables} from "@nozbe/watermelondb/react";
 import Voyage from "@/src/models/voyages/Voyage";
-import {Q} from "@nozbe/watermelondb";
+import {Collection, Q} from "@nozbe/watermelondb";
 import SteeringRecordPageInner from "@/src/components/cadets/steering-certificates/voyage/SteeringRecordPageInner";
+import {Observable, of} from "rxjs";
 
-interface SteeringRecordPageProps {
-    database: any,
-    voyageType?: VoyageType,
-    onBack?: () => void,
+
+interface ObservedInputProps {
+    database: { get: (table: string) => Collection<Voyage> } | null;
+    voyageType: VoyageType;
+    onBack?:    () => void;
 }
 
+
+
 const SteeringRecordPageObserved = withObservables(
-    ['voyageType'],
-    ({ database, voyageType }: any) => ({
-        voyages: database.get<Voyage>('voyage').query(
-                Q.and(
+    ['database', 'voyageType'],
+    ({ database, voyageType }: ObservedInputProps) => {
+        if (!database) {
+            return { voyages: of([]) as Observable<Voyage[]> };
+        }
+        return {
+            database: of(database),
+            voyages: database.get('voyage')
+                .query(Q.and(
                     Q.where('voyage_type', voyageType),
-                    Q.where('status', 'completed'),
-                ),
-            )
-            .observe(),
-    }),
+                        Q.where('status', 'completed'),
+                    ),
+                )
+                .observe(),
+        }
+    }
 )(SteeringRecordPageInner);
 
 
-function SteeringRecordPage({database, voyageType, onBack}: SteeringRecordPageProps) {
-    return(
-        <DatabaseProvider database={database}>
-            <SteeringRecordPageObserved voyageType={voyageType} onBack={onBack}/>
-        </DatabaseProvider>
+interface SteeringRecordPageProps {
+    database: any;
+    voyageType: VoyageType;
+    onBack?: () => void;
+}
 
-    )
+
+function SteeringRecordPage({database, voyageType = VoyageType.day, onBack}: SteeringRecordPageProps) {
+    if (!database) return null;
+    return (
+        <DatabaseProvider database={database}>
+            <SteeringRecordPageObserved database={database} voyageType={voyageType} onBack={onBack}/>
+        </DatabaseProvider>
+    );
 }
 
 export default SteeringRecordPage;

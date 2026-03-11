@@ -14,36 +14,34 @@ interface EntryFormProps {
 function EntryFormVoyage({onSave, onAdd, isSaving, canAddNew}: EntryFormProps) {
 
     return (
-        <View style={steeringPageStyle.wrapper}>
-            <TouchableOpacity style={[steeringPageStyle.saveBtn, isSaving && steeringPageStyle.disabled]}
-                              onPress={onSave} disabled={isSaving}
-                              accessibilityRole="button" accessibilityLabel="Save steering record"
-                              activeOpacity={0.8}
+        <View style={{gap: 12, marginTop: 10 }}>
+            <TouchableOpacity style={[steeringPageStyle.saveBtn, isSaving && { opacity: 0.7 }, { height: 56 }]}
+                              onPress={onSave} disabled={isSaving} activeOpacity={0.8}
             >
                 {isSaving ? (
                     <ActivityIndicator color={colors.white} />
                 ) : (
-                    <View style={steeringPageStyle.btnInner}>
-                        <BadgeCheck/>
-                        <Text style={steeringPageStyle.saveBtnText}>
-                            Save Record
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                        <BadgeCheck color={colors.white} size={22} />
+                        <Text style={[steeringPageStyle.saveBtnText, { fontSize: 17 }]}>
+                            Save Steering Record
                         </Text>
                     </View>
                 )}
             </TouchableOpacity>
 
-            <TouchableOpacity style={[steeringPageStyle.addBtn, !canAddNew && steeringPageStyle.disabled]}
-                              onPress={onAdd} disabled={!canAddNew}
-                              accessibilityRole="button" accessibilityLabel="Add new steering entry"
-                              activeOpacity={0.75}
-            >
-                <View style={steeringPageStyle.btnInner}>
-                    <CirclePlus/>
-                    <Text style={steeringPageStyle.addBtnText}>
-                        Add New Entry
-                    </Text>
-                </View>
-            </TouchableOpacity>
+            {canAddNew && (
+                <TouchableOpacity style={[steeringPageStyle.addBtn, { height: 50, borderColor: colors.secondary }]}
+                                  onPress={onAdd} activeOpacity={0.75}
+                >
+                    <View style={{flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                        <CirclePlus color={colors.secondary} size={20} />
+                        <Text style={steeringPageStyle.addBtnText}>
+                            Log Another Entry
+                        </Text>
+                    </View>
+                </TouchableOpacity>
+            )}
         </View>
     );
 

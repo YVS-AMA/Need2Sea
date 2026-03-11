@@ -2,7 +2,7 @@ import {View, Text} from "tamagui";
 import {TextInput} from "react-native";
 import {colors} from "@/src/constants/style";
 import {steeringPageStyle} from "@/src/constants/steering-page.style";
-import {CalendarDays, Clock} from "@tamagui/lucide-icons";
+import {CalendarDays} from "@tamagui/lucide-icons";
 
  export interface TimeValue {
     date: string,
@@ -15,52 +15,51 @@ interface TimeInputProps {
     onChange: (value: TimeValue) => void,
 }
 
-function FormField({label, placeholder, value, onChange, flex = 1}: {
-    label: string, placeholder: string,
-    value: string, onChange: (v: string) => void, flex?: number }) {
-    return (
-        <View style={{gap: 4, flex: flex}}>
-            <Text style={{fontSize: 9, letterSpacing: 0.8}}>
-                {label}
-            </Text>
-            <TextInput style={steeringPageStyle.input}
-                       placeholder={placeholder} placeholderTextColor={colors.surface}
-                       value={value} onChangeText={onChange}
-                       keyboardType="numeric" accessibilityLabel={label}
-            />
-        </View>
-    );
-}
 
 function TimeInput({ value, onChange }: TimeInputProps) {
     const set =
         (key: keyof TimeValue) => (v: string) => onChange({...value, [key]: v})
 
     return(
-        <View style={steeringPageStyle.wrapper}>
-            <View style={{flexDirection: 'row', alignItems: 'flex-end', gap: 2}}>
-                <CalendarDays/>
-                <View style={{flex: 1}}>
-                    <Text style={{fontSize: 9, marginBottom: 2 }}>
-                        Date
-                    </Text>
-                    <TextInput style={{fontSize: 15, fontWeight: '600', color: colors.textPrimary}} placeholder="DD / MM / YYYY"
-                               placeholderTextColor={colors.surface} value={value.date}
+        <View style={{gap: 15 }}>
+            <View style={{gap: 8 }}>
+                <Text style={{ fontSize: 11, fontWeight: '700', color: colors.textSecondary }}>
+                    DATE
+                </Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', backgroundColor: colors.background,
+                    borderRadius: 12, paddingHorizontal: 12, borderWidth: 1, borderColor: colors.border }}>
+                    <CalendarDays size={20} color={colors.primary} />
+                    <TextInput style={{ flex: 1, height: 50, paddingHorizontal: 10, fontSize: 16,
+                        color: colors.textPrimary, fontWeight: '600' }} placeholder="DD / MM / YYYY"
+                               placeholderTextColor={colors.textMuted} value={value.date}
                                onChangeText={set('date')} keyboardType="numeric"
-                               accessibilityLabel="Date"
                     />
-
                 </View>
             </View>
 
-            <View style={{flexDirection: 'row', alignItems: 'flex-end', gap: 2 }}>
-                <Clock/>
-                <FormField label="From" placeholder="08:00" value={value.fromHour} onChange={set('fromHour')} />
-                <View >
-                    <Text>–</Text></View>
-                <FormField label="Till" placeholder="16:00" value={value.toHour} onChange={set('toHour')} />
+            <View style={{flexDirection: 'row', gap: 12, alignItems: 'center' }}>
+                <View style={{flex: 1, gap: 8 }}>
+                    <Text style={{ fontSize: 11, fontWeight: '700', color: colors.textSecondary }}>
+                        FROM
+                    </Text>
+                    <TextInput style={[steeringPageStyle.input, { height: 50, fontSize: 16 }]} placeholder="08:00"
+                               placeholderTextColor={colors.textMuted} value={value.fromHour}
+                               onChangeText={set('fromHour')} keyboardType="numeric"
+                    />
+                </View>
+                <Text style={{ marginTop: 25, fontWeight: 'bold', color: colors.textMuted }}>
+                    -
+                </Text>
+                <View style={{flex: 1, gap: 8 }}>
+                    <Text style={{ fontSize: 11, fontWeight: '700', color: colors.textSecondary }}>
+                        TILL
+                    </Text>
+                    <TextInput style={[steeringPageStyle.input, { height: 50, fontSize: 16 }]}
+                               placeholder="12:00" placeholderTextColor={colors.textMuted}
+                               value={value.toHour} onChangeText={set('toHour')} keyboardType="numeric"
+                    />
+                </View>
             </View>
-
         </View>
     )
 }

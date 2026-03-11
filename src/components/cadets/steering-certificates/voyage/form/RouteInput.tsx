@@ -1,13 +1,14 @@
-import { ArrowDown } from "@tamagui/lucide-icons";
+import {ArrowDown, MapPin} from "@tamagui/lucide-icons";
 import {View, Text} from "tamagui";
 import {TextInput} from "react-native";
 import {colors} from "@/src/constants/style";
+import {steeringPageStyle} from "@/src/constants/steering-page.style";
 
 export interface RouteValue {
-    fromCity:    string;
+    fromCity: string;
     fromCountry: string;
-    toCity:      string;
-    toCountry:   string;
+    toCity: string;
+    toCountry: string;
 }
 
 interface RouteInputProps {
@@ -19,16 +20,13 @@ function RouteField({label, placeholder, value, onChange, flex = 1}:
                     { label: string, placeholder: string, value: string, onChange: (v: string) => void, flex?: number })
 {
     return (
-        <View style={{gap: 4, flex}}>
-            <Text style={{fontSize: 9, letterSpacing: 0.8}}>
+        <View style={{gap: 6, flex }}>
+            <Text style={{ fontSize: 11, fontWeight: '700', color: colors.textSecondary, textTransform: 'uppercase' }}>
                 {label}
             </Text>
-            <TextInput style={{ borderWidth: 1.5, borderColor: colors.border,
-                borderRadius: 10, paddingHorizontal: 11, paddingVertical: 9, fontSize: 14,
-                fontWeight: '500', color: colors.textPrimary, backgroundColor: colors.surface}}
-                       placeholder={placeholder} placeholderTextColor={colors.accent} value={value}
+            <TextInput style={[steeringPageStyle.input, { textAlign: 'left', height: 50, paddingHorizontal: 15 }]}
+                       placeholder={placeholder} placeholderTextColor={colors.textMuted} value={value}
                        onChangeText={onChange} autoCapitalize="words"
-                       accessibilityLabel={label}
             />
         </View>
     )
@@ -39,43 +37,36 @@ function RouteInput({value, onChange}: RouteInputProps) {
         onChange({...value, [key]: v})
 
     return (
-        <View style={{gap: 1}}>
-            <View style={{gap: 1}}>
-                <View style={{flexDirection: 'row', alignItems: 'center', gap: 1 }}>
-                    <View style={[{width: 8, height: 8, borderRadius: 4, backgroundColor: colors.secondary}]}/>
-                    <Text style={{fontSize: 11, fontWeight: '700', color: colors.textMuted, textTransform: 'uppercase',
-                        letterSpacing: 0.8}}>
-                        From
-                    </Text>
+        <View style={{gap: 16 }}>
+            <View style={{gap: 10 }}>
+                <View style={{flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <MapPin size={18} color={colors.secondary} />
+                    <Text style={{ fontWeight: '800', color: colors.primary }}>DEPARTURE</Text>
                 </View>
-                <View style={{flexDirection: 'row', gap: 2}}>
-                    <RouteField label="City" placeholder="Antwerp" value={value.fromCity}
-                                onChange={set('fromCity')} flex={2}/>
+                <View style={{flexDirection: 'row', gap: 12 }}>
+                    <RouteField label="City" placeholder="e.g. Antwerp" value={value.fromCity}
+                                onChange={set('fromCity')} flex={2} />
                     <RouteField label="Country" placeholder="BE" value={value.fromCountry}
-                                onChange={set('fromCountry')} flex={1}/>
+                                onChange={set('fromCountry')} flex={1} />
                 </View>
             </View>
 
-            <View style={{flexDirection: 'row', alignItems: 'center', paddingLeft: 1, gap: 1,
-                paddingVertical: 1}}>
-                <View style={{flex: 1, height: 1, backgroundColor: colors.border}}/>
-                <ArrowDown/>
-                <View style={{flex: 1, height: 1, backgroundColor: colors.border}}/>
+            <View style={{ alignItems: 'center', marginVertical: -8 }}>
+                <View style={{ backgroundColor: colors.accent, padding: 8, borderRadius: 20 }}>
+                    <ArrowDown size={16} color={colors.white} />
+                </View>
             </View>
 
-            <View style={{gap: 1}}>
-                <View style={{flexDirection: 'row', alignItems: 'center', gap: 1 }}>
-                    <View style={{width: 8, height: 8, borderRadius: 4, backgroundColor: colors.secondary}}/>
-                    <Text style={{fontSize: 11, fontWeight: '700', color: colors.textMuted, textTransform: 'uppercase',
-                        letterSpacing: 0.8}}>
-                        To
-                    </Text>
+            <View style={{ gap: 10 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+                    <MapPin size={18} color={colors.danger} />
+                    <Text style={{ fontWeight: '800', color: colors.primary }}>ARRIVAL</Text>
                 </View>
-                <View style={{flexDirection: 'row', gap: 2}}>
-                    <RouteField label="City" placeholder="Rotterdam" value={value.toCity}
-                                onChange={set('toCity')} flex={2}/>
+                <View style={{flexDirection: 'row', gap: 12 }}>
+                    <RouteField label="City" placeholder="e.g. Rotterdam" value={value.toCity}
+                                onChange={set('toCity')} flex={2} />
                     <RouteField label="Country" placeholder="NL" value={value.toCountry}
-                                onChange={set('toCountry')} flex={1}/>
+                                onChange={set('toCountry')} flex={1} />
                 </View>
             </View>
         </View>

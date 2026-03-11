@@ -73,7 +73,7 @@ export default appSchema({
         tableSchema({
             name: 'voyage',
             columns: [
-                { name: 'voyage_id', type: 'string' },
+                { name: 'voyage_id', type: 'string', isIndexed: true },
                 { name: 'voyage_type', type: 'string' },
                 { name: 'starting_time', type: 'number' },
                 { name: 'ending_time', type: 'number' },

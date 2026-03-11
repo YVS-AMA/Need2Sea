@@ -11,21 +11,19 @@ interface RemarksInputProps {
 function RemarksInput({ value, onChangeText }: RemarksInputProps) {
     const charLimit = 300;
     return (
-        <View style={steeringPageStyle.wrapper}>
-            <View style={steeringPageStyle.labelRow}>
-                <Text style={steeringPageStyle.label}>
-                    Remarks
+        <View style={{gap: 8}}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                <Text style={{fontSize: 11, fontWeight: '700', color: colors.textSecondary }}>
+                    REMARKS
                 </Text>
-                <Text style={steeringPageStyle.counter}>
+                <Text style={{fontSize: 11, color: value.length >= charLimit ? colors.danger : colors.textMuted }}>
                     {value.length} / {charLimit}
                 </Text>
             </View>
-            <TextInput style={steeringPageStyle.textarea} multiline
-                       maxLength={charLimit} numberOfLines={4}
-                       placeholder="Weather conditions, supervisor name, course headings, any observations?"
-                       placeholderTextColor={colors.surface}
-                       value={value}
-                       onChangeText={onChangeText} textAlignVertical="top" accessibilityLabel="Remarks"
+            <TextInput style={[steeringPageStyle.textarea, { minHeight: 100, fontSize: 15, padding: 15 }]}
+                       multiline maxLength={charLimit} placeholder="Weather, course headings, observations..."
+                       placeholderTextColor={colors.textMuted} value={value} onChangeText={onChangeText}
+                       textAlignVertical="top"
             />
         </View>
     );

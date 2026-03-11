@@ -4,10 +4,10 @@ import {View, Text} from "tamagui";
 import TimeInput, { TimeValue } from "./TimeInput";
 import RemarksInput from "@/src/components/cadets/steering-certificates/voyage/form/RemarksInput";
 import EntryFormVoyage from "@/src/components/cadets/steering-certificates/voyage/form/EntryFormVoyage";
-import {useCallback, useState} from "react";
+import {useCallback, useEffect, useRef, useState} from "react";
 import { Alert } from "react-native";
 import {steeringPageStyle} from "@/src/constants/steering-page.style";
-import {Clock7, Compass, NotebookPen} from "@tamagui/lucide-icons";
+import {CheckCircle2, Clock7, Compass, NotebookPen} from "@tamagui/lucide-icons";
 import {applyTime, parseDate} from "@/src/hooks/cadets/use-date-hook";
 import RouteInput, {RouteValue} from "@/src/components/cadets/steering-certificates/voyage/form/RouteInput";
 import {colors} from "@/src/constants/style";
@@ -24,14 +24,14 @@ const EMPTY_TIME:  TimeValue  = { date: '', fromHour: '', toHour: '' };
 
 function SteeringEntryForm({voyageType, onSaved}: SteeringEntryFormProps) {
 
-    const {addVoyage} = useVoyageActions();
-    const [saving, setSaving] = useState(false);
+    const { addVoyage } = useVoyageActions();
+    const isMounted = useRef(true);
+    const [saving, setSaving] = useState(false)
     const [time, setTime] = useState<TimeValue>(EMPTY_TIME)
     const [route, setRoute] = useState<RouteValue>(EMPTY_ROUTE)
-    const [remarks,  setRemarks]  = useState('')
+    const [remarks, setRemarks] = useState('')
     const [savedOnce, setSavedOnce] = useState(false)
 
-    // const isDirty = !!(route.fromCity || route.toCity || time.date || time.fromHour || time.toHour);
 
     const resetForm = useCallback(() => {
         setRoute(EMPTY_ROUTE);
@@ -40,22 +40,31 @@ function SteeringEntryForm({voyageType, onSaved}: SteeringEntryFormProps) {
         setSavedOnce(false);
     }, []);
 
+    useEffect(() => {
+        isMounted.current = true;
+        return () => {
+            isMounted.current = false;
+        };
+    }, []);
+
     const handleSave = useCallback(async () => {
         if (!route.fromCity || !route.toCity) {
             Alert.alert('Incomplete', 'Please enter both departure and destination cities.'); return;
         }
         if (!time.date) {
-            Alert.alert('Incomplete', 'Please enter a date (DD/MM/YYYY).'); return;
+            Alert.alert('Incomplete', 'Please enter a date.'); return;
         }
         const baseDate = parseDate(time.date);
         if (!baseDate) {
-            Alert.alert('Invalid date', 'Use DD/MM/YYYY format, e.g. 05/03/2026.'); return;
+            Alert.alert('Invalid date', 'Use DD/MM/YYYY format.'); return;
         }
         if (!time.fromHour || !time.toHour) {
-            Alert.alert('Incomplete', 'Please enter the steering time range.'); return;
+            Alert.alert('Incomplete', 'Please enter the time range.'); return;
         }
+
         const startTime = applyTime(baseDate, time.fromHour);
-        const endTime   = applyTime(baseDate, time.toHour);
+        const endTime = applyTime(baseDate, time.toHour);
+
         if (endTime <= startTime) {
             Alert.alert('Invalid time', '"Till" must be after "From".'); return;
         }
@@ -72,65 +81,84 @@ function SteeringEntryForm({voyageType, onSaved}: SteeringEntryFormProps) {
                 endTime,
                 remarks,
             });
-            setSavedOnce(true);
-            onSaved?.();
+            if (isMounted.current) {
+                setSavedOnce(true);
+                onSaved?.();
+            }
         } catch (err) {
             Alert.alert('Save failed', String(err));
         } finally {
-            setSaving(false);
+            if (isMounted.current) {
+                setSaving(false);
+            }
         }
     }, [route, time, remarks, voyageType, addVoyage, onSaved]);
 
-    const handleAddNew = useCallback(() => resetForm(), [resetForm]);
-
-
-
     return (
-        <View style={steeringPageStyle.card}>
+        <View style={{ gap: 24, paddingBottom: 10 }}>
             <View style={steeringPageStyle.cardHeader}>
-                <View style={steeringPageStyle.headerAccent} />
-                <Text style={{flex: 1}}>
-                    New Entry
-                </Text>
-                <View style={[steeringPageStyle.statusChip, savedOnce && steeringPageStyle.statusChipSaved]}>
-                    <View style={[{width: 6, height: 6, borderRadius: 3, backgroundColor: colors.textSecondary},
-                        savedOnce && {backgroundColor: colors.success}]} />
-                    <Text style={[{fontSize: 11, fontWeight: '600', color: colors.textMuted},
-                        savedOnce && {color: colors.success}]}>
-                        {savedOnce ? 'Saved' : 'New'}
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+                    <View style={steeringPageStyle.headerAccent} />
+                    <Text style={{ fontSize: 20, fontWeight: '800', color: colors.textPrimary }}>
+                        Log New Entry
+                    </Text>
+                </View>
+
+                <View style={[steeringPageStyle.statusChip,
+                    savedOnce && { backgroundColor: colors.success + '15', borderColor: colors.success }
+                ]}>
+                    {savedOnce ? (
+                        <CheckCircle2 size={14} color={colors.success} />
+                    ) : (
+                        <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: colors.warning }} />
+                    )}
+                    <Text style={{
+                        fontSize: 11,
+                        fontWeight: '700',
+                        color: savedOnce ? colors.success : colors.textSecondary
+                    }}>
+                        {savedOnce ? 'SYNCED' : 'DRAFT'}
                     </Text>
                 </View>
             </View>
 
-            <View style={{gap: 1}}>
-                <Text style={steeringPageStyle.sectionTitle}>
-                    <Compass />
-                    Route
-                </Text>
+            <View style={{ gap: 16 }}>
+                <View style={steeringPageStyle.sectionTitle}>
+                    <Compass size={20} color={colors.primary} />
+                    <Text style={steeringPageStyle.sectionTitleText}>
+                        Voyage Details
+                    </Text>
+                </View>
                 <RouteInput value={route} onChange={setRoute} />
             </View>
-
             <View style={steeringPageStyle.divider} />
 
-            <View style={{gap: 1}}>
-                <Text style={steeringPageStyle.sectionTitle}>
-                    <Clock7 />
-                    Date &amp; Time
-                </Text>
+            <View style={{ gap: 16 }}>
+                <View style={steeringPageStyle.sectionTitle}>
+                    <Clock7 size={20} color={colors.primary} />
+                    <Text style={steeringPageStyle.sectionTitleText}>
+                        Steering Period
+                    </Text>
+                </View>
                 <TimeInput value={time} onChange={setTime} />
             </View>
-
             <View style={steeringPageStyle.divider} />
 
-            <View style={{gap: 1}}>
-                <Text style={steeringPageStyle.sectionTitle}>
-                    <NotebookPen />
-                    Remarks
-                </Text>
+            <View style={{ gap: 16 }}>
+                <View style={steeringPageStyle.sectionTitle}>
+                    <NotebookPen size={20} color={colors.primary} />
+                    <Text style={steeringPageStyle.sectionTitleText}>
+                        Additional Remarks
+                    </Text>
+                </View>
                 <RemarksInput value={remarks} onChangeText={setRemarks} />
             </View>
-
-            <EntryFormVoyage onSave={handleSave} onAdd={handleAddNew} isSaving={saving} canAddNew={savedOnce}/>
+            <View style={{marginTop: 8 }}>
+                <EntryFormVoyage onSave={handleSave}
+                                 onAdd={resetForm}
+                                 isSaving={saving} canAddNew={savedOnce}
+                />
+            </View>
         </View>
     );
 
