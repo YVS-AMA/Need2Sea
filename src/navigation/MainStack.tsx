@@ -4,11 +4,12 @@ import TasksPageCadets from "@/src/pages/cadets/TasksPage";
 import {useDirection} from "@/src/navigation/NavigationDirection";
 import CadetCalendarPage from "@/src/pages/cadets/CalendarPage";
 import SteeringCertificatesPage from "@/src/pages/cadets/SteeringCertificatesPage";
-import TaskAttempt from "@/src/models/TaskAttempt";
-import Task from "@/src/models/Task";
 import {VoyageType} from "@/src/models/voyages/VoyageType";
 import SteeringRecordPage from "@/src/pages/cadets/SteeringRecordPage";
 import {useDatabase} from "@nozbe/watermelondb/hooks";
+import Task from "@/src/models/Task";
+import TaskAttempt from "@/src/models/TaskAttempt";
+import {colors} from "@/src/constants/style";
 
 
 interface SteeringCertificatesParams {
@@ -43,8 +44,6 @@ function SteeringRecordScreen({ route, navigation }: SteeringRecordScreenProps) 
     );
 }
 
-
-
 const Stack = createNativeStackNavigator<RootStackParamList>();
 
 function MainStack() {
@@ -61,10 +60,16 @@ function MainStack() {
         >
             <Stack.Screen name="Settings" component={CadetCalendarPage}/>
             <Stack.Screen name="Home" component={HomePageCadets} />
-            <Stack.Screen name="SteeringCertificates" component={SteeringCertificatesPage}
-                          options={() => ({
-                              headerShown: true, headerTitle: "",
-                          })}/>
+            <Stack.Screen name="SteeringCertificates"
+                          component={SteeringCertificatesPage}
+                          options={{
+                              headerShown: true,
+                              headerTitle: "Overview",
+                              headerShadowVisible: false,
+                              headerStyle: { backgroundColor: colors.white },
+                              headerTintColor: colors.primary
+                          }}
+            />
             {/*<Stack.Screen name="Chat" component={ChatPage} />*/}
             <Stack.Screen name="SteeringRecord" component={SteeringRecordScreen}
                           options={{ headerShown: false }}

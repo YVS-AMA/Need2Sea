@@ -31,7 +31,7 @@ function SteeringRecordHeader({voyageType, entryCount, totalHours, onBack}: Stee
             <View style={steeringPageStyle.headerMainRow}>
                 <View style={steeringPageStyle.titleGroup}>
                     <Text style={steeringPageStyle.headerCategory}>
-                        Vessel Logs
+                            Vessel Logs
                     </Text>
                     <Text style={steeringPageStyle.headerTitle}>
                         {VOYAGE_TYPE_LABELS[voyageType]}
