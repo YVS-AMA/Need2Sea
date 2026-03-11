@@ -29,11 +29,11 @@ function Navbar({currentRoute}: NavbarProps) {
     const activeIndex = Math.max(0, tabs.findIndex((t) => t.name === currentRoute));
     const prevIndexRef = useRef(activeIndex);
 
-    const indicatorX   = useRef(new Animated.Value(activeIndex * TAB_WIDTH + TAB_WIDTH * 0.2)).current;
-    const indicatorW   = useRef(new Animated.Value(TAB_WIDTH * 0.6)).current;
-    const labelOpacity = useRef(tabs.map((_, i) =>
+    const indicatorX= useRef(new Animated.Value(activeIndex * TAB_WIDTH + TAB_WIDTH * 0.2)).current;
+    const indicatorW= useRef(new Animated.Value(TAB_WIDTH * 0.6)).current;
+    const labelOpacity= useRef(tabs.map((_, i) =>
         new Animated.Value(i === activeIndex ? 1 : 0))).current;
-    const iconScale    = useRef(tabs.map((_, i) =>
+    const iconScale = useRef(tabs.map((_, i) =>
         new Animated.Value(i === activeIndex ? 1.15 : 1))).current;
 
     useEffect(() => {
@@ -76,7 +76,7 @@ function Navbar({currentRoute}: NavbarProps) {
     const handlePress = useCallback((tabName: string) => {
         if (tabName === currentRoute) return;
         const currentIdx = TAB_ORDER.indexOf(currentRoute as keyof RootStackParamList);
-        const targetIdx  = TAB_ORDER.indexOf(tabName as keyof RootStackParamList);
+        const targetIdx = TAB_ORDER.indexOf(tabName as keyof RootStackParamList);
 
         setDirection(targetIdx > currentIdx ? 'slide_from_right' : 'slide_from_left');
 
@@ -86,8 +86,7 @@ function Navbar({currentRoute}: NavbarProps) {
     return (
         <View style={navbarStyles.wrapper} pointerEvents="box-none">
             <View style={navbarStyles.shadow}>
-                <BlurView intensity={Platform.OS === 'ios' ? 70 : 100} tint="light" style={navbarStyles.blur}
-                >
+                <BlurView intensity={Platform.OS === 'ios' ? 70 : 100} tint="light" style={navbarStyles.blur}>
                     <View style={navbarStyles.glassTint} />
                     <Animated.View style={[navbarStyles.pill, { left: indicatorX, width: indicatorW }]} />
                     <View style={navbarStyles.topHighlight} />
