@@ -7,7 +7,7 @@ import CenterTile from "@/src/components/supervisors/CenterTile";
 import {useNavigation} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {SupervisorMainStackParamList} from "@/src/navigation/SupervisorMainStack";
-import Navbar from "@/src/components/supervisors/Navbar";
+import Navbar from "@/src/components/Navbar";
 
 function HomePage() {
     const navigation = useNavigation<NativeStackNavigationProp<SupervisorMainStackParamList>>();

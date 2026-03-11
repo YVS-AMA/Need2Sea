@@ -9,7 +9,7 @@ import CadetTaskFilters from "@/src/components/cadets/tasks/CadetTaskFilters";
 import StatsBar from "@/src/components/cadets/tasks/StatsBar";
 import CadetAllTaskCard from "@/src/components/cadets/tasks/all-task-page/CadetAllTaskCard";
 import TaskDetails from "@/src/components/cadets/tasks/all-task-page/TaskDetails";
-import Navbar from "@/src/components/cadets/Navbar";
+import Navbar from "@/src/components/Navbar";
 
 
 

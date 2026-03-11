@@ -21,7 +21,7 @@ import {
 import { useEffect, useState } from "react";
 import { useDatabase } from "@nozbe/watermelondb/hooks";
 import UserInformation from "@/src/models/UserInformation";
-import Navbar from "@/src/components/cadets/Navbar";
+import Navbar from "@/src/components/Navbar";
 import {useNavigation} from "@react-navigation/native";
 import InfoRow from "@/src/components/cadets/profile/InfoRow";
 import AsyncStorage from "@react-native-async-storage/async-storage";

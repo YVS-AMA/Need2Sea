@@ -6,7 +6,7 @@ import { Ionicons } from "@expo/vector-icons";
 import { ScrollView, View, Text } from "tamagui";
 import ButtonsTile from "@/src/components/cadets/tasks/home-page/ButtonsTile";
 import { colors } from "@/src/constants/style";
-import Navbar from "@/src/components/cadets/Navbar";
+import Navbar from "@/src/components/Navbar";
 import { useNavigation } from "@react-navigation/native";
 import { useDatabase } from "@nozbe/watermelondb/hooks";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";

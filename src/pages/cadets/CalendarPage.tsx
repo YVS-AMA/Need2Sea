@@ -6,7 +6,7 @@ import { Calendar, DateData } from 'react-native-calendars';
 import CalendarTaskCard from "@/src/components/cadets/tasks/calendar-page/CalendarTaskCard";
 import {Theme} from "@tamagui/web";
 import {Inbox} from "@tamagui/lucide-icons";
-import Navbar from "@/src/components/cadets/Navbar";
+import Navbar from "@/src/components/Navbar";
 
 
 const mockTasks: CadetTask[] = [
