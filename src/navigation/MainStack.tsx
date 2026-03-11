@@ -6,7 +6,7 @@ import JourneysPage from "@/src/pages/cadets/JourneysPage";
 import CreateJourneyPage from "@/src/pages/cadets/CreateJourneyPage";
 import JourneyPage from "@/src/pages/cadets/JourneyPage";
 import ShipInformationPage from "@/src/pages/cadets/ShipInformationPage";
-import ProfilePage from "@/src/pages/cadets/ProfilePage";
+import ProfilePage from "@/src/pages/ProfilePage";
 
 export type CadetMainStackParamList = {
     Home: undefined;

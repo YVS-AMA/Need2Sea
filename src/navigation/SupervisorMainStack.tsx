@@ -1,4 +1,4 @@
-import ProfilePage from "@/src/pages/cadets/ProfilePage";
+import ProfilePage from "@/src/pages/ProfilePage";
 import {createNativeStackNavigator} from "@react-navigation/native-stack";
 import HomePageSupervisor from "@/src/pages/supervisors/HomePage";
 
