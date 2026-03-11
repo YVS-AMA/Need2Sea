@@ -10,14 +10,14 @@ import {Ionicons} from "@expo/vector-icons";
 
 
 const tabs = [
-    { name: "Settings", icon: "settings-outline", activeIcon: "settings" },
+    { name: "Profile", icon: "settings-outline", activeIcon: "settings" },
     { name: "Home", icon: "boat-outline", activeIcon: "boat" },
     { name: "Tasks", icon: "list-outline", activeIcon: "list" },
 ];
 
 const { width } = Dimensions.get('window');
 export const NAVBAR_WIDTH = width * 0.82;
-const TAB_ORDER: (keyof RootStackParamList)[] = ["Settings", "Home", "Tasks"];
+const TAB_ORDER: (keyof RootStackParamList)[] = ["Profile", "Home", "Tasks"];
 const TAB_WIDTH = NAVBAR_WIDTH / tabs.length;
 
 interface NavbarProps {

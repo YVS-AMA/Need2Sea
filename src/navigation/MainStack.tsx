@@ -1,15 +1,16 @@
-import {createNativeStackNavigator, NativeStackScreenProps} from "@react-navigation/native-stack";
+import { NativeStackScreenProps} from "@react-navigation/native-stack";
+import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import HomePageCadets from "@/src/pages/cadets/HomePage";
 import TasksPageCadets from "@/src/pages/cadets/TasksPage";
-import {useDirection} from "@/src/navigation/NavigationDirection";
-import CadetCalendarPage from "@/src/pages/cadets/CalendarPage";
-import SteeringCertificatesPage from "@/src/pages/cadets/SteeringCertificatesPage";
 import {VoyageType} from "@/src/models/voyages/VoyageType";
 import SteeringRecordPage from "@/src/pages/cadets/SteeringRecordPage";
 import {useDatabase} from "@nozbe/watermelondb/hooks";
 import Task from "@/src/models/Task";
 import TaskAttempt from "@/src/models/TaskAttempt";
+import { useDirection } from "@/src/navigation/NavigationDirection";
 import {colors} from "@/src/constants/style";
+import SteeringCertificatesPage from "@/src/pages/cadets/SteeringCertificatesPage";
+
 
 
 interface SteeringCertificatesParams {
@@ -23,10 +24,13 @@ interface SteeringRecordParams {
 
 
 export type RootStackParamList = {
-    Home: undefined,
-    Tasks: undefined,
-    Settings: undefined,
-    Chat: undefined,
+    Home: undefined;
+    Tasks: undefined;
+    Journeys: undefined;
+    ShipInformation: undefined;
+    CreateJourney: { isFirstJourney?: boolean };
+    Journey: { journeyId: string };
+    Profile: undefined;
     SteeringCertificates: SteeringCertificatesParams,
     SteeringRecord: SteeringRecordParams;
 }
@@ -58,7 +62,7 @@ function MainStack() {
             }}
             initialRouteName="Home"
         >
-            <Stack.Screen name="Settings" component={CadetCalendarPage}/>
+            <Stack.Screen name="Journeys" component={JourneysPage} />
             <Stack.Screen name="Home" component={HomePageCadets} />
             <Stack.Screen name="SteeringCertificates"
                           component={SteeringCertificatesPage}
@@ -70,12 +74,15 @@ function MainStack() {
                               headerTintColor: colors.primary
                           }}
             />
-            {/*<Stack.Screen name="Chat" component={ChatPage} />*/}
             <Stack.Screen name="SteeringRecord" component={SteeringRecordScreen}
                           options={{ headerShown: false }}
             />
 
             <Stack.Screen name="Tasks" component={TasksPageCadets} />
+            <Stack.Screen name="ShipInformation" component={ShipInformationPage} />
+            <Stack.Screen name="CreateJourney" component={CreateJourneyPage} />
+            <Stack.Screen name="Journey" component={JourneyPage} />
+            <Stack.Screen name="Profile" component={ProfilePage} />
         </Stack.Navigator>
     );
 }
