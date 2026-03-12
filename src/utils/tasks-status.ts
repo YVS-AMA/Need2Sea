@@ -1,31 +1,26 @@
-import {colors} from "@/src/constants/style";
-import {CheckCircle2, Circle, Clock, PenTool} from "@tamagui/lucide-icons";
-import {TaskFilterType} from "@/src/model/cadets/tasks";
+import {TaskAttemptStatus} from "@/src/models/TaskAttemptStatus";
+import {BadgeCheck, CheckCircle2, Circle, RotateCcw} from "@tamagui/lucide-icons";
 
-interface StatusConfig {
-    color: string;
-    bg: string;
-    icon: any;
-    label: string;
-    priority: number;
+const STATUS_CONFIG = {
+    [TaskAttemptStatus.incomplete]: {
+        label: "Undone", color: "#9CA3AF", bg: "#F3F4F6",
+        icon: Circle, priority: 5,
+    },
+    [TaskAttemptStatus.completed]: {
+        label: "Awaiting", color: "#D97706", bg: "#FEF3C7",
+        icon: CheckCircle2, priority: 2,
+    },
+    [TaskAttemptStatus.approved]: {
+        label: "Approved", color: "#2563EB", bg: "#EFF6FF",
+        icon: BadgeCheck, priority: 3,
+    },
+    [TaskAttemptStatus.redo]: {
+        label: "Redo", color: "#DC2626", bg: "#FEE2E2",
+        icon: RotateCcw, priority: 4,
+    },
+};
+
+export default function getStatusConfig(status: TaskAttemptStatus | null) {
+    if (status === null || status === undefined) return STATUS_CONFIG[TaskAttemptStatus.incomplete];
+    return STATUS_CONFIG[status] ?? STATUS_CONFIG[TaskAttemptStatus.incomplete];
 }
-
-function getStatusConfig  (status: string): StatusConfig {
-    const s = status?.toLowerCase();
-    switch (s) {
-        case 'finished':
-            return { color: colors.warning, bg: '#FEF3C7', icon: CheckCircle2, label: 'Waiting for Approval',
-                priority: 2 };
-        case 'started':
-            return { color: colors.success, bg: '#D1FAE5', icon: Clock, label: 'Started', priority: 1 };
-        case 'signed':
-            return { color: colors.info, bg: '#DBEAFE', icon: PenTool, label: 'Signed', priority: 3 };
-        case 'undone':
-        default:
-            return { color: colors.textSecondary, bg: colors.border, icon: Circle, label: 'Undone',
-            priority: 4};
-    }
-}
-
-
-export default getStatusConfig;
