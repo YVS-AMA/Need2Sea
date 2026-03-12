@@ -22,6 +22,8 @@ export const colors = {
     info:            '#3B82F6',
     danger:          '#EF4444',
 
+    star:            '#EAB308',
+
     // NAVBAR
     glass: {
         background:  'rgba(248,250,252,0.35)',
