@@ -109,8 +109,9 @@ function HomePageCadets() {
                         ))}
                     </View>
                 )}
+
             </ScrollView>
-            <Navbar currentRoute={"Home"} />
+            <Navbar currentRoute={"Home"}/>
         </SafeAreaView>
     );
 }

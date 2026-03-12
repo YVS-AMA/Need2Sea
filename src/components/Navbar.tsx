@@ -36,10 +36,12 @@ function Navbar({ currentRoute }: NavbarProps) {
     const activeIndex = Math.max(0, tabs.findIndex((t) => t.name === currentRoute));
     const prevIndexRef = useRef(activeIndex);
 
-    const indicatorX   = useRef(new Animated.Value(activeIndex * TAB_WIDTH + TAB_WIDTH * 0.2)).current;
-    const indicatorW   = useRef(new Animated.Value(TAB_WIDTH * 0.6)).current;
-    const labelOpacity = useRef(tabs.map((_, i) => new Animated.Value(i === activeIndex ? 1 : 0))).current;
-    const iconScale    = useRef(tabs.map((_, i) => new Animated.Value(i === activeIndex ? 1.15 : 1))).current;
+    const indicatorX= useRef(new Animated.Value(activeIndex * TAB_WIDTH + TAB_WIDTH * 0.2)).current;
+    const indicatorW= useRef(new Animated.Value(TAB_WIDTH * 0.6)).current;
+    const labelOpacity= useRef(tabs.map((_, i) =>
+        new Animated.Value(i === activeIndex ? 1 : 0))).current;
+    const iconScale = useRef(tabs.map((_, i) =>
+        new Animated.Value(i === activeIndex ? 1.15 : 1))).current;
 
     useEffect(() => {
         labelOpacity[activeIndex].setValue(1);
@@ -51,8 +53,8 @@ function Navbar({ currentRoute }: NavbarProps) {
         if (prev === activeIndex) return;
         prevIndexRef.current = activeIndex;
 
-        const fromX   = prev * TAB_WIDTH + TAB_WIDTH * 0.2;
-        const toX     = activeIndex * TAB_WIDTH + TAB_WIDTH * 0.2;
+        const fromX = prev * TAB_WIDTH + TAB_WIDTH * 0.2;
+        const toX= activeIndex * TAB_WIDTH + TAB_WIDTH * 0.2;
         const stretchW = Math.abs(activeIndex - prev) * TAB_WIDTH + TAB_WIDTH * 0.6;
         const stretchX = Math.min(fromX, toX);
 
@@ -61,17 +63,19 @@ function Navbar({ currentRoute }: NavbarProps) {
             Animated.spring(indicatorW, { toValue: stretchW, useNativeDriver: false, speed: 30, bounciness: 1 }),
         ]).start(() => {
             Animated.parallel([
-                Animated.spring(indicatorX, { toValue: toX,           useNativeDriver: false, speed: 22, bounciness: 8 }),
-                Animated.spring(indicatorW, { toValue: TAB_WIDTH * 0.6, useNativeDriver: false, speed: 22, bounciness: 8 }),
+                Animated.spring(indicatorX, { toValue: toX, useNativeDriver: false, speed: 22, bounciness: 8 }),
+                Animated.spring(indicatorW, { toValue: TAB_WIDTH * 0.6, useNativeDriver: false, speed: 22,
+                    bounciness: 8 }),
             ]).start();
         });
 
-        Animated.timing(labelOpacity[prev],        { toValue: 0, duration: 150, useNativeDriver: true }).start();
+        Animated.timing(labelOpacity[prev], { toValue: 0, duration: 150, useNativeDriver: true }).start();
         Animated.timing(labelOpacity[activeIndex], { toValue: 1, duration: 220, useNativeDriver: true }).start();
 
         Animated.sequence([
-            Animated.timing(iconScale[activeIndex], { toValue: 0.85, duration: 80,  useNativeDriver: true }),
-            Animated.spring (iconScale[activeIndex], { toValue: 1.15, useNativeDriver: true, speed: 20, bounciness: 14 }),
+            Animated.timing(iconScale[activeIndex], { toValue: 0.85, duration: 80, useNativeDriver: true }),
+            Animated.spring (iconScale[activeIndex], { toValue: 1.15, useNativeDriver: true, speed: 20,
+                bounciness: 14}),
         ]).start();
         Animated.timing(iconScale[prev], { toValue: 1, duration: 200, useNativeDriver: true }).start();
     }, [activeIndex]);
@@ -125,6 +129,7 @@ function Navbar({ currentRoute }: NavbarProps) {
             </View>
         </View>
     );
+
 }
 
 export default Navbar;

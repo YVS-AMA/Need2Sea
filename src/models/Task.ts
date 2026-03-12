@@ -24,8 +24,19 @@ export default class Task extends Model {
     @children('task_attempts')   taskAttempts!: Query<TaskAttempt>
 
     @lazy
+    completedAttempts = this.collections.get<TaskAttempt>('task_attempts')
+        .query(Q.where('status', 'completed'), Q.where('task_id', this.id))
+
+
+    @lazy
     shipTypes = this.collections
         .get<ShipType>('ship_types')
         .query(Q.on('task_ship_types', 'task_id', this.id))
+
+    async getTotalHours() {
+        const attempts = await this.taskAttempts.fetch()
+        return attempts.reduce((total, attempt) =>
+            total + attempt.durationInHours, 0)
+    }
 
 }
