@@ -1,5 +1,7 @@
-import {Platform, StyleSheet} from 'react-native';
-import {NAVBAR_WIDTH} from "@/src/components/cadets/Navbar";
+import {Dimensions, Platform, StyleSheet} from 'react-native';
+
+const { width } = Dimensions.get("window");
+export const NAVBAR_WIDTH = width * 0.82;
 
 export const colors = {
     primary:         '#09637E',
@@ -117,15 +119,22 @@ export const navbarStyles = StyleSheet.create({
 
 export const globalStyles = StyleSheet.create({
 
+    scrollContent: {
+        flexGrow: 1,
+        alignItems: "center",
+        paddingVertical: 120,
+    },
+
+    centeredContainer: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        paddingHorizontal: 32,
+    },
 
     screen: {
         flex:            1,
         backgroundColor: colors.white,
-    },
-
-    scrollContent: {
-        flex:           1,
-        paddingBottom:  120,
     },
 
     contentPadded: {
@@ -366,5 +375,35 @@ export const globalStyles = StyleSheet.create({
         fontSize:   14,
         color:      colors.textMuted,
         fontStyle:  'italic',
+    },
+
+    modalOverlay: {
+        flex: 1,
+        backgroundColor: "rgba(0,0,0,0.4)",
+        justifyContent: "flex-end",
+    },
+    modalSheet: {
+        backgroundColor: colors.white,
+        borderTopLeftRadius: 20,
+        borderTopRightRadius: 20,
+        padding: 24,
+        maxHeight: "60%",
+    },
+    modalOption: {
+        paddingVertical: 14,
+        paddingHorizontal: 8,
+        borderBottomWidth: StyleSheet.hairlineWidth,
+        borderBottomColor: colors.surface,
+    },
+    modalOptionSelected: {
+        backgroundColor: colors.background,
+        borderRadius: 8,
+    },
+
+    // Use on View
+    divider: {
+        height: StyleSheet.hairlineWidth,
+        backgroundColor: "#e5e7eb",
+        marginBottom: 4,
     },
 });

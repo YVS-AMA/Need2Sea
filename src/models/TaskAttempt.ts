@@ -22,6 +22,12 @@ export default class TaskAttempt extends Model {
     @date('created_at')        createdAt!: Date
     @date('updated_at')        updatedAt!: Date
 
+    get durationInHours(): number {
+        if (!this.completedAt || !this.createdAt) return 0;
+        const diffInMs = this.completedAt.getTime() - this.createdAt.getTime();
+        return Math.max(0, diffInMs / (1000 * 60 * 60))
+    }
+
     @relation('tasks', 'task_id')      task!: Relation<Task>
     @children('task_attempt_messages') messages!: Query<TaskAttemptMessage>
 }

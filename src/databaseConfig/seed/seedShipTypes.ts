@@ -27,9 +27,11 @@ export async function seedShipTypes() {
 
         await database.write(async () => {
             const records = rows.map(row =>
-                collection.prepareCreate((rec) => {
+                collection.prepareCreate((rec: any) => {
                     rec._raw.id = String(row.ID)
                     rec.shipType = row.TYPE_GROUPED_NAME
+                    rec.createdAt = new Date()
+                    rec.updatedAt = new Date()
                 })
             )
             await database.batch(...records)

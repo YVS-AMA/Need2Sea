@@ -6,7 +6,10 @@ import TaskAttempt from "@/src/models/TaskAttempt";
 import TaskAttemptMessage from "@/src/models/TaskAttemptMessage";
 import TaskShipType from "@/src/models/TaskShipType";
 import Task from "@/src/models/Task";
-import Device from "@/src/models/Device";
+import Journey from "@/src/models/Journey";
+import UserInformation from "@/src/models/UserInformation";
+import Voyage from "@/src/models/voyages/Voyage";
+import ShipInformation from "@/src/models/ShipInformation";
 
 const adapter = new SQLiteAdapter({
     schema,
@@ -21,11 +24,15 @@ const adapter = new SQLiteAdapter({
 export const database = new Database({
     adapter,
     modelClasses: [
-        Device,
+        UserInformation,
         ShipType,
+        Journey,
         Task,
         TaskAttempt,
         TaskAttemptMessage,
-        TaskShipType
+        TaskShipType,
+        ShipInformation,
+        TaskShipType,
+        Voyage
     ],
 });
