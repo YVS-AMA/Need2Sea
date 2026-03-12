@@ -2,59 +2,75 @@ import { useEffect, useState } from "react";
 import { database } from "@/src/databaseConfig/index.native";
 import Task from "@/src/models/Task";
 import Journey from "@/src/models/Journey";
+import TaskAttempt from "@/src/models/TaskAttempt";
 import { TaskAttemptStatus } from "@/src/models/TaskAttemptStatus";
-import { switchMap } from "rxjs/operators";
-import {Q} from "@nozbe/watermelondb";
+import { switchMap, combineLatest } from "rxjs";
+import { Q } from "@nozbe/watermelondb";
 
 export interface TaskWithStatus {
     task: Task;
     status: TaskAttemptStatus | null;
 }
 
-async function resolveStatus(task: Task): Promise<TaskWithStatus> {
-    const attempts = await task.taskAttempts
-        .extend(Q.sortBy("created_at", Q.desc), Q.take(1))
-        .fetch();
-    return {
-        task,
-        status: attempts[0]?.status ?? null,
-    };
-}
-
 function useTasksWithStatusForShipType(): TaskWithStatus[] {
-    const [tasks, setTasks] = useState<TaskWithStatus[]>([]);
+    const [items, setItems] = useState<TaskWithStatus[]>([]);
 
     useEffect(() => {
-        const sub = database
+        const tasks$ = database
             .get<Journey>("journeys")
             .query(Q.where("is_active", true))
             .observe()
             .pipe(
                 switchMap((journeys) => {
                     if (journeys.length === 0) {
-                        // If no active journey, fetch all tasks
                         return database.get<Task>("tasks").query().observe();
-                    } else {
-                        const shipTypeId = journeys[0].shipTypeId;
-                        return database
-                            .get<Task>("tasks")
-                            .query(Q.on("task_ship_types", "ship_type_id", shipTypeId))
-                            .observe();
                     }
+                    const shipTypeId = journeys[0].shipTypeId;
+                    return database
+                        .get<Task>("tasks")
+                        .query(Q.on("task_ship_types", "ship_type_id", shipTypeId))
+                        .observe();
                 })
-            )
-            .subscribe({
-                next: async (rawTasks) => {
-                    const resolved = await Promise.all(rawTasks.map(resolveStatus));
-                    setTasks(resolved);
-                },
-                error: (err) => console.error("useTasksForShipType error:", err),
-            });
+            );
+
+        const attempts$ = database
+            .get<TaskAttempt>("task_attempts")
+            .query()
+            .observe();
+
+        const sub = combineLatest([tasks$, attempts$]).subscribe({
+            next: ([rawTasks, allAttempts]) => {
+                const latestByTask = new Map<string, TaskAttemptStatus | null>();
+
+                for (const attempt of allAttempts) {
+                    const existing = latestByTask.get(attempt.taskId);
+                    if (existing === undefined) {
+                        latestByTask.set(attempt.taskId, attempt.status);
+                    }
+                }
+
+                const latestAttemptByTask = new Map<string, TaskAttempt>();
+                for (const attempt of allAttempts) {
+                    const current = latestAttemptByTask.get(attempt.taskId);
+                    if (!current || attempt.createdAt > current.createdAt) {
+                        latestAttemptByTask.set(attempt.taskId, attempt);
+                    }
+                }
+
+                const resolved: TaskWithStatus[] = rawTasks.map((task) => ({
+                    task,
+                    status: latestAttemptByTask.get(task.id)?.status ?? null,
+                }));
+
+                setItems(resolved);
+            },
+            error: (err) => console.error("useTasksWithStatusForShipType error:", err),
+        });
 
         return () => sub.unsubscribe();
     }, []);
 
-    return tasks;
+    return items;
 }
 
 export default useTasksWithStatusForShipType;

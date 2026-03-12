@@ -61,6 +61,7 @@ function TaskDetailsPage() {
         } catch {
             toast.error("Failed to update star status");
         }
+        toast.success("Star status updated");
     };
 
     const handleMarkCompleted = async () => {
