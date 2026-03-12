@@ -1,0 +1,96 @@
+import {useRoute} from "@react-navigation/native";
+import {useEffect, useState} from "react";
+import Task from "@/src/models/Task";
+import TaskAttempt from "@/src/models/TaskAttempt";
+import {database} from "@/src/databaseConfig/index.native";
+import UserInformation from "@/src/models/UserInformation";
+import {TaskAttemptStatus} from "@/src/models/TaskAttemptStatus";
+
+function CaptainFeedbackPage() {
+    const route = useRoute();
+    const {scannedPayload} = route.params as { scannedPayload: string };
+
+    const [attempt, setAttempt] = useState<TaskAttempt | null>(null);
+    const [task, setTask] = useState<Task | null>(null);
+    const [signedPayload, setSignedPayload] = useState<string | null>(null);
+
+
+    useEffect(() => {
+        async function fetchTaskData() {
+            try {
+                const data = JSON.parse(scannedPayload);
+                const attemptId = data.attempt_id;
+
+                const fetchedAttempt = await database.get<TaskAttempt>('task_attempts').find(attemptId);
+                const fetchedTask = await database.get<Task>('tasks').find(fetchedAttempt?.task_id);
+
+                setAttempt(fetchedAttempt);
+                setTask(fetchedTask);
+                setSignedPayload(scannedPayload);
+            }
+            catch (error) {
+                console.error("Error fetching task data:", error);
+            }
+        }
+        fetchTaskData();
+    }, []);
+
+    const handleSignTask = async (notes: string, isApproved: boolean) => {
+        if (!attempt) return;
+        try {
+            const users = await database.get<UserInformation>('user_informations').query().fetch();
+            const captainProfile = users[0];
+
+            if (captainProfile.role.toLowerCase() !== 'supervisor') {
+                console.error("User is not a supervisor");
+                return;
+            }
+
+            const captainSeabookNr = captainProfile.seafarersBookNr;
+            const newStatus = isApproved ? TaskAttemptStatus.approved : TaskAttemptStatus.redo;
+
+            await database.write(async () => {
+                await attempt.update(record => {
+                    record.status = newStatus;
+                    record.supervisorNotes = notes;
+                    record.signedAt = new Date();
+                    record.signedBy = captainSeabookNr;
+                });
+            });
+
+            const returnData = {
+                attemptId: attempt.id,
+                status: newStatus,
+                notes: notes,
+                captainId: captainSeabookNr,
+                signature: `signed_by_${captainSeabookNr}`
+            };
+
+            setSignedPayload(JSON.stringify(returnData));
+        }
+        catch (error) {
+            console.error("Error signing task:", error);
+        }
+    };
+
+    if (!attempt || !task)  {
+        return(
+            <YStack flex={1} justifyContent="center" alignItems="center" backgroundColor={colors.background}>
+                <Spinner size="large" color={colors.primary} />
+            </YStack>
+        )
+    }
+
+    return(
+        <ScrollView contentContainerStyle={{padding: 20, paddingBottom: 60 }} backgroundColor={colors.background}>
+            <TaskDetailsCard task={task} attempt={attempt} />
+            {!signedPayload ? (
+                <FeedbackForm onSubmit={handleSignTask} />
+            ) : (
+                <ResultQRCode payload={signedPayload} />
+            )}
+        </ScrollView>
+    )
+}
+
+export default CaptainFeedbackPage;

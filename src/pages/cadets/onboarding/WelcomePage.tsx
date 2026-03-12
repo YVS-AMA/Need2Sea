@@ -24,7 +24,7 @@ function WelcomePage() {
                 >
                     <SizableText fontWeight="800">
                         <SizableText size="$9" color={colors.secondary}>Welcome to </SizableText>
-                        <SizableText size="$9" color={colors.primary} fontWeight={"bold"}>Need2See</SizableText>
+                        <SizableText size="$9" color={colors.primary} fontWeight={"bold"}>Need2Sea</SizableText>
                     </SizableText>
 
                     <Image
@@ -43,7 +43,7 @@ function WelcomePage() {
                         textAlign="center"
                         lineHeight={24}
                     >
-                        Need2See is a comprehensive platform designed to help you stay organized and informed about your
+                        Need2Sea is a comprehensive platform designed to help you stay organized and informed about your
                         cadet training.
                     </SizableText>
 

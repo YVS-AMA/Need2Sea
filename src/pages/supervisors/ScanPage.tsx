@@ -16,7 +16,9 @@ function ScanPage() {
     const handleBarcodeScanned = (data: string) => {
         if (!hasScanned.current) {
             hasScanned.current = true;
-            setScannedData(data); // once a barcode is scanned this function doesn't fire again
+            setScannedData(data);
+
+            navigation.navigate("CaptainFeedbackPage", {scannedPayload: data})
         }
     }
 
@@ -83,7 +85,6 @@ function ScanPage() {
                 />
             </View>
 
-            {/* Scanned result - debug */}
             {scannedData ? (
                 <View style={scanPageStyle.resultContainer}>
                     <SizableText size={"$3"} color={colors.primary} opacity={0.5} marginBottom={"$1"}>

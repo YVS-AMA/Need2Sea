@@ -1,6 +1,6 @@
-import { config } from '@tamagui/config/v3';
 import { createTamagui } from 'tamagui';
 import { createTokens } from '@tamagui/core';
+import {config} from "@tamagui/config";
 
 const tokens = createTokens({
     ...config.tokens,
