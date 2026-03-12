@@ -6,17 +6,17 @@ import { Ionicons } from "@expo/vector-icons";
 import { ScrollView, View, Text } from "tamagui";
 import ButtonsTile from "@/src/components/cadets/tasks/home-page/ButtonsTile";
 import { colors } from "@/src/constants/style";
-import Navbar from "@/src/components/cadets/Navbar";
+import Navbar from "@/src/components/Navbar";
 import { useNavigation } from "@react-navigation/native";
 import { useDatabase } from "@nozbe/watermelondb/hooks";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { RootStackParamList } from "@/src/navigation/MainStack";
+import { CadetMainStackParamList } from "@/src/navigation/CadetMainStack";
 import Journey from "@/src/models/Journey";
 import { useEffect, useState, useMemo } from "react";
 import { Q } from "@nozbe/watermelondb";
 
 function HomePageCadets() {
-    const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+    const navigation = useNavigation<NativeStackNavigationProp<CadetMainStackParamList>>();
     const database = useDatabase();
     const [hasActiveJourney, setHasActiveJourney] = useState<boolean>(true);
 

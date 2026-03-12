@@ -5,13 +5,13 @@ import { colors } from "@/src/constants/style";
 import { database } from "@/src/databaseConfig/index.native";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { RootStackParamList } from "@/src/navigation/MainStack";
+import { CadetMainStackParamList } from "@/src/navigation/CadetMainStack";
 import { toast } from "sonner-native";
 import Journey from "@/src/models/Journey";
 
 const OverviewButton = () => {
     const [journeys, setJourneys] = useState<Journey[]>([]);
-    const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
+    const navigation = useNavigation<NativeStackNavigationProp<CadetMainStackParamList>>();
 
     useEffect(() => {
         const fetchJourneys = async () => {

@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { database } from "@/src/databaseConfig/index.native";
-import MainStack from "@/src/navigation/MainStack";
+import CadetMainStack from "@/src/navigation/CadetMainStack";
 import OnboardingStack from "@/src/navigation/OnboardingStack";
 import LoadingPage from "@/src/pages/LoadingPage";
 import ErrorPage from "@/src/pages/ErrorPage";
 import * as LocalAuthentication from "expo-local-authentication";
+import UserInformation from "@/src/models/UserInformation";
+import {Role} from "@/src/models/Role";
+import SupervisorMainStack from "@/src/navigation/SupervisorMainStack";
 
 type RootState =
     | { status: "loading" }
@@ -15,6 +18,7 @@ type RootState =
 
 export default function RootNavigator() {
     const [state, setState] = useState<RootState>({ status: "loading" });
+    const [user, setUser] = useState<UserInformation | null>(null);
 
     // Runs biometric auth, returns true on success
     const authenticate = async (): Promise<boolean> => {
@@ -54,6 +58,7 @@ export default function RootNavigator() {
 
                         if (authed) {
                             setState({ status: "ready" });
+                            setUser(users[0]);
                         } else {
                             // Auth failed/cancelled — stay on authenticating screen
                             // User can retry by calling authenticate again or you can
@@ -88,6 +93,6 @@ export default function RootNavigator() {
             return <OnboardingStack />;
 
         case "ready":
-            return <MainStack />;
+            return user?.role == Role.cadet ?  <CadetMainStack /> : <SupervisorMainStack/>;
     }
 }

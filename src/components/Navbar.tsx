@@ -1,5 +1,4 @@
 import {Animated, Dimensions, Platform, TouchableOpacity} from "react-native";
-import {RootStackParamList} from "@/src/navigation/MainStack";
 import {useCallback, useEffect, useRef} from "react";
 import {useDirection} from "@/src/navigation/NavigationDirection";
 import {navigationRef} from "@/src/refs/navigation-ref";
@@ -7,37 +6,48 @@ import {View} from "tamagui";
 import {colors, navbarStyles} from "@/src/constants/style";
 import {BlurView} from "expo-blur";
 import {Ionicons} from "@expo/vector-icons";
+import {Role} from "../models/Role";
+import {useRole} from "@/src/hooks/useRole";
 
-
-const tabs = [
+const CADET_TABS = [
     { name: "Profile", icon: "settings-outline", activeIcon: "settings" },
-    { name: "Home", icon: "boat-outline", activeIcon: "boat" },
-    { name: "Tasks", icon: "list-outline", activeIcon: "list" },
+    { name: "Home",    icon: "boat-outline",     activeIcon: "boat"     },
+    { name: "Tasks",   icon: "list-outline",     activeIcon: "list"     },
 ];
 
-const { width } = Dimensions.get('window');
+const BASE_TABS = [
+    { name: "Profile", icon: "settings-outline", activeIcon: "settings" },
+    { name: "Home",    icon: "boat-outline",     activeIcon: "boat"     },
+];
+
+const { width } = Dimensions.get("window");
 export const NAVBAR_WIDTH = width * 0.82;
-const TAB_ORDER: (keyof RootStackParamList)[] = ["Profile", "Home", "Tasks"];
-const TAB_WIDTH = NAVBAR_WIDTH / tabs.length;
+const MAX_TABS = 3;
 
 interface NavbarProps {
     currentRoute: string;
 }
 
-function Navbar({currentRoute}: NavbarProps) {
+function Navbar({ currentRoute }: NavbarProps) {
+    const role = useRole();
+    const tabs = role === Role.cadet ? CADET_TABS : BASE_TABS;
+    const TAB_WIDTH = NAVBAR_WIDTH / tabs.length;
+
     const { setDirection } = useDirection();
     const activeIndex = Math.max(0, tabs.findIndex((t) => t.name === currentRoute));
     const prevIndexRef = useRef(activeIndex);
 
-    const indicatorX= useRef(new Animated.Value(activeIndex * TAB_WIDTH + TAB_WIDTH * 0.2)).current;
-    const indicatorW= useRef(new Animated.Value(TAB_WIDTH * 0.6)).current;
-    const labelOpacity= useRef(tabs.map((_, i) =>
+    const indicatorX   = useRef(new Animated.Value(activeIndex * TAB_WIDTH + TAB_WIDTH * 0.2)).current;
+    const indicatorW   = useRef(new Animated.Value(TAB_WIDTH * 0.6)).current;
+
+    const labelOpacity = useRef(Array.from({ length: MAX_TABS }, (_, i) =>
         new Animated.Value(i === activeIndex ? 1 : 0))).current;
-    const iconScale = useRef(tabs.map((_, i) =>
+    const iconScale    = useRef(Array.from({ length: MAX_TABS }, (_, i) =>
         new Animated.Value(i === activeIndex ? 1.15 : 1))).current;
 
+
     useEffect(() => {
-        labelOpacity[activeIndex].setValue(1)
+        labelOpacity[activeIndex].setValue(1);
         iconScale[activeIndex].setValue(1.15);
     }, []);
 
@@ -73,20 +83,22 @@ function Navbar({currentRoute}: NavbarProps) {
         Animated.timing(iconScale[prev], { toValue: 1, duration: 200, useNativeDriver: true }).start();
     }, [activeIndex]);
 
-    const handlePress = useCallback((tabName: string) => {
-        if (tabName === currentRoute) return;
-        const currentIdx = TAB_ORDER.indexOf(currentRoute as keyof RootStackParamList);
-        const targetIdx = TAB_ORDER.indexOf(tabName as keyof RootStackParamList);
+    const handlePress = useCallback(
+        (tabName: string) => {
+            if (tabName === currentRoute) return;
+            const currentIdx = tabs.findIndex((t) => t.name === currentRoute);
+            const targetIdx  = tabs.findIndex((t) => t.name === tabName);
 
-        setDirection(targetIdx > currentIdx ? 'slide_from_right' : 'slide_from_left');
-
-        setTimeout(() => {navigationRef.current?.navigate(tabName as any)}, 0);
-        }, [currentRoute, setDirection]);
+            setDirection(targetIdx > currentIdx ? "slide_from_right" : "slide_from_left");
+            setTimeout(() => { navigationRef.current?.navigate(tabName as any); }, 0);
+        },
+        [currentRoute, setDirection, tabs]
+    );
 
     return (
         <View style={navbarStyles.wrapper} pointerEvents="box-none">
             <View style={navbarStyles.shadow}>
-                <BlurView intensity={Platform.OS === 'ios' ? 70 : 100} tint="light" style={navbarStyles.blur}>
+                <BlurView intensity={Platform.OS === "ios" ? 70 : 100} tint="light" style={navbarStyles.blur}>
                     <View style={navbarStyles.glassTint} />
                     <Animated.View style={[navbarStyles.pill, { left: indicatorX, width: indicatorW }]} />
                     <View style={navbarStyles.topHighlight} />
@@ -94,16 +106,22 @@ function Navbar({currentRoute}: NavbarProps) {
                     {tabs.map((tab, i) => {
                         const isActive = currentRoute === tab.name;
                         return (
-                            <TouchableOpacity key={tab.name} style={navbarStyles.tab}
-                                activeOpacity={0.7} onPress={() => handlePress(tab.name)}
+                            <TouchableOpacity
+                                key={tab.name}
+                                style={[navbarStyles.tab, { width: TAB_WIDTH }]}
+                                activeOpacity={0.7}
+                                onPress={() => handlePress(tab.name)}
                             >
                                 <Animated.View style={{ transform: [{ scale: iconScale[i] }] }}>
-                                    <Ionicons name={(isActive ? tab.activeIcon : tab.icon) as any}
-                                        size={24} color={isActive ? colors.secondary : colors.glass.inactiveIcon}
+                                    <Ionicons
+                                        name={(isActive ? tab.activeIcon : tab.icon) as any}
+                                        size={24}
+                                        color={isActive ? colors.secondary : colors.glass.inactiveIcon}
                                     />
                                 </Animated.View>
-                                <Animated.Text style={[navbarStyles.label, { opacity: labelOpacity[i] }]}
-                                               numberOfLines={1}
+                                <Animated.Text
+                                    style={[navbarStyles.label, { opacity: labelOpacity[i] }]}
+                                    numberOfLines={1}
                                 >
                                     {tab.name}
                                 </Animated.Text>

@@ -16,16 +16,17 @@ import {
     Calendar,
     BookOpen,
     GraduationCap,
-    Anchor, Ship,
+    Anchor, Ship, Building2,
 } from "@tamagui/lucide-icons";
 import { useEffect, useState } from "react";
 import { useDatabase } from "@nozbe/watermelondb/hooks";
 import UserInformation from "@/src/models/UserInformation";
-import Navbar from "@/src/components/cadets/Navbar";
+import Navbar from "@/src/components/Navbar";
 import {useNavigation} from "@react-navigation/native";
 import InfoRow from "@/src/components/cadets/profile/InfoRow";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {toast} from "sonner-native";
+import {Role} from "@/src/models/Role";
 
 function ProfilePage() {
     const database = useDatabase();
@@ -224,24 +225,37 @@ function ProfilePage() {
                             value={user.seafarersBookNr}
                         />
                         <View style={globalStyles.divider} />
-                        <InfoRow
-                            icon={<GraduationCap size={iconSize} color={iconColor} />}
-                            label={user.role === "cadet" ? "Institution" : "Company"}
-                            value={user.institution}
-                        />
+
+                        {user.role === Role.cadet.toString() ?
+
+                            <InfoRow
+                                icon={<GraduationCap size={iconSize} color={iconColor} />}
+                                label={"Institution"}
+                                value={user.institution}
+                            />
+                            :
+                            <InfoRow
+                                icon={<Building2 size={iconSize} color={iconColor} />}
+                                label={"Company"}
+                                value={user.institution}
+                            />
+                        }
+
+
                     </YStack>
                 </Card>
 
-                <Button
+
+                {user.role == Role.cadet.toString() &&  <Button
                     size="$5"
                     backgroundColor={colors.primary}
                     onPress={() => navigation.navigate("Journeys")}
-                    icon={<Ship color={colors.white} size={iconSize} />}
+                    icon={<Ship color={colors.white} size={iconSize}/>}
                 >
                     <Button.Text fontWeight="bold" color={colors.white}>
                         Journeys
                     </Button.Text>
-                </Button>
+                </Button>}
 
 
                 <Button
