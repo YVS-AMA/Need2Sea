@@ -6,17 +6,19 @@ import { Search, Flame } from "@tamagui/lucide-icons";
 import CadetTaskFilters from "@/src/components/cadets/tasks/CadetTaskFilters";
 import StatsBar from "@/src/components/cadets/tasks/StatsBar";
 import CadetAllTaskCard from "@/src/components/cadets/tasks/all-task-page/CadetAllTaskCard";
-import TaskDetails from "@/src/components/cadets/tasks/all-task-page/TaskDetails";
 import useTasksWithStatusForShipType, { TaskWithStatus } from "@/src/hooks/cadets/use-tasks-with-status-for-ship-type";
 import getStatusConfig from "@/src/utils/tasks-status";
 import { TaskAttemptStatus } from "@/src/models/TaskAttemptStatus";
 import LoadingPage from "@/src/pages/LoadingPage";
+import {useNavigation} from "@react-navigation/native";
+import {CadetMainStackParamList} from "@/src/navigation/CadetMainStack";
+import {NativeStackNavigationProp} from "@react-navigation/native-stack";
+import Navbar from "@/src/components/Navbar";
 
 type FilterType = 'all' | 'incomplete' | 'completed' | 'approved' | 'redo' | 'undone';
 
 const FILTER_OPTIONS: { key: FilterType; label: string }[] = [
     { key: 'all',        label: 'All Tasks'   },
-    { key: 'incomplete', label: 'In Progress' },
     { key: 'completed',  label: 'Awaiting'    },
     { key: 'approved',   label: 'Approved'    },
     { key: 'redo',       label: 'Redo'        },
@@ -30,6 +32,7 @@ function statusKey(status: TaskAttemptStatus | null): FilterType {
 
 function TasksPageCadets() {
     const items = useTasksWithStatusForShipType() || [];
+    const navigation = useNavigation<NativeStackNavigationProp<CadetMainStackParamList>>();
 
     if (!items) {
         return <LoadingPage/>
@@ -37,8 +40,6 @@ function TasksPageCadets() {
 
 
     const [activeFilter, setActiveFilter] = useState<FilterType>('all');
-    const [selectedItem, setSelectedItem] = useState<TaskWithStatus | null>(null);
-    const [sheetOpen, setSheetOpen] = useState(false);
 
     const sortedItems = useMemo(() =>
         [...items].sort((a, b) =>
@@ -67,8 +68,7 @@ function TasksPageCadets() {
     const inProgressCount = items.filter(i => i.status === TaskAttemptStatus.incomplete).length;
 
     const handlePressTask = (item: TaskWithStatus) => {
-        setSelectedItem(item);
-        setSheetOpen(true);
+        navigation.navigate('TaskDetails', { taskId: item.task.id });
     };
 
     return (
@@ -107,7 +107,7 @@ function TasksPageCadets() {
                     </ScrollView>
                 </YStack>
 
-                <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 32 }}>
+                <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 64 }}>
                     <YStack marginTop="$4">
                         <StatsBar items={sortedItems} />
                     </YStack>
@@ -145,7 +145,8 @@ function TasksPageCadets() {
                     </YStack>
                 </ScrollView>
 
-                <TaskDetails item={selectedItem} open={sheetOpen} onClose={() => setSheetOpen(false)} />
+                <Navbar currentRoute={"Tasks"}/>
+
             </YStack>
         </Theme>
     );

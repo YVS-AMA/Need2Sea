@@ -42,8 +42,8 @@ function CadetAllTaskCard({ item, onPress }: CadetAllTaskCardProps) {
                     </XStack>
                     <Pressable onPress={(e) => { e.stopPropagation?.(); }} hitSlop={8}>
                         <Star size={17}
-                              color={task.isStarred ? colors.secondary : '#D1D5DB'}
-                              fill={task.isStarred ? colors.secondary : 'transparent'} />
+                              color={task.isStarred ? colors.star : '#D1D5DB'}
+                              fill={task.isStarred ? colors.star : 'transparent'} />
                     </Pressable>
                 </XStack>
 
