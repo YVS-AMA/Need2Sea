@@ -22,6 +22,7 @@ const BASE_TABS = [
 
 const { width } = Dimensions.get("window");
 export const NAVBAR_WIDTH = width * 0.82;
+const MAX_TABS = 3;
 
 interface NavbarProps {
     currentRoute: string;
@@ -36,12 +37,14 @@ function Navbar({ currentRoute }: NavbarProps) {
     const activeIndex = Math.max(0, tabs.findIndex((t) => t.name === currentRoute));
     const prevIndexRef = useRef(activeIndex);
 
-    const indicatorX= useRef(new Animated.Value(activeIndex * TAB_WIDTH + TAB_WIDTH * 0.2)).current;
-    const indicatorW= useRef(new Animated.Value(TAB_WIDTH * 0.6)).current;
-    const labelOpacity= useRef(tabs.map((_, i) =>
+    const indicatorX   = useRef(new Animated.Value(activeIndex * TAB_WIDTH + TAB_WIDTH * 0.2)).current;
+    const indicatorW   = useRef(new Animated.Value(TAB_WIDTH * 0.6)).current;
+
+    const labelOpacity = useRef(Array.from({ length: MAX_TABS }, (_, i) =>
         new Animated.Value(i === activeIndex ? 1 : 0))).current;
-    const iconScale = useRef(tabs.map((_, i) =>
+    const iconScale    = useRef(Array.from({ length: MAX_TABS }, (_, i) =>
         new Animated.Value(i === activeIndex ? 1.15 : 1))).current;
+
 
     useEffect(() => {
         labelOpacity[activeIndex].setValue(1);

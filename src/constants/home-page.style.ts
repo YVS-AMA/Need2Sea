@@ -43,6 +43,7 @@ export const TILES = [
     {
         key:     'steering',
         label:   'Steering\nCertificates',
+        pageName: 'SteeringCertificates',
         icon:    'ribbon',
         color:   '#B45309',
         light:   '#FEF3C7',

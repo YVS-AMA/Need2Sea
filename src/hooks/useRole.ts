@@ -14,7 +14,7 @@ export function useRole() {
             .subscribe({
                 next: (users) => {
                     if (users.length > 0) {
-                        setRole(users[0].role);
+                        setRole(users[0].role as Role);
                     }
                 },
                 error: (err) => {

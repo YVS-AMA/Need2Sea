@@ -5,7 +5,7 @@ import { colors } from "@/src/constants/style";
 import { database } from "@/src/databaseConfig/index.native";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { CadetMainStackParamList } from "@/src/navigation/MainStack";
+import { CadetMainStackParamList } from "@/src/navigation/CadetMainStack";
 import { toast } from "sonner-native";
 import Journey from "@/src/models/Journey";
 

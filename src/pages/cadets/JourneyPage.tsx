@@ -20,7 +20,7 @@ import ShipType from "@/src/models/ShipType";
 import {useNavigation} from "@react-navigation/native";
 import {Ionicons} from "@expo/vector-icons";
 import {RouteProp, useRoute} from "@react-navigation/core";
-import { CadetMainStackParamList } from "@/src/navigation/MainStack";
+import { CadetMainStackParamList } from "@/src/navigation/CadetMainStack";
 import { toast } from "sonner-native";
 import { Q } from "@nozbe/watermelondb";
 

@@ -3,23 +3,24 @@ import {colors} from "@/src/constants/style";
 import CertificateCard from "@/src/components/cadets/steering-certificates/CertificateCard";
 import {Anchor, Eye, Moon, Sun} from "@tamagui/lucide-icons";
 import GeneralProgressCard from "@/src/components/cadets/steering-certificates/GeneralProgress";
-import {RootStackParamList} from "@/src/navigation/MainStack";
 import {NativeStackScreenProps} from "@react-navigation/native-stack";
 import {VoyageType} from "@/src/models/voyages/VoyageType";
 import Voyage from "@/src/models/voyages/Voyage";
 import { withDatabase, withObservables } from "@nozbe/watermelondb/react";
 import { Database } from "@nozbe/watermelondb";
 import {Q} from "@nozbe/watermelondb";
+import {CadetMainStackParamList} from "@/src/navigation/CadetMainStack";
+import useSteeringData from "@/src/hooks/steering-data-hook";
 
 
 interface ObservableProps {
     database: Database;
     voyages: Voyage[];
 }
-type Props = NativeStackScreenProps<RootStackParamList, "SteeringCertificates"> & ObservableProps;
+type Props = NativeStackScreenProps<CadetMainStackParamList, "SteeringCertificates"> & ObservableProps;
 
-function SteeringCertificatesPageBase({voyages, route, navigation}: Props ) {
-    const { allSteeringTasks = [] } = route.params;
+function SteeringCertificatesPageBase({voyages, navigation}: Props ) {
+    const { steeringData } = useSteeringData();
 
     const getHoursForType = (type: VoyageType) => {
         const hours = voyages
@@ -44,8 +45,8 @@ function SteeringCertificatesPageBase({voyages, route, navigation}: Props ) {
                         Steering Certificates
                     </H2>
                     <GeneralProgressCard
-                        completedTasksList={allSteeringTasks}
-                        totalTasks={allSteeringTasks.length}
+                        completedTasksList={steeringData.allSteeringTasks}
+                        totalTasks={steeringData.allSteeringTasks.length}
                         onPress={() => {}}
                     />
                     <View ai="center" jc="center" p="$2" br="$4" bg={colors.background}>

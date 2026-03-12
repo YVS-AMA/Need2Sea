@@ -2,7 +2,7 @@ import { Pressable } from "react-native";
 import { Card, SizableText } from "tamagui";
 import { useNavigation } from "@react-navigation/native";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { CadetMainStackParamList } from "@/src/navigation/MainStack";
+import { CadetMainStackParamList } from "@/src/navigation/CadetMainStack";
 import { colors } from "@/src/constants/style";
 
 const AddButton = () => {

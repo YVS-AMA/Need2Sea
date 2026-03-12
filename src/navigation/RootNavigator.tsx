@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { database } from "@/src/databaseConfig/index.native";
-import MainStack from "@/src/navigation/MainStack";
+import CadetMainStack from "@/src/navigation/CadetMainStack";
 import OnboardingStack from "@/src/navigation/OnboardingStack";
 import LoadingPage from "@/src/pages/LoadingPage";
 import ErrorPage from "@/src/pages/ErrorPage";
@@ -93,6 +93,6 @@ export default function RootNavigator() {
             return <OnboardingStack />;
 
         case "ready":
-            return user?.role == Role.cadet.toString() ?  <MainStack /> : <SupervisorMainStack/>;
+            return user?.role == Role.cadet ?  <CadetMainStack /> : <SupervisorMainStack/>;
     }
 }

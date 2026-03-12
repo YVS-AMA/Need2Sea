@@ -1,4 +1,4 @@
 export enum Role {
-    cadet,
-    supervisor
+    cadet = "cadet",
+    supervisor = "supervisor"
 }

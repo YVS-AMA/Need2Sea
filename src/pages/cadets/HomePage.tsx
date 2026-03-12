@@ -10,7 +10,7 @@ import Navbar from "@/src/components/Navbar";
 import { useNavigation } from "@react-navigation/native";
 import { useDatabase } from "@nozbe/watermelondb/hooks";
 import { NativeStackNavigationProp } from "@react-navigation/native-stack";
-import { CadetMainStackParamList } from "@/src/navigation/MainStack";
+import { CadetMainStackParamList } from "@/src/navigation/CadetMainStack";
 import Journey from "@/src/models/Journey";
 import { useEffect, useState, useMemo } from "react";
 import { Q } from "@nozbe/watermelondb";

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import {  Pressable } from "react-native";
 import { useDatabase } from "@nozbe/watermelondb/hooks";
 import Journey from "@/src/models/Journey";
-import {CadetMainStackParamList} from "@/src/navigation/MainStack";
+import {CadetMainStackParamList} from "@/src/navigation/CadetMainStack";
 import {useNavigation} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {Ionicons} from "@expo/vector-icons";

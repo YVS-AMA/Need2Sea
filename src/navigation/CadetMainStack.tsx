@@ -1,12 +1,9 @@
-import { NativeStackScreenProps} from "@react-navigation/native-stack";
 import {createNativeStackNavigator, NativeStackScreenProps} from "@react-navigation/native-stack";
 import HomePageCadets from "@/src/pages/cadets/HomePage";
 import TasksPageCadets from "@/src/pages/cadets/TasksPage";
 import {VoyageType} from "@/src/models/voyages/VoyageType";
 import SteeringRecordPage from "@/src/pages/cadets/SteeringRecordPage";
 import {useDatabase} from "@nozbe/watermelondb/hooks";
-import Task from "@/src/models/Task";
-import TaskAttempt from "@/src/models/TaskAttempt";
 import { useDirection } from "@/src/navigation/NavigationDirection";
 import JourneysPage from "@/src/pages/cadets/JourneysPage";
 import CreateJourneyPage from "@/src/pages/cadets/CreateJourneyPage";
@@ -17,17 +14,6 @@ import {colors} from "@/src/constants/style";
 import SteeringCertificatesPage from "@/src/pages/cadets/SteeringCertificatesPage";
 
 
-
-interface SteeringCertificatesParams {
-    allSteeringTasks: Task[]
-    allAttempts: TaskAttempt[]
-}
-
-interface SteeringRecordParams {
-    voyageType: VoyageType;
-}
-
-
 export type CadetMainStackParamList = {
     Home: undefined;
     Tasks: undefined;
@@ -36,11 +22,11 @@ export type CadetMainStackParamList = {
     CreateJourney: { isFirstJourney?: boolean };
     Journey: { journeyId: string };
     Profile: undefined;
-    SteeringCertificates: SteeringCertificatesParams,
-    SteeringRecord: SteeringRecordParams;
+    SteeringCertificates: undefined;
+    SteeringRecord: {voyageType: VoyageType};
 }
 
-type SteeringRecordScreenProps = NativeStackScreenProps<RootStackParamList, 'SteeringRecord'>;
+type SteeringRecordScreenProps = NativeStackScreenProps<CadetMainStackParamList, 'SteeringRecord'>;
 
 function SteeringRecordScreen({ route, navigation }: SteeringRecordScreenProps) {
     const database = useDatabase();
@@ -55,7 +41,7 @@ function SteeringRecordScreen({ route, navigation }: SteeringRecordScreenProps) 
 
 const Stack = createNativeStackNavigator<CadetMainStackParamList>();
 
-function MainStack() {
+function CadetMainStack() {
     const { direction } = useDirection();
     return (
         <Stack.Navigator
@@ -92,4 +78,4 @@ function MainStack() {
     );
 }
 
-export default MainStack;
+export default CadetMainStack;
