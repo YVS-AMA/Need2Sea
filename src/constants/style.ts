@@ -119,15 +119,22 @@ export const navbarStyles = StyleSheet.create({
 
 export const globalStyles = StyleSheet.create({
 
+    scrollContent: {
+        flexGrow: 1,
+        alignItems: "center",
+        paddingVertical: 120,
+    },
+
+    centeredContainer: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        paddingHorizontal: 32,
+    },
 
     screen: {
         flex:            1,
         backgroundColor: colors.white,
-    },
-
-    scrollContent: {
-        flex:           1,
-        paddingBottom:  120,
     },
 
     contentPadded: {

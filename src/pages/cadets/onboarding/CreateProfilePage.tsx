@@ -181,7 +181,7 @@ function CreateProfilePage() {
                                         </Label>
                                     </XStack>
                                     <XStack gap="$2" alignItems="center">
-                                        <RadioGroup.Item value="supervisor" id="supervisor" onPress={() => toast.info("You can't create a supervisor profile for now!")}>
+                                        <RadioGroup.Item value="supervisor" id="supervisor">
                                             <RadioGroup.Indicator backgroundColor={colors.primary} borderRadius="$99" />
                                         </RadioGroup.Item>
                                         <Label htmlFor="supervisor">

@@ -13,7 +13,7 @@ function HomePage() {
     const navigation = useNavigation<NativeStackNavigationProp<SupervisorMainStackParamList>>();
 
     const handleTilePress = () => {
-        console.log('Tile pressed');
+        navigation.navigate("Scan");
     };
 
     return (

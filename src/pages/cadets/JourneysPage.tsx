@@ -1,4 +1,4 @@
-import { colors } from "@/src/constants/style";
+import {colors} from "@/src/constants/style";
 import {Button, Card, ScrollView, SizableText, View, XStack, YStack} from "tamagui";
 import { useEffect, useState } from "react";
 import {  Pressable } from "react-native";

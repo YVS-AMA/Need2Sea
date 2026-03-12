@@ -114,36 +114,6 @@ function JourneyPage() {
         }
     };
 
-    const handleDeleteJourney = () => {
-        Alert.alert(
-            "Delete Journey",
-            "This will permanently remove the journey. This action cannot be undone.",
-            [
-                { text: "Cancel", style: "cancel" },
-                {
-                    text: "Delete",
-                    style: "destructive",
-                    onPress: async () => {
-                        if (!journey || acting) return;
-                        setActing(true);
-                        try {
-                            await database.write(async () => {
-                                await journey.destroyPermanently();
-                            });
-                            navigation.navigate("Journeys")
-                            toast.success("Journey deleted successfully!");
-                        } catch (e) {
-                            console.error(e);
-                            toast.error( "Failed to delete journey.");
-                        } finally {
-                            setActing(false);
-                        }
-                    },
-                },
-            ]
-        );
-    };
-
     if (loading || !journey) {
         return (
             <View flex={1} alignItems="center" justifyContent="center" backgroundColor={colors.background}>
@@ -170,7 +140,7 @@ function JourneyPage() {
                                     name="arrow-back"
                                     size={24}
                                     color={colors.primary}
-                                    onPress={() => navigation.navigate("Journeys")}
+                                    onPress={() => navigation.goBack()}
                                 />
 
                             </Button>
@@ -266,19 +236,6 @@ function JourneyPage() {
                                 </Button.Text>
                             </Button>
 
-                            <Button
-                                size="$5"
-                                backgroundColor={colors.white}
-                                borderWidth={1}
-                                borderColor={colors.danger}
-                                disabled={acting}
-                                opacity={acting ? 0.6 : 1}
-                                onPress={handleDeleteJourney}
-                            >
-                                <Button.Text fontWeight="bold" color={colors.danger}>
-                                    {acting ? "Deleting..." : "Delete Journey"}
-                                </Button.Text>
-                            </Button>
                         </YStack>
                     )}
                 </YStack>
