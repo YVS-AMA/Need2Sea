@@ -5,6 +5,7 @@ import TaskAttempt from "@/src/models/TaskAttempt";
 import {database} from "@/src/databaseConfig/index.native";
 import UserInformation from "@/src/models/UserInformation";
 import {TaskAttemptStatus} from "@/src/models/TaskAttemptStatus";
+import {colors} from "@/src/constants/style";
 
 function CaptainFeedbackPage() {
     const route = useRoute();
@@ -19,10 +20,10 @@ function CaptainFeedbackPage() {
         async function fetchTaskData() {
             try {
                 const data = JSON.parse(scannedPayload);
-                const attemptId = data.attempt_id;
+                const attemptId = data.attemptId;
 
                 const fetchedAttempt = await database.get<TaskAttempt>('task_attempts').find(attemptId);
-                const fetchedTask = await database.get<Task>('tasks').find(fetchedAttempt?.task_id);
+                const fetchedTask = await database.get<Task>('tasks').find(fetchedAttempt?.taskId);
 
                 setAttempt(fetchedAttempt);
                 setTask(fetchedTask);

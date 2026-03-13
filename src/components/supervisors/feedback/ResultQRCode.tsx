@@ -4,7 +4,7 @@ interface ResultQRCodeProps {
 
 function ResultQRCode({payload}: ResultQRCodeProps) {
     return (
-        <YStack alignItems="center" space="$4" marginTop="$6" padding="$4" backgroundColor={colors.white}
+        <YStack alignItems="center" gap="$4" marginTop="$6" padding="$4" backgroundColor={colors.white}
                 borderRadius="$4">
             <SizableText size="$5" fontWeight="bold" color={colors.success}>
                 Signed Successfully!

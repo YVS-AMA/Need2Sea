@@ -32,7 +32,6 @@ export const database = new Database({
         TaskAttemptMessage,
         TaskShipType,
         ShipInformation,
-        TaskShipType,
         Voyage
     ],
 });

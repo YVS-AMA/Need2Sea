@@ -20,7 +20,7 @@ function FeedbackForm({onSubmit}: FeedbackFormProps) {
             placeholder="Enter your feedback here..."
             onChangeText={setNotes} value={notes} color={colors.textPrimary} minHeight={120}/>
 
-            <XStack space="$3" justifyContent="center" marginTop="$2">
+            <XStack gap="$3" justifyContent="center" marginTop="$2">
                 <Button flex={1} backgroundColor={colors.warning} onPress={() => onSubmit(notes, false)}
                 >
                     Needs Redo

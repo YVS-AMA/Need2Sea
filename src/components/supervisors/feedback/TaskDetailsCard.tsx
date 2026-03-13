@@ -20,7 +20,7 @@ function TaskDetailsCard({task, attempts}: TaskDetailsCardProps) {
                     Category: {task.category}
                 </SizableText>
             </Card.Header>
-            <YStack padding="$4" paddingTop={0} space="$2">
+            <YStack padding="$4" paddingTop={0} gap="$2">
                 <SizableText size="$4" color={colors.textPrimary}>
                     {task.description}
                 </SizableText>
