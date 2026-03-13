@@ -6,6 +6,10 @@ import {database} from "@/src/databaseConfig/index.native";
 import UserInformation from "@/src/models/UserInformation";
 import {TaskAttemptStatus} from "@/src/models/TaskAttemptStatus";
 import {colors} from "@/src/constants/style";
+import {ScrollView, Spinner, YStack} from "tamagui";
+import FeedbackForm from "@/src/components/supervisors/feedback/FeedbackForm";
+import ResultQRCode from "@/src/components/supervisors/feedback/ResultQRCode";
+import TaskDetailsCard from "@/src/components/supervisors/feedback/TaskDetailsCard";
 
 function CaptainFeedbackPage() {
     const route = useRoute();
@@ -28,11 +32,11 @@ function CaptainFeedbackPage() {
                 setAttempt(fetchedAttempt);
                 setTask(fetchedTask);
                 setSignedPayload(scannedPayload);
-            }
-            catch (error) {
+            } catch (error) {
                 console.error("Error fetching task data:", error);
             }
         }
+
         fetchTaskData();
     }, []);
 
@@ -68,27 +72,26 @@ function CaptainFeedbackPage() {
             };
 
             setSignedPayload(JSON.stringify(returnData));
-        }
-        catch (error) {
+        } catch (error) {
             console.error("Error signing task:", error);
         }
     };
 
-    if (!attempt || !task)  {
-        return(
+    if (!attempt || !task) {
+        return (
             <YStack flex={1} justifyContent="center" alignItems="center" backgroundColor={colors.background}>
-                <Spinner size="large" color={colors.primary} />
+                <Spinner size="large" color={colors.primary}/>
             </YStack>
         )
     }
 
-    return(
-        <ScrollView contentContainerStyle={{padding: 20, paddingBottom: 60 }} backgroundColor={colors.background}>
-            <TaskDetailsCard task={task} attempt={attempt} />
+    return (
+        <ScrollView contentContainerStyle={{padding: 20, paddingBottom: 60}} backgroundColor={colors.background}>
+            <TaskDetailsCard task={task} attempts={attempt}/>
             {!signedPayload ? (
-                <FeedbackForm onSubmit={handleSignTask} />
+                <FeedbackForm onSubmit={handleSignTask}/>
             ) : (
-                <ResultQRCode payload={signedPayload} />
+                <ResultQRCode payload={signedPayload}/>
             )}
         </ScrollView>
     )
