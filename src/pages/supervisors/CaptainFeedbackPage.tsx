@@ -23,17 +23,29 @@ function CaptainFeedbackPage() {
     useEffect(() => {
         async function fetchTaskData() {
             try {
+                console.log("Raw Scanned Payload:", scannedPayload);
                 const data = JSON.parse(scannedPayload);
                 const attemptId = data.attemptId;
 
-                const fetchedAttempt = await database.get<TaskAttempt>('task_attempts').find(attemptId);
-                const fetchedTask = await database.get<Task>('tasks').find(fetchedAttempt?.taskId);
+                if (!attemptId) {
+                    console.error("JSON parsed, but no 'attemptId' was inside!");
+                    return;
+                }
 
-                setAttempt(fetchedAttempt);
-                setTask(fetchedTask);
-                setSignedPayload(scannedPayload);
+                console.log("Looking for attemptId:", attemptId);
+
+                const fetchedAttempt = await database.get<TaskAttempt>('task_attempts')
+                    .find(attemptId);
+
+                if (fetchedAttempt && fetchedAttempt.taskId) {
+                    const fetchedTask = await database.get<Task>('tasks').find(fetchedAttempt.taskId);
+
+                    setAttempt(fetchedAttempt);
+                    setTask(fetchedTask);
+                    console.log("Successfully loaded task and attempt!");
+                }
             } catch (error) {
-                console.error("Error fetching task data:", error);
+                console.error("CRASH REASON:", error);
             }
         }
 
@@ -43,7 +55,8 @@ function CaptainFeedbackPage() {
     const handleSignTask = async (notes: string, isApproved: boolean) => {
         if (!attempt) return;
         try {
-            const users = await database.get<UserInformation>('user_informations').query().fetch();
+            const users = await database.get<UserInformation>('user_informations')
+                .query().fetch();
             const captainProfile = users[0];
 
             if (captainProfile.role.toLowerCase() !== 'supervisor') {
@@ -52,7 +65,8 @@ function CaptainFeedbackPage() {
             }
 
             const captainSeabookNr = captainProfile.seafarersBookNr;
-            const newStatus = isApproved ? TaskAttemptStatus.approved : TaskAttemptStatus.redo;
+            const newStatus = isApproved ?
+                TaskAttemptStatus.approved : TaskAttemptStatus.redo;
 
             await database.write(async () => {
                 await attempt.update(record => {
