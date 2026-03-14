@@ -26,15 +26,19 @@ async function seedTaskAttempts() {
         await database.write(async () => {
             const records = tasksToSeed.map((task, index) =>
                 attemptCollection.prepareCreate((rec: any) => {
+                    const createdTime = new Date();
+                    const randomHours = Math.floor(Math.random() * 4) + 1;
+                    const completedTime = new Date(createdTime.getTime() + (randomHours * 60 * 60 * 1000));
+
                     rec._raw.id = `test_attempt_${index + 1}`;
                     rec.taskId = task.id;
-                    rec.durationInHours = Math.floor(Math.random() * 4) + 1;
                     rec.status = TaskAttemptStatus.awaiting_approval;
                     rec.supervisorNotes = null;
                     rec.signedAt = null;
                     rec.signedBy = null;
-                    rec.createdAt = new Date();
-                    rec.updatedAt = new Date();
+                    rec.createdAt = createdTime;
+                    rec.completedAt = completedTime;
+                    rec.updatedAt = createdTime;
                 })
             );
 

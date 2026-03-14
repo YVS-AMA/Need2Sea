@@ -13,7 +13,7 @@ export async function seedShipTypes() {
             return
         }
 
-        console.log('Seeding ship types…')
+        console.log('Seeding ship types...')
 
         const asset = Asset.fromModule(require('@/assets/seed-data/MarineTraffic_Ship_Types.csv'))
         await asset.downloadAsync()

@@ -162,12 +162,11 @@ function CreateProfilePage() {
             behavior={Platform.OS === "ios" ? "padding" : undefined}
         >
             <ScrollView contentContainerStyle={{ paddingBottom: 48 }}>
-                <YStack padding="$4" gap="$5">
+                <YStack marginTop="$8" padding="$4" gap="$5">
                     <SizableText size="$9" fontWeight="800" color={colors.primary}>
                         Create User Profile
                     </SizableText>
 
-                    {/* Role */}
                     <Card padding="$3.5" borderRadius="$6" backgroundColor={colors.white}>
                         <XStack alignItems="center" justifyContent="center">
                             <RadioGroup onValueChange={setRole} value={role}>
