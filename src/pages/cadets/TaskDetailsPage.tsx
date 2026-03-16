@@ -161,17 +161,21 @@ function TaskDetailsPage() {
                     icon={<ChevronLeft size={24} color={colors.primary} />}
                 />
                 <SizableText fontWeight="700" color={colors.primary}>Task Details</SizableText>
-                <Button
-                    circular size="$3" backgroundColor="transparent"
-                    onPress={handleToggleStar}
-                    icon={
-                        <Star
-                            size={22}
-                            color={task.isStarred ? colors.star : colors.textSecondary}
-                            fill={task.isStarred ? colors.star : "transparent"}
-                        />
-                    }
-                />
+
+                { task.category != "Steering Certificate" &&
+                    <Button
+                        circular size="$3" backgroundColor="transparent"
+                        onPress={handleToggleStar}
+                        icon={
+                            <Star
+                                size={22}
+                                color={task.isStarred ? colors.star : colors.textSecondary}
+                                fill={task.isStarred ? colors.star : "transparent"}
+                            />
+                        }
+                    />
+                }
+
             </XStack>
 
             <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ padding: "$5" }}>

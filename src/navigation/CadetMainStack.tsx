@@ -13,6 +13,7 @@ import ProfilePage from "@/src/pages/ProfilePage";
 import {colors} from "@/src/constants/style";
 import SteeringCertificatesPage from "@/src/pages/cadets/SteeringCertificatesPage";
 import TaskDetailsPage from "@/src/pages/cadets/TaskDetailsPage";
+import SteeringCertificatestTasksPage from "@/src/pages/cadets/SteeringCertificatestTasksPage";
 
 
 export type CadetMainStackParamList = {
@@ -26,6 +27,7 @@ export type CadetMainStackParamList = {
     Profile: undefined;
     SteeringCertificates: undefined;
     SteeringRecord: {voyageType: VoyageType};
+    SteeringCertificatesTasks: undefined;
 }
 
 type SteeringRecordScreenProps = NativeStackScreenProps<CadetMainStackParamList, 'SteeringRecord'>;
@@ -70,6 +72,7 @@ function CadetMainStack() {
             <Stack.Screen name="SteeringRecord" component={SteeringRecordScreen}
                           options={{ headerShown: false }}
             />
+            <Stack.Screen name="SteeringCertificatesTasks" component={SteeringCertificatestTasksPage}/>
 
             <Stack.Screen name="Tasks" component={TasksPageCadets} />
             <Stack.Screen name="TaskDetails" component={TaskDetailsPage} />

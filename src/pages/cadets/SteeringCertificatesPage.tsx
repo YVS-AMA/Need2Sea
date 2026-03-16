@@ -10,7 +10,7 @@ import { withDatabase, withObservables } from "@nozbe/watermelondb/react";
 import { Database } from "@nozbe/watermelondb";
 import {Q} from "@nozbe/watermelondb";
 import {CadetMainStackParamList} from "@/src/navigation/CadetMainStack";
-import useSteeringData from "@/src/hooks/steering-data-hook";
+import useSteeringCertificateTasks from "@/src/hooks/cadets/use-steering-certificate-tasks";
 
 
 interface ObservableProps {
@@ -20,7 +20,7 @@ interface ObservableProps {
 type Props = NativeStackScreenProps<CadetMainStackParamList, "SteeringCertificates"> & ObservableProps;
 
 function SteeringCertificatesPageBase({voyages, navigation}: Props ) {
-    const { steeringData } = useSteeringData();
+    const steeringCertificateTasks = useSteeringCertificateTasks() || [];
 
     const getHoursForType = (type: VoyageType) => {
         const hours = voyages
@@ -45,9 +45,8 @@ function SteeringCertificatesPageBase({voyages, navigation}: Props ) {
                         Steering Certificates
                     </H2>
                     <GeneralProgressCard
-                        completedTasksList={steeringData.allSteeringTasks}
-                        totalTasks={steeringData.allSteeringTasks.length}
-                        onPress={() => {}}
+                        tasks={steeringCertificateTasks}
+                        onPress={() => navigation.navigate("SteeringCertificatesTasks")}
                     />
                     <View ai="center" jc="center" p="$2" br="$4" bg={colors.background}>
                         <Text color={colors.primary} fontSize={12} fontWeight="700" ls={1}>
