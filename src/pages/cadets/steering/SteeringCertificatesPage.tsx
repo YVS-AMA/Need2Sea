@@ -1,4 +1,4 @@
-import {H2, ScrollView, YStack, Text, XStack, Separator, View} from "tamagui";
+import {ScrollView, YStack, Text, XStack, Separator, View, SizableText} from "tamagui";
 import {colors} from "@/src/constants/style";
 import CertificateCard from "@/src/components/cadets/steering-certificates/CertificateCard";
 import {Anchor, Eye, Moon, Sun} from "@tamagui/lucide-icons";
@@ -41,9 +41,9 @@ function SteeringCertificatesPageBase({voyages, navigation}: Props ) {
             <ScrollView contentContainerStyle={{paddingHorizontal: 20, paddingBottom: 120 }}
                         showsVerticalScrollIndicator={false}>
                 <YStack mt="$6" mb="$4" gap="$3">
-                    <H2 color={colors.textPrimary} fontWeight="800" ls={-0.5}>
+                    <SizableText size="$9" fontWeight="bold" color={colors.primary}>
                         Steering Certificates
-                    </H2>
+                    </SizableText>
                     <GeneralProgressCard
                         tasks={steeringCertificateTasks}
                         onPress={() => navigation.navigate("SteeringCertificatesTasks")}
