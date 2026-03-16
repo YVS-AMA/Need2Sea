@@ -1,19 +1,22 @@
-import { useMemo, useState } from "react";
-import { Theme } from "@tamagui/web";
-import { SizableText, XStack, YStack, Text, ScrollView } from "tamagui";
-import { colors } from "@/src/constants/style";
-import { Search, Flame } from "@tamagui/lucide-icons";
+import {useMemo, useState} from "react";
+import {Theme} from "@tamagui/web";
+import {ScrollView, SizableText, Text, XStack, YStack} from "tamagui";
+import {colors} from "@/src/constants/style";
+import {Flame, Search} from "@tamagui/lucide-icons";
 import CadetTaskFilters from "@/src/components/cadets/tasks/CadetTaskFilters";
-import StatsBar from "@/src/components/cadets/tasks/StatsBar";
 import CadetAllTaskCard from "@/src/components/cadets/tasks/all-task-page/CadetAllTaskCard";
-import useTasksWithStatusForShipType, { TaskWithStatus } from "@/src/hooks/cadets/use-tasks-with-status-for-ship-type";
 import getStatusConfig from "@/src/utils/tasks-status";
-import { TaskAttemptStatus } from "@/src/models/TaskAttemptStatus";
+import {TaskAttemptStatus} from "@/src/models/TaskAttemptStatus";
 import LoadingPage from "@/src/pages/LoadingPage";
 import {useNavigation} from "@react-navigation/native";
 import {CadetMainStackParamList} from "@/src/navigation/CadetMainStack";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import Navbar from "@/src/components/Navbar";
+import {TaskWithStatus} from "@/src/models/TaskWithStatus";
+import useTasksWithStatusForShipType from "@/src/hooks/cadets/use-tasks-with-status-for-ship-type";
+import {useRole} from "@/src/hooks/useRole";
+import {Role} from "@/src/models/Role";
+import useHydrographyTasksWithStatus from "@/src/hooks/use-hydrography-tasks";
 
 type FilterType = 'all' | 'incomplete' | 'completed' | 'approved' | 'redo' | 'undone';
 
@@ -31,7 +34,8 @@ function statusKey(status: TaskAttemptStatus | null): FilterType {
 }
 
 function TasksPageCadets() {
-    const items = useTasksWithStatusForShipType() || [];
+    const role = useRole();
+    const items = role == Role.cadet ? useTasksWithStatusForShipType() : useHydrographyTasksWithStatus();
     const navigation = useNavigation<NativeStackNavigationProp<CadetMainStackParamList>>();
 
     if (!items) {
@@ -108,9 +112,6 @@ function TasksPageCadets() {
                 </YStack>
 
                 <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 64 }}>
-                    <YStack marginTop="$4">
-                        <StatsBar items={sortedItems} />
-                    </YStack>
 
                     <XStack paddingHorizontal="$4" alignItems="center" justifyContent="space-between" marginBottom="$3">
                         <Text fontSize={12} fontWeight="700" color={colors.textSecondary}

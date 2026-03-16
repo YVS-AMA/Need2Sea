@@ -237,7 +237,7 @@ function TaskDetailsPage() {
 
             <Sheet
                 open={qrModalVisible}
-                onOpenChange={(open) => { if (!open) handleCloseQR(); }}
+                onOpenChange={(open : any) => { if (!open) handleCloseQR(); }}
                 snapPoints={[85]}
                 dismissOnSnapToBottom
             >

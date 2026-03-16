@@ -1,19 +1,19 @@
 import {createNativeStackNavigator, NativeStackScreenProps} from "@react-navigation/native-stack";
 import HomePageCadets from "@/src/pages/cadets/HomePage";
-import TasksPageCadets from "@/src/pages/cadets/TasksPage";
+import TasksPageCadets from "@/src/pages/TasksPage";
 import {VoyageType} from "@/src/models/voyages/VoyageType";
-import SteeringRecordPage from "@/src/pages/cadets/SteeringRecordPage";
+import SteeringRecordPage from "@/src/pages/cadets/steering/SteeringRecordPage";
 import {useDatabase} from "@nozbe/watermelondb/hooks";
 import { useDirection } from "@/src/navigation/NavigationDirection";
-import JourneysPage from "@/src/pages/cadets/JourneysPage";
-import CreateJourneyPage from "@/src/pages/cadets/CreateJourneyPage";
-import JourneyPage from "@/src/pages/cadets/JourneyPage";
+import JourneysPage from "@/src/pages/cadets/journey/JourneysPage";
+import CreateJourneyPage from "@/src/pages/cadets/journey/CreateJourneyPage";
+import JourneyPage from "@/src/pages/cadets/journey/JourneyPage";
 import ShipInformationPage from "@/src/pages/cadets/ShipInformationPage";
 import ProfilePage from "@/src/pages/ProfilePage";
 import {colors} from "@/src/constants/style";
-import SteeringCertificatesPage from "@/src/pages/cadets/SteeringCertificatesPage";
-import TaskDetailsPage from "@/src/pages/cadets/TaskDetailsPage";
-import SteeringCertificatestTasksPage from "@/src/pages/cadets/SteeringCertificatestTasksPage";
+import SteeringCertificatesPage from "@/src/pages/cadets/steering/SteeringCertificatesPage";
+import TaskDetailsPage from "@/src/pages/TaskDetailsPage";
+import SteeringCertificatestTasksPage from "@/src/pages/cadets/steering/SteeringCertificatestTasksPage";
 
 
 export type CadetMainStackParamList = {

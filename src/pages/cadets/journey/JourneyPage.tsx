@@ -23,12 +23,13 @@ import {RouteProp, useRoute} from "@react-navigation/core";
 import { CadetMainStackParamList } from "@/src/navigation/CadetMainStack";
 import { toast } from "sonner-native";
 import { Q } from "@nozbe/watermelondb";
+import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 
 function JourneyPage() {
     const route = useRoute<RouteProp<CadetMainStackParamList, "Journey">>();
     const { journeyId } = route.params;
     const database = useDatabase();
-    const navigation = useNavigation();
+    const navigation = useNavigation<NativeStackNavigationProp<CadetMainStackParamList>>();
 
     const [journey, setJourney] = useState<Journey | null>(null);
     const [shipType, setShipType] = useState<ShipType | null>(null);
@@ -101,7 +102,7 @@ function JourneyPage() {
                 // Mark this journey as active
                 await journey.update((j) => {
                     j.isActive = true;
-                    j.endDate = undefined;
+                    j.endDate = null;
                 });
             });
             toast.success("Journey marked as active!");

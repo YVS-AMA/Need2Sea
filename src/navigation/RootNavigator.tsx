@@ -8,6 +8,7 @@ import * as LocalAuthentication from "expo-local-authentication";
 import UserInformation from "@/src/models/UserInformation";
 import {Role} from "@/src/models/Role";
 import SupervisorMainStack from "@/src/navigation/SupervisorMainStack";
+import HydrographyMainStack from "@/src/navigation/HydrographyMainStack";
 
 type RootState =
     | { status: "loading" }
@@ -93,6 +94,13 @@ export default function RootNavigator() {
             return <OnboardingStack />;
 
         case "ready":
-            return user?.role == Role.cadet ?  <CadetMainStack /> : <SupervisorMainStack/>;
+            switch (user?.role) {
+                case Role.cadet.toString():
+                    return <CadetMainStack/>;
+                case Role.supervisor.toString():
+                    return <SupervisorMainStack/>;
+                case Role.hydrographyStudent.toString():
+                    return <HydrographyMainStack/>
+            }
     }
 }
