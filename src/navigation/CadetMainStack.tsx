@@ -12,11 +12,13 @@ import ShipInformationPage from "@/src/pages/cadets/ShipInformationPage";
 import ProfilePage from "@/src/pages/ProfilePage";
 import {colors} from "@/src/constants/style";
 import SteeringCertificatesPage from "@/src/pages/cadets/SteeringCertificatesPage";
+import TaskDetailsPage from "@/src/pages/cadets/TaskDetailsPage";
 
 
 export type CadetMainStackParamList = {
     Home: undefined;
     Tasks: undefined;
+    TaskDetails: { taskId: string };
     Journeys: undefined;
     ShipInformation: undefined;
     CreateJourney: { isFirstJourney?: boolean };
@@ -70,6 +72,7 @@ function CadetMainStack() {
             />
 
             <Stack.Screen name="Tasks" component={TasksPageCadets} />
+            <Stack.Screen name="TaskDetails" component={TaskDetailsPage} />
             <Stack.Screen name="ShipInformation" component={ShipInformationPage} />
             <Stack.Screen name="CreateJourney" component={CreateJourneyPage} />
             <Stack.Screen name="Journey" component={JourneyPage} />

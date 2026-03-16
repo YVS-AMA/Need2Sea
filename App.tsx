@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { TamaguiProvider, View } from "tamagui";
+import {PortalProvider, TamaguiProvider, View} from "tamagui";
 import { NavigationContainer } from "@react-navigation/native";
 import { DatabaseProvider } from "@nozbe/watermelondb/react";
 import { registerRootComponent } from "expo";
@@ -36,18 +36,20 @@ export default function App() {
 
     return (
         <GestureHandlerRootView>
-        <TamaguiProvider config={config} defaultTheme="light">
-            <SafeAreaProvider>
-                <DatabaseProvider database={database}>
-                    <NavigationContainer ref={navigationRef}>
-                            <View style={{flex: 1}}>
-                                <RootNavigator/>
-                                <Toaster/>
-                            </View>
-                    </NavigationContainer>
-                </DatabaseProvider>
-            </SafeAreaProvider>
-        </TamaguiProvider>
+            <TamaguiProvider config={config} defaultTheme="light">
+                <SafeAreaProvider>
+                    <PortalProvider shouldAddRootHost>
+                        <DatabaseProvider database={database}>
+                            <NavigationContainer ref={navigationRef}>
+                                <View style={{flex: 1}}>
+                                    <RootNavigator/>
+                                    <Toaster/>
+                                </View>
+                            </NavigationContainer>
+                        </DatabaseProvider>
+                    </PortalProvider>
+                </SafeAreaProvider>
+            </TamaguiProvider>
         </GestureHandlerRootView>
     );
 }

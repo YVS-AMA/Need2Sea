@@ -15,6 +15,7 @@ export const TILES = [
     {
         key:     'tasks',
         label:   'Tasks',
+        pageName: 'Tasks',
         icon:    'checkbox',
         color:   '#0F766E',
         light:   '#CCFBF1',
