@@ -1,25 +1,24 @@
 import {Button, Card, Progress, Text, XStack, YStack} from "tamagui";
 import {colors} from "@/src/constants/style";
 import {CheckCircle2, Ship} from "@tamagui/lucide-icons";
-import Task from "@/src/models/Task";
+import {TaskWithStatus} from "@/src/models/TaskWithStatus";
+import {TaskAttemptStatus} from "@/src/models/TaskAttemptStatus";
 
 interface GeneralProgressProps {
-    completedTasksList: Task[];
-    totalTasks: number;
+    tasks: TaskWithStatus[];
     onPress: () => void;
 }
 
-function GeneralProgressCard({completedTasksList, totalTasks, onPress}: GeneralProgressProps) {
-    const completedCount = completedTasksList.length;
-    const percentage = totalTasks > 0 ? (completedCount / totalTasks) * 100 : 0;
+function GeneralProgressCard({tasks, onPress}: GeneralProgressProps) {
+    const completedCount = tasks.filter(t => t.status === TaskAttemptStatus.approved).length;
+    const percentage = tasks.length > 0 ? (completedCount / tasks.length) * 100 : 0;
 
-    const visibleTags = completedTasksList.slice(0, 3);
-    const remainingCount = completedCount - 3;
+    const visibleTags = tasks.slice(0, 3);
+    const remainingCount = tasks.length - 3;
 
     return (
         <Card border="1px solid" padding="$5"
               borderRadius={20} backgroundColor={colors.white}
-              onPress={onPress} pressStyle={{ scale: 0.98 }}
         >
             <YStack gap="$4">
                 <XStack justifyContent="space-between" alignItems="center">
@@ -42,7 +41,7 @@ function GeneralProgressCard({completedTasksList, totalTasks, onPress}: GeneralP
                             {Math.round(percentage)}%
                         </Text>
                         <Text color={colors.textMuted} fontSize={14} marginBottom={4}>
-                            {completedCount} of {totalTasks} tasks
+                            {completedCount} of {tasks.length} tasks
                         </Text>
                     </XStack>
                     <Progress value={percentage} height={10} backgroundColor={colors.background}>
@@ -53,12 +52,12 @@ function GeneralProgressCard({completedTasksList, totalTasks, onPress}: GeneralP
 
                 <XStack flexWrap="wrap" gap="$2">
                     {visibleTags.map((tag) => (
-                        <XStack key={tag.id} backgroundColor="rgba(9, 99, 126, 0.08)"
+                        <XStack key={tag.task.id} backgroundColor="rgba(9, 99, 126, 0.08)"
                                 px="$2" py="$1" borderRadius={6} alignItems="center" gap="$1"
                         >
                             <CheckCircle2 size={12} color={colors.primary} />
                             <Text fontSize={11} color={colors.primary} fontWeight="600">
-                                {tag.title}
+                                {tag.task.title}
                             </Text>
                         </XStack>
                     ))}

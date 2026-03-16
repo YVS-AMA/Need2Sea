@@ -20,7 +20,8 @@ export async function seedTasks() {
                 file: require('@/assets/seed-data/section_3_tasks.csv'), category: 'Hydrography'
             }, {
                 file: require('@/assets/seed-data/section_7_tasks_with_compatible_ship_types.csv'), category: 'Cadet'
-            }
+            }, {
+                file: require('@/assets/seed-data/steering_certificate_tasks.csv'), category: 'Steering Certificate'}
         ]
 
         let allRows: any[] = []

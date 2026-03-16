@@ -118,7 +118,6 @@ function ProfilePage() {
                     My Profile
                 </SizableText>
 
-                {/* Hero Card — Photo + Name */}
                 <Card padding="$4" borderRadius="$6" backgroundColor={colors.white}>
                     <YStack alignItems="center" gap="$3">
                         {user.profilePhotoUri ? (
@@ -219,12 +218,17 @@ function ProfilePage() {
                         <SizableText size="$6" fontWeight="700" color={colors.textPrimary} marginBottom="$1">
                             Seafarer Details
                         </SizableText>
-                        <InfoRow
-                            icon={<BookOpen size={iconSize} color={iconColor} />}
-                            label="Seafarer's Book Nr."
-                            value={user.seafarersBookNr}
-                        />
-                        <View style={globalStyles.divider} />
+
+                        {user.role !== Role.hydrographyStudent &&
+                            <>
+                                <InfoRow
+                                    icon={<BookOpen size={iconSize} color={iconColor}/>}
+                                    label="Seafarer's Book Nr."
+                                    value={user.seafarersBookNr}
+                                />
+                                <View style={globalStyles.divider}/>
+                            </>
+                        }
 
                         {user.role === Role.cadet.toString() ?
 

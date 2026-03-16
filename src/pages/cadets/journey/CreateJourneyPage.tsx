@@ -25,10 +25,11 @@ import { Q } from "@nozbe/watermelondb";
 import {SelectModal} from "@/src/components/SelectModal";
 import {Ionicons} from "@expo/vector-icons";
 import {CadetMainStackParamList} from "@/src/navigation/CadetMainStack";
+import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 
 function CreateJourneyPage() {
     const database = useDatabase();
-    const navigation = useNavigation();
+    const navigation = useNavigation<NativeStackNavigationProp<CadetMainStackParamList>>();
     const route = useRoute<RouteProp<CadetMainStackParamList, "CreateJourney">>();
     const isFirstJourney = route.params?.isFirstJourney;
 
