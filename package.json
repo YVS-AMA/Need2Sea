@@ -1,5 +1,5 @@
 {
-  "name": "mobileapp",
+  "name": "Need2Sea",
   "version": "1.0.0",
   "main": "App.tsx",
   "scripts": {
@@ -91,5 +91,9 @@
     "typescript-eslint": "^8.14.0",
     "vite": "^7.1.7"
   },
-  "private": true
+  "private": true,
+  "tamagui": {
+    "config": "tamagui.config.ts",
+    "components": ["tamagui"]
+  }
 }

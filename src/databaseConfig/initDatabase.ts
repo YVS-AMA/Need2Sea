@@ -1,5 +1,4 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { database } from "@/src/databaseConfig/index.native";
 import { seedAll } from "@/src/databaseConfig/seed";
 
 export async function initDatabase() {

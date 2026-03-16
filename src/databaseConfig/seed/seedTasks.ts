@@ -13,7 +13,7 @@ export async function seedTasks() {
             return
         }
 
-        console.log('Seeding tasks…')
+        console.log('Seeding tasks...')
 
         const files = [
             {
