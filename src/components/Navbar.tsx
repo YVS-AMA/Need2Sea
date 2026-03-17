@@ -9,7 +9,7 @@ import {Ionicons} from "@expo/vector-icons";
 import {Role} from "../models/Role";
 import {useRole} from "@/src/hooks/useRole";
 
-const CADET_TABS = [
+const STUDENT_TABS = [
     { name: "Profile", icon: "settings-outline", activeIcon: "settings" },
     { name: "Home",    icon: "boat-outline",     activeIcon: "boat"     },
     { name: "Tasks",   icon: "list-outline",     activeIcon: "list"     },
@@ -30,7 +30,7 @@ interface NavbarProps {
 
 function Navbar({ currentRoute }: NavbarProps) {
     const role = useRole();
-    const tabs = role === Role.cadet ? CADET_TABS : BASE_TABS;
+    const tabs = role === Role.supervisor ? BASE_TABS : STUDENT_TABS;
     const TAB_WIDTH = NAVBAR_WIDTH / tabs.length;
 
     const { setDirection } = useDirection();

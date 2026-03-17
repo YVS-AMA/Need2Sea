@@ -17,7 +17,7 @@ export default class Journey extends Model {
     @field('name_captain') nameCaptain!: string;
     @field('ship_type_id') shipTypeId!: string;
     @date('start_date') startDate!: Date;
-    @date('end_date') endDate!: Date;
+    @date('end_date') endDate!: Date | null;
     @field('is_active') isActive!: boolean;
     @readonly @date('created_at') createdAt!: Date;
     @readonly @date('updated_at') updatedAt!: Date;

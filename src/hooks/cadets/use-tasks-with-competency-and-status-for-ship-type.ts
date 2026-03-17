@@ -4,7 +4,7 @@ import Task from "@/src/models/Task";
 import Journey from "@/src/models/Journey";
 import TaskAttempt from "@/src/models/TaskAttempt";
 import { TaskAttemptStatus } from "@/src/models/TaskAttemptStatus";
-import {switchMap, combineLatest} from "rxjs";
+import { switchMap, combineLatest } from "rxjs";
 import { Q } from "@nozbe/watermelondb";
 import {TaskWithCompetencyAndStatus} from "@/src/models/TaskWithCompetencyAndStatus";
 

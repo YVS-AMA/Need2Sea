@@ -1,18 +1,20 @@
 import {createNativeStackNavigator, NativeStackScreenProps} from "@react-navigation/native-stack";
 import HomePageCadets from "@/src/pages/cadets/HomePage";
-import TasksPageCadets from "@/src/pages/cadets/TasksPage";
+import TasksPageCadets from "@/src/pages/TasksPage";
 import {VoyageType} from "@/src/models/voyages/VoyageType";
-import SteeringRecordPage from "@/src/pages/cadets/SteeringRecordPage";
+import SteeringRecordPage from "@/src/pages/cadets/steering/SteeringRecordPage";
 import {useDatabase} from "@nozbe/watermelondb/hooks";
 import { useDirection } from "@/src/navigation/NavigationDirection";
-import JourneysPage from "@/src/pages/cadets/JourneysPage";
-import CreateJourneyPage from "@/src/pages/cadets/CreateJourneyPage";
-import JourneyPage from "@/src/pages/cadets/JourneyPage";
+import JourneysPage from "@/src/pages/cadets/journey/JourneysPage";
+import CreateJourneyPage from "@/src/pages/cadets/journey/CreateJourneyPage";
+import JourneyPage from "@/src/pages/cadets/journey/JourneyPage";
 import ShipInformationPage from "@/src/pages/cadets/ShipInformationPage";
 import ProfilePage from "@/src/pages/ProfilePage";
 import {colors} from "@/src/constants/style";
-import SteeringCertificatesPage from "@/src/pages/cadets/SteeringCertificatesPage";
-import TaskDetailsPage from "@/src/pages/cadets/TaskDetailsPage";
+import CadetFeedbackPage from "@/src/pages/cadets/feedback/CadetFeedbackPage";
+import SteeringCertificatesPage from "@/src/pages/cadets/steering/SteeringCertificatesPage";
+import TaskDetailsPage from "@/src/pages/TaskDetailsPage";
+import SteeringCertificatestTasksPage from "@/src/pages/cadets/steering/SteeringCertificatestTasksPage";
 
 
 export type CadetMainStackParamList = {
@@ -26,6 +28,8 @@ export type CadetMainStackParamList = {
     Profile: undefined;
     SteeringCertificates: undefined;
     SteeringRecord: {voyageType: VoyageType};
+    CadetFeedback: undefined;
+    SteeringCertificatesTasks: undefined;
 }
 
 type SteeringRecordScreenProps = NativeStackScreenProps<CadetMainStackParamList, 'SteeringRecord'>;
@@ -70,12 +74,14 @@ function CadetMainStack() {
             <Stack.Screen name="SteeringRecord" component={SteeringRecordScreen}
                           options={{ headerShown: false }}
             />
+            <Stack.Screen name="SteeringCertificatesTasks" component={SteeringCertificatestTasksPage}/>
 
             <Stack.Screen name="Tasks" component={TasksPageCadets} />
             <Stack.Screen name="TaskDetails" component={TaskDetailsPage} />
             <Stack.Screen name="ShipInformation" component={ShipInformationPage} />
             <Stack.Screen name="CreateJourney" component={CreateJourneyPage} />
             <Stack.Screen name="Journey" component={JourneyPage} />
+            <Stack.Screen name="CadetFeedback" component={CadetFeedbackPage}/>
             <Stack.Screen name="Profile" component={ProfilePage} />
         </Stack.Navigator>
     );

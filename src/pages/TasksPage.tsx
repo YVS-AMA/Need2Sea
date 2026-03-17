@@ -4,18 +4,22 @@ import { Pressable, TextInput } from "react-native";
 import { colors } from "@/src/constants/style";
 import { Search, Flame, X } from "@tamagui/lucide-icons";
 import CadetTaskFilters from "@/src/components/cadets/tasks/CadetTaskFilters";
+import StatsBar from "@/src/components/cadets/tasks/StatsBar";
 import CadetAllTaskCard from "@/src/components/cadets/tasks/all-task-page/CadetAllTaskCard";
 import Navbar from "@/src/components/Navbar";
 import taskSearchStyle from "@/src/constants/task-search.style";
 import useTasksPage, {FILTER_OPTIONS} from "@/src/hooks/cadets/useTasksPage";
 import {TasksPageSkeleton} from "@/src/components/cadets/tasks/all-task-page/TasksPageSkeleton";
 import TaskLoading from "@/src/components/cadets/tasks/all-task-page/TaskLoadingBar";
-import CompetenceFilterBar from "@/src/components/cadets/tasks/all-task-page/CompetenceFilterBar";
 
 function TasksPageCadets() {
     const {isLoading, items, filteredItems, itemPairs, filterCounts, inProgressCount,
         activeFilter, activeLabel, searchQuery, setActiveFilter, setSearchQuery,
         handlePressTask, handleClearSearch, isProcessing, activeCompetency, setActiveCompetency} = useTasksPage();
+
+    if (!items) {
+        return <LoadingPage/>
+    }
 
     if (isLoading) {
         return (
@@ -114,6 +118,7 @@ function TasksPageCadets() {
                             onSelect={setActiveCompetency}
                         />
                     </YStack>
+                <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ marginTop: 16,  paddingBottom: 64 }}>
 
                     <XStack paddingHorizontal="$4" alignItems="center"
                             justifyContent="space-between" marginBottom="$3">
@@ -151,6 +156,7 @@ function TasksPageCadets() {
                             </YStack>
                         )}
                     </YStack>
+                </ScrollView>
                 </ScrollView>
 
                 <Navbar currentRoute="Tasks" />
