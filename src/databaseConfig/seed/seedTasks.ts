@@ -1,6 +1,6 @@
-import { database } from '../index.native'
-import { parseCSV } from './csvParser'
-import { Asset } from 'expo-asset'
+import {database} from '../index.native'
+import {parseCSV} from './csvParser'
+import {Asset} from 'expo-asset'
 
 export async function seedTasks() {
     try {
@@ -46,18 +46,18 @@ export async function seedTasks() {
         await database.write(async () => {
             const taskRecords: any[] = []
             const linkRecords: any[] = []
-            const competencyRecords: any[] = []
-            const competencyMap = new Map<string, string>()
+            const competenceRecords: any[] = []
+            const competenceMap = new Map<string, string>()
 
             const cadetRows = allRows.filter(r => r.category === 'Cadet')
-            const uniqueCompetencies = [...new Set(cadetRows.map(r => r.Competency).filter(Boolean))]
+            const uniqueCompetencies = [...new Set(cadetRows.map(r => r.Competence).filter(Boolean))]
 
-            for (const competencyName of uniqueCompetencies) {
-                const competencyRecord = competenciesCollection.prepareCreate((rec: any) => {
-                    rec.name = competencyName
+            for (const competenceName of uniqueCompetencies) {
+                const competenceRecord = competenciesCollection.prepareCreate((rec: any) => {
+                    rec._raw.competency = competenceName
                 })
-                competencyRecords.push(competencyRecord)
-                competencyMap.set(competencyName, competencyRecord.id)
+                competenceRecords.push(competenceRecord)
+                competenceMap.set(competenceName, competenceRecord.id)
             }
 
             for (const row of allRows) {
@@ -70,9 +70,8 @@ export async function seedTasks() {
                     rec.description = ""
                     rec.category = row.category
                     rec.isStarred = false
-                    // Only set competencyId for Cadet tasks
-                    if (row.category === 'Cadet' && row.Competency) {
-                        rec.competencyId = competencyMap.get(row.Competency)
+                    if (row.category === 'Cadet' && row.Competence) {
+                        rec._raw.competency_id = competenceMap.get(row.Competence)
                     }
                 })
 
@@ -87,7 +86,7 @@ export async function seedTasks() {
                 }
             }
 
-            await database.batch(...competencyRecords, ...taskRecords, ...linkRecords)
+            await database.batch(...competenceRecords, ...taskRecords, ...linkRecords)
         })
     } catch (error) {
         console.error('Error in seedTasks:', error)

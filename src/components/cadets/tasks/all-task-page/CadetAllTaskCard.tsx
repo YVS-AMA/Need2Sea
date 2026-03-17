@@ -64,11 +64,11 @@ function CadetAllTaskCard({ item, onPress }: CadetAllTaskCardProps) {
 
                 <YStack flex={1} />
                 <YStack gap="$1.5">
-                    {task.competency && (
+                    {item.competency && (
                         <XStack alignItems="center" gap="$1">
                             <Tag size={11} color={colors.textSecondary} />
-                            <Text fontSize={11} color={colors.textSecondary} fontWeight="500">
-                                {task.competency}
+                            <Text fontSize={12} color={colors.textSecondary} fontWeight="500">
+                                {item.competency}
                             </Text>
                         </XStack>
                     )}

@@ -10,7 +10,7 @@ import Journey from "@/src/models/Journey";
 import UserInformation from "@/src/models/UserInformation";
 import Voyage from "@/src/models/voyages/Voyage";
 import ShipInformation from "@/src/models/ShipInformation";
-import Competency from "@/src/models/Competency";
+import Competence from "@/src/models/Competence";
 
 const adapter = new SQLiteAdapter({
     schema,
@@ -32,7 +32,7 @@ export const database = new Database({
         TaskAttempt,
         TaskAttemptMessage,
         TaskShipType,
-        Competency,
+        Competence,
         ShipInformation,
         Voyage
     ],

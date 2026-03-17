@@ -4,7 +4,7 @@ import { Query, Q } from '@nozbe/watermelondb'
 import type TaskShipType from './TaskShipType'
 import type TaskAttempt from './TaskAttempt'
 import type ShipType from './ShipType'
-import type Competency from "@/src/models/Competency";
+import type Competence from "@/src/models/Competence";
 
 export default class Task extends Model {
     static table = 'tasks'
@@ -25,7 +25,7 @@ export default class Task extends Model {
     @children('task_ship_types') taskShipTypes!: Query<TaskShipType>
     @children('task_attempts')   taskAttempts!: Query<TaskAttempt>
 
-    @relation('competencies', 'competency_id') competency!: Relation<Competency>
+    @relation('competencies', 'competency_id') competency!: Relation<Competence>
 
     @lazy
     completedAttempts = this.collections.get<TaskAttempt>('task_attempts')

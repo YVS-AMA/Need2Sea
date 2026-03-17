@@ -8,7 +8,7 @@ import {switchMap, combineLatest} from "rxjs";
 import { Q } from "@nozbe/watermelondb";
 import {TaskWithCompetencyAndStatus} from "@/src/models/TaskWithCompetencyAndStatus";
 
-function useTasksWithStatusForShipType(): TaskWithCompetencyAndStatus[] {
+function useTasksWithCompetencyAndStatusForShipType(): TaskWithCompetencyAndStatus[] {
     const [items, setItems] = useState<TaskWithCompetencyAndStatus[]>([]);
 
     useEffect(() => {
@@ -57,9 +57,9 @@ function useTasksWithStatusForShipType(): TaskWithCompetencyAndStatus[] {
                     rawTasks.map(async (task) => ({
                         task,
                         competency: task.category === 'Cadet'
-                            ? await task.competency.fetch()
+                            ? (await task.competency.fetch())?.competencyName ?? null
                             : null,
-                        status: latestAttemptByTask.get(task.id)?.status ?? null,
+                        status: latestAttemptByTask.get(task.id)?.status ?? null
                     }))
                 );
 
@@ -74,4 +74,4 @@ function useTasksWithStatusForShipType(): TaskWithCompetencyAndStatus[] {
     return items;
 }
 
-export default useTasksWithStatusForShipType;
+export default useTasksWithCompetencyAndStatusForShipType;
