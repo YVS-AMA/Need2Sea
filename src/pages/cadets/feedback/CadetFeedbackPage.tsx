@@ -3,7 +3,7 @@ import React from "react";
 import {SafeAreaView} from "react-native-safe-area-context";
 import {ActivityIndicator, StatusBar, TouchableOpacity} from "react-native";
 import QRScannerModal from "@/src/components/cadets/feedback/QRScannerModal";
-import {Button, ScrollView, SizableText, View, XStack} from "tamagui";
+import {ScrollView, SizableText, View, XStack} from "tamagui";
 import {colors} from "@/src/constants/style";
 import ScanPromptCard from "@/src/components/cadets/feedback/ScanPromptCard";
 import FeedbackErrorCard from "@/src/components/cadets/feedback/FeedbackErrorCard";

@@ -11,8 +11,6 @@ import JourneyPage from "@/src/pages/cadets/journey/JourneyPage";
 import ShipInformationPage from "@/src/pages/cadets/ShipInformationPage";
 import ProfilePage from "@/src/pages/ProfilePage";
 import {colors} from "@/src/constants/style";
-import SteeringCertificatesPage from "@/src/pages/cadets/SteeringCertificatesPage";
-import TaskDetailsPage from "@/src/pages/cadets/TaskDetailsPage";
 import CadetFeedbackPage from "@/src/pages/cadets/feedback/CadetFeedbackPage";
 import SteeringCertificatesPage from "@/src/pages/cadets/steering/SteeringCertificatesPage";
 import TaskDetailsPage from "@/src/pages/TaskDetailsPage";
