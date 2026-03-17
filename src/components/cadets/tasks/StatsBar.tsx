@@ -1,10 +1,10 @@
 import { XStack, YStack, Text } from "tamagui";
 import { colors } from "@/src/constants/style";
-import { TaskWithStatus } from "@/src/hooks/cadets/use-tasks-with-status-for-ship-type";
 import { TaskAttemptStatus } from "@/src/models/TaskAttemptStatus";
+import {TaskWithCompetencyAndStatus} from "@/src/models/TaskWithCompetencyAndStatus";
 
 interface StatsBarProps {
-    tasks?: TaskWithStatus[];
+    tasks?: TaskWithCompetencyAndStatus[];
 }
 
 function StatItem({ value, label, color }: { value: number; label: string; color: string }) {

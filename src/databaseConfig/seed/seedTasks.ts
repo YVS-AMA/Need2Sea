@@ -47,9 +47,8 @@ export async function seedTasks() {
             const taskRecords: any[] = []
             const linkRecords: any[] = []
             const competencyRecords: any[] = []
-            const competencyMap = new Map<string, string>() // competency name -> ID
+            const competencyMap = new Map<string, string>()
 
-            // Only build competencies from the Cadet rows
             const cadetRows = allRows.filter(r => r.category === 'Cadet')
             const uniqueCompetencies = [...new Set(cadetRows.map(r => r.Competency).filter(Boolean))]
 

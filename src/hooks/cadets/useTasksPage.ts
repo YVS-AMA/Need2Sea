@@ -2,9 +2,10 @@ import {useCallback, useMemo, useState} from "react";
 import {useNavigation} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {TaskAttemptStatus} from "@/src/models/TaskAttemptStatus";
-import useTasksWithStatusForShipType, {TaskWithStatus} from "@/src/hooks/cadets/use-tasks-with-status-for-ship-type";
+import useTasksWithStatusForShipType from "@/src/hooks/cadets/use-tasks-with-status-for-ship-type";
 import getStatusConfig from "@/src/utils/tasks-status";
 import {CadetMainStackParamList} from "@/src/navigation/CadetMainStack";
+import {TaskWithCompetencyAndStatus} from "@/src/models/TaskWithCompetencyAndStatus";
 
 export type FilterType = 'all' | 'incomplete' | 'completed' | 'approved' | 'redo' | 'undone';
 
@@ -69,7 +70,7 @@ function useTasksPage() {
     }, [sortedItems, committedFilter, committedSearch]);
 
     const itemPairs = useMemo(() => {
-        const pairs: [TaskWithStatus, TaskWithStatus | null][] = [];
+        const pairs: [TaskWithCompetencyAndStatus, TaskWithCompetencyAndStatus | null][] = [];
         for (let i = 0; i < filteredItems.length; i += 2) {
             pairs.push([filteredItems[i], filteredItems[i + 1] ?? null]);
         }
@@ -85,7 +86,7 @@ function useTasksPage() {
         : FILTER_OPTIONS.find((f) => f.key === activeFilter)?.label ?? "";
 
     const handlePressTask = useCallback(
-        (item: TaskWithStatus) => navigation.navigate("TaskDetails", {taskId: item.task.id}),
+        (item: TaskWithCompetencyAndStatus) => navigation.navigate("TaskDetails", {taskId: item.task.id}),
         [navigation]
     );
 

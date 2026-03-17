@@ -208,7 +208,7 @@ function TaskDetailsPage() {
                     </YStack>
                 )}
 
-                {task.category && (
+                {task.competency && (
                     <XStack alignItems="center" gap="$3" backgroundColor={colors.white} padding="$3"
                             borderRadius="$4" borderColor={colors.border} borderWidth={1} marginBottom="$3">
                         <XStack backgroundColor="#F0FDF4" padding="$2" borderRadius="$3">
@@ -220,7 +220,7 @@ function TaskDetailsPage() {
                                 Category
                             </Text>
                             <Text fontSize={14} fontWeight="600" color={colors.textPrimary}>
-                                {task.category}
+                                {task.competency}
                             </Text>
                         </YStack>
                     </XStack>
@@ -233,7 +233,7 @@ function TaskDetailsPage() {
 
             <Sheet
                 open={qrModalVisible}
-                onOpenChange={(open) => { if (!open) handleCloseQR(); }}
+                onOpenChange={(open: any) => { if (!open) handleCloseQR(); }}
                 snapPoints={[85]}
                 dismissOnSnapToBottom
             >

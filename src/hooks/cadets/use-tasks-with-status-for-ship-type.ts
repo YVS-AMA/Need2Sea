@@ -4,16 +4,12 @@ import Task from "@/src/models/Task";
 import Journey from "@/src/models/Journey";
 import TaskAttempt from "@/src/models/TaskAttempt";
 import { TaskAttemptStatus } from "@/src/models/TaskAttemptStatus";
-import { switchMap, combineLatest } from "rxjs";
+import {switchMap, combineLatest} from "rxjs";
 import { Q } from "@nozbe/watermelondb";
+import {TaskWithCompetencyAndStatus} from "@/src/models/TaskWithCompetencyAndStatus";
 
-export interface TaskWithStatus {
-    task: Task;
-    status: TaskAttemptStatus | null;
-}
-
-function useTasksWithStatusForShipType(): TaskWithStatus[] {
-    const [items, setItems] = useState<TaskWithStatus[]>([]);
+function useTasksWithStatusForShipType(): TaskWithCompetencyAndStatus[] {
+    const [items, setItems] = useState<TaskWithCompetencyAndStatus[]>([]);
 
     useEffect(() => {
         const tasks$ = database
@@ -39,7 +35,7 @@ function useTasksWithStatusForShipType(): TaskWithStatus[] {
             .observe();
 
         const sub = combineLatest([tasks$, attempts$]).subscribe({
-            next: ([rawTasks, allAttempts]) => {
+            next: async ([rawTasks, allAttempts]) => {
                 const latestByTask = new Map<string, TaskAttemptStatus | null>();
 
                 for (const attempt of allAttempts) {
@@ -57,10 +53,15 @@ function useTasksWithStatusForShipType(): TaskWithStatus[] {
                     }
                 }
 
-                const resolved: TaskWithStatus[] = rawTasks.map((task) => ({
-                    task,
-                    status: latestAttemptByTask.get(task.id)?.status ?? null,
-                }));
+                const resolved: TaskWithCompetencyAndStatus[] = await Promise.all(
+                    rawTasks.map(async (task) => ({
+                        task,
+                        competency: task.category === 'Cadet'
+                            ? await task.competency.fetch()
+                            : null,
+                        status: latestAttemptByTask.get(task.id)?.status ?? null,
+                    }))
+                );
 
                 setItems(resolved);
             },

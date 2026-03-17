@@ -1,4 +1,3 @@
-import { TaskWithStatus } from "@/src/hooks/cadets/use-tasks-with-status-for-ship-type";
 import getStatusConfig from "@/src/utils/tasks-status";
 import { TaskAttemptStatus } from "@/src/models/TaskAttemptStatus";
 import { Theme } from "@tamagui/web";
@@ -6,10 +5,11 @@ import { Card, XStack, Text, SizableText, YStack, Separator } from "tamagui";
 import { colors } from "@/src/constants/style";
 import { ChevronRight, Star, Tag } from "@tamagui/lucide-icons";
 import { Pressable } from "react-native";
+import {TaskWithCompetencyAndStatus} from "@/src/models/TaskWithCompetencyAndStatus";
 
 interface CadetAllTaskCardProps {
-    item: TaskWithStatus;
-    onPress?: (item: TaskWithStatus) => void;
+    item: TaskWithCompetencyAndStatus;
+    onPress?: (item: TaskWithCompetencyAndStatus) => void;
 }
 
 function CadetAllTaskCard({ item, onPress }: CadetAllTaskCardProps) {
@@ -64,11 +64,11 @@ function CadetAllTaskCard({ item, onPress }: CadetAllTaskCardProps) {
 
                 <YStack flex={1} />
                 <YStack gap="$1.5">
-                    {task.category && (
+                    {task.competency && (
                         <XStack alignItems="center" gap="$1">
                             <Tag size={11} color={colors.textSecondary} />
                             <Text fontSize={11} color={colors.textSecondary} fontWeight="500">
-                                {task.category}
+                                {task.competency}
                             </Text>
                         </XStack>
                     )}
