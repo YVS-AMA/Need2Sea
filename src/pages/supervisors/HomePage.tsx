@@ -3,7 +3,7 @@ import {StatusBar} from "react-native";
 import {ScrollView, View} from "tamagui";
 import React from "react";
 import {SafeAreaView} from "react-native-safe-area-context";
-import CenterTile from "@/src/components/supervisors/CenterTile";
+import CenterTile from "@/src/components/CenterTile";
 import {useNavigation} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {SupervisorMainStackParamList} from "@/src/navigation/SupervisorMainStack";
@@ -25,7 +25,7 @@ function HomePage() {
 
 
                 <View style={{ justifyContent: 'center', alignItems: 'center', marginTop: 100 }}>
-                    <CenterTile onPress={handleTilePress}/>
+                    <CenterTile label="Sign Off a Task" sublabel="Scan a QR code to mark the student's task as completed." ionIconName="barcode-outline" onPress={handleTilePress}/>
                 </View>
 
             </ScrollView>

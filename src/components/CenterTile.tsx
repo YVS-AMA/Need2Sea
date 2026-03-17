@@ -1,10 +1,17 @@
-import {useEffect, useRef} from "react";
+import {ComponentProps, useEffect, useRef} from "react";
 import {Animated, Dimensions, TouchableOpacity} from "react-native";
 import {View, Text, YStack} from "tamagui";
 import {Ionicons} from "@expo/vector-icons";
 import {tileStyle, tileColors} from "@/src/constants/captain-home-page.style";
 
-function CenterTile({ onPress }: { onPress: () => void }) {
+interface CenterTileProps {
+    onPress: () => void;
+    ionIconName: ComponentProps<typeof Ionicons>["name"];
+    label: string;
+    sublabel: string;
+}
+
+function CenterTile( {onPress, ionIconName, label, sublabel} : CenterTileProps ) {
     const scale = useRef(new Animated.Value(0.96)).current;
     const opacity = useRef(new Animated.Value(0)).current;
     const translateY = useRef(new Animated.Value(30)).current;
@@ -43,15 +50,15 @@ function CenterTile({ onPress }: { onPress: () => void }) {
 
                 <YStack alignItems="center" gap={16} paddingVertical={8}>
                     <View style={[tileStyle.iconBox, { backgroundColor: tileColors.main }]}>
-                        <Ionicons name="barcode-outline" size={40} color="#fff" />
+                        <Ionicons name={ionIconName} size={40} color="#fff" />
                     </View>
 
                     <YStack alignItems="center" gap={6}>
                         <Text style={[tileStyle.label, { color: tileColors.main }]}>
-                            Sign Off a Task
+                            {label}
                         </Text>
                         <Text style={[tileStyle.subLabel]}>
-                            Scan a QR code to mark the student's task as completed.
+                            {sublabel}
                         </Text>
                     </YStack>
                 </YStack>

@@ -6,11 +6,7 @@ import TaskAttempt from "@/src/models/TaskAttempt";
 import { TaskAttemptStatus } from "@/src/models/TaskAttemptStatus";
 import { switchMap, combineLatest } from "rxjs";
 import { Q } from "@nozbe/watermelondb";
-
-export interface TaskWithStatus {
-    task: Task;
-    status: TaskAttemptStatus | null;
-}
+import {TaskWithStatus} from "@/src/models/TaskWithStatus";
 
 function useTasksWithStatusForShipType(): TaskWithStatus[] {
     const [items, setItems] = useState<TaskWithStatus[]>([]);

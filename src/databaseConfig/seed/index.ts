@@ -9,7 +9,7 @@ export async function seedAll() {
         await seedShipTypes()
         console.log('Ship types seeded...')
         await seedTasks()
-        console.log('Cadets tasks seeded...')
+        console.log('Tasks seeded...')
         await seedTaskAttempts()
         console.log('Task attempts seeded...')
         await seedFeedbackQRPayloads();

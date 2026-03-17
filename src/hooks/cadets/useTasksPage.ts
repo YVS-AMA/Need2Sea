@@ -2,9 +2,13 @@ import {useCallback, useMemo, useState} from "react";
 import {useNavigation} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {TaskAttemptStatus} from "@/src/models/TaskAttemptStatus";
-import useTasksWithStatusForShipType, {TaskWithStatus} from "@/src/hooks/cadets/use-tasks-with-status-for-ship-type";
+import useTasksWithStatusForShipType from "@/src/hooks/cadets/use-tasks-with-status-for-ship-type";
 import getStatusConfig from "@/src/utils/tasks-status";
 import {CadetMainStackParamList} from "@/src/navigation/CadetMainStack";
+import { useRole } from "../useRole";
+import useHydrographyTasksWithStatus from "@/src/hooks/use-hydrography-tasks";
+import {Role} from "@/src/models/Role";
+import {TaskWithStatus} from "@/src/models/TaskWithStatus";
 
 export type FilterType = 'all' | 'incomplete' | 'completed' | 'approved' | 'redo' | 'undone';
 
@@ -26,7 +30,8 @@ function normalise(str: string): string {
 }
 
 function useTasksPage() {
-    const rawItems = useTasksWithStatusForShipType();
+    const role = useRole();
+    const rawItems = role == Role.cadet ? useTasksWithStatusForShipType() : useHydrographyTasksWithStatus();
     const navigation = useNavigation<NativeStackNavigationProp<CadetMainStackParamList>>();
 
     const [activeFilter, setActiveFilter] = useState<FilterType>("all");
