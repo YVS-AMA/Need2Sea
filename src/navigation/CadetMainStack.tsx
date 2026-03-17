@@ -11,6 +11,9 @@ import JourneyPage from "@/src/pages/cadets/journey/JourneyPage";
 import ShipInformationPage from "@/src/pages/cadets/ShipInformationPage";
 import ProfilePage from "@/src/pages/ProfilePage";
 import {colors} from "@/src/constants/style";
+import SteeringCertificatesPage from "@/src/pages/cadets/SteeringCertificatesPage";
+import TaskDetailsPage from "@/src/pages/cadets/TaskDetailsPage";
+import CadetFeedbackPage from "@/src/pages/cadets/feedback/CadetFeedbackPage";
 import SteeringCertificatesPage from "@/src/pages/cadets/steering/SteeringCertificatesPage";
 import TaskDetailsPage from "@/src/pages/TaskDetailsPage";
 import SteeringCertificatestTasksPage from "@/src/pages/cadets/steering/SteeringCertificatestTasksPage";
@@ -27,6 +30,7 @@ export type CadetMainStackParamList = {
     Profile: undefined;
     SteeringCertificates: undefined;
     SteeringRecord: {voyageType: VoyageType};
+    CadetFeedback: undefined;
     SteeringCertificatesTasks: undefined;
 }
 
@@ -79,6 +83,7 @@ function CadetMainStack() {
             <Stack.Screen name="ShipInformation" component={ShipInformationPage} />
             <Stack.Screen name="CreateJourney" component={CreateJourneyPage} />
             <Stack.Screen name="Journey" component={JourneyPage} />
+            <Stack.Screen name="CadetFeedback" component={CadetFeedbackPage}/>
             <Stack.Screen name="Profile" component={ProfilePage} />
         </Stack.Navigator>
     );

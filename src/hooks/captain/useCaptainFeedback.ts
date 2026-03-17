@@ -37,7 +37,8 @@ function useCaptainFeedback(scannedPayload: string): UseCaptainFeedbackReturn {
                     return;
                 }
 
-                const fetchedAttempt = await database.get<TaskAttempt>("task_attempts").find(attemptId);
+                const fetchedAttempt = await database.get<TaskAttempt>("task_attempts")
+                    .find(attemptId);
 
                 if (!fetchedAttempt?.taskId) {
                     setError("Task attempt not found on this device.");

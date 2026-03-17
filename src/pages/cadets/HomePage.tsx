@@ -60,7 +60,7 @@ function HomePageCadets() {
         return { gridTiles, wideTile, otherTiles };
     }, [displayedTiles]);
 
-    const handleChatPress = () => console.log('Chat / messages pressed');
+    const handleChatPress = () => navigation.navigate("CadetFeedback");
     const handleTilePress = (key: string) => {
         const tile = TILES.find(tile => tile.key === key);
         if (tile && tile.pageName) {
