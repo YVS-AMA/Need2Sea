@@ -32,7 +32,7 @@ async function seedTaskAttempts() {
 
                     rec._raw.id = `test_attempt_${index + 1}`;
                     rec.taskId = task.id;
-                    rec.status = TaskAttemptStatus.awaiting_approval;
+                    rec.status = TaskAttemptStatus.completed;
                     rec.supervisorNotes = null;
                     rec.signedAt = null;
                     rec.signedBy = null;

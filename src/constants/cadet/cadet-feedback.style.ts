@@ -11,35 +11,13 @@ const cadetFeedbackStyle = StyleSheet.create({
         flex: 1,
     },
     scrollContent: {
-        paddingBottom: 120,
+        paddingBottom:120,
     },
     heroGradientWrapper: {
-        paddingTop: 16,
+        // paddingTop: ,
         paddingHorizontal: 20,
-        paddingBottom: 28,
+        paddingBottom: 15,
     },
-    overline: {
-        fontSize: 11,
-        fontWeight: "700",
-        letterSpacing: 2,
-        color: colors.secondary,
-        textTransform: "uppercase",
-        marginBottom: 4,
-    },
-    heroTitle: {
-        fontSize: 28,
-        fontWeight: "800",
-        color: colors.textPrimary,
-        letterSpacing: -0.5,
-        lineHeight: 34,
-    },
-    heroSub: {
-        fontSize: 14,
-        color: colors.textSecondary,
-        marginTop: 6,
-        lineHeight: 20,
-    },
-
     scanCard: {
         marginHorizontal: 20,
         marginTop: 4,
@@ -358,8 +336,8 @@ const cadetFeedbackStyle = StyleSheet.create({
         flexShrink: 0,
     },
     historyBadgeText: {
-        fontSize: 11,
-        fontWeight: "700",
+        fontSize: 12,
+        fontWeight: "semibold",
     },
     historyMeta: {
         fontSize: 12,
@@ -411,6 +389,53 @@ const cadetFeedbackStyle = StyleSheet.create({
         justifyContent: "center",
         backgroundColor: colors.background,
         gap: 12,
+    },
+    backButton: {
+        width: 38,
+        height: 38,
+        borderRadius: 12,
+        backgroundColor: colors.white,
+        borderWidth: 0.5,
+        borderColor: colors.border,
+        alignItems: "center",
+        justifyContent: "center",
+    },
+    overlinePill: {
+        flexDirection: "row",
+        alignItems: "center",
+        gap: 6,
+        backgroundColor: `${colors.primary}18`,
+        borderRadius: 20,
+        paddingHorizontal: 12,
+        paddingVertical: 5,
+    },
+    overline: {
+        fontSize: 10,
+        fontWeight: "700",
+        letterSpacing: 1.2,
+        color: colors.secondary,
+        textTransform: "uppercase",
+    },
+
+    heroTitle: {
+        fontSize: 32,
+        fontWeight: "semibold",
+        color: colors.primary,
+        letterSpacing: -1,
+        lineHeight: 36,
+        marginBottom: 10,
+    },
+    heroSub: {
+        fontSize: 14,
+        color: colors.textSecondary,
+        lineHeight: 21,
+        maxWidth: "85%",
+        fontWeight: "500"
+    },
+    accentLine: {
+        flexDirection: "row",
+        marginTop: 20,
+        gap: 6,
     },
 });
 

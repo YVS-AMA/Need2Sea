@@ -78,7 +78,7 @@ function CadetMainStack() {
             <Stack.Screen name="ShipInformation" component={ShipInformationPage} />
             <Stack.Screen name="CreateJourney" component={CreateJourneyPage} />
             <Stack.Screen name="Journey" component={JourneyPage} />
-            <Stack.Screen name="CadetFeedback" component={CadetFeedbackPage} />
+            <Stack.Screen name="CadetFeedback" component={CadetFeedbackPage}/>
             <Stack.Screen name="Profile" component={ProfilePage} />
         </Stack.Navigator>
     );
