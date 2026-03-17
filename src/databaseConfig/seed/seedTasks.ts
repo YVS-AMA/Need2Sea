@@ -6,6 +6,7 @@ export async function seedTasks() {
     try {
         const collection = database.collections.get('tasks')
         const taskShipTypesCollection = database.collections.get('task_ship_types')
+        const competenciesCollection = database.collections.get('competencies')
 
         const existingCount = await collection.query().fetchCount()
         if (existingCount > 0) {
@@ -20,7 +21,8 @@ export async function seedTasks() {
                 file: require('@/assets/seed-data/section_3_tasks.csv'), category: 'Hydrography'
             }, {
                 file: require('@/assets/seed-data/section_7_tasks_with_compatible_ship_types.csv'), category: 'Cadet'
-            }
+            }, {
+                file: require('@/assets/seed-data/steering_certificate_tasks.csv'), category: 'Steering Certificate'}
         ]
 
         let allRows: any[] = []
@@ -44,6 +46,20 @@ export async function seedTasks() {
         await database.write(async () => {
             const taskRecords: any[] = []
             const linkRecords: any[] = []
+            const competencyRecords: any[] = []
+            const competencyMap = new Map<string, string>() // competency name -> ID
+
+            // Only build competencies from the Cadet rows
+            const cadetRows = allRows.filter(r => r.category === 'Cadet')
+            const uniqueCompetencies = [...new Set(cadetRows.map(r => r.Competency).filter(Boolean))]
+
+            for (const competencyName of uniqueCompetencies) {
+                const competencyRecord = competenciesCollection.prepareCreate((rec: any) => {
+                    rec.name = competencyName
+                })
+                competencyRecords.push(competencyRecord)
+                competencyMap.set(competencyName, competencyRecord.id)
+            }
 
             for (const row of allRows) {
                 const compatibleShipTypes: string[] = row.Compatible_ship_types
@@ -55,7 +71,10 @@ export async function seedTasks() {
                     rec.description = ""
                     rec.category = row.category
                     rec.isStarred = false
-                    // You can categorize based on competence/skill if needed
+                    // Only set competencyId for Cadet tasks
+                    if (row.category === 'Cadet' && row.Competency) {
+                        rec.competencyId = competencyMap.get(row.Competency)
+                    }
                 })
 
                 taskRecords.push(taskRecord)
@@ -69,10 +88,7 @@ export async function seedTasks() {
                 }
             }
 
-            await database.batch(...taskRecords, ...linkRecords)
-            console.log('Batch operation completed')
-            console.log(`Seeded ${taskRecords.length} tasks`)
-            console.log(`Seeded ${linkRecords.length} task_ship_types links`)
+            await database.batch(...competencyRecords, ...taskRecords, ...linkRecords)
         })
     } catch (error) {
         console.error('Error in seedTasks:', error)

@@ -1,14 +1,16 @@
-import { Model } from '@nozbe/watermelondb'
-import { field, date, children, lazy } from '@nozbe/watermelondb/decorators'
+import {Model, Relation} from '@nozbe/watermelondb'
+import {field, date, children, lazy, relation} from '@nozbe/watermelondb/decorators'
 import { Query, Q } from '@nozbe/watermelondb'
 import type TaskShipType from './TaskShipType'
 import type TaskAttempt from './TaskAttempt'
 import type ShipType from './ShipType'
+import type Competency from "@/src/models/Competency";
 
 export default class Task extends Model {
     static table = 'tasks'
 
     static associations = {
+        competencies:    { type: 'belongs_to' as const, key: 'competency_id' },
         task_ship_types: { type: 'has_many' as const, foreignKey: 'task_id' },
         task_attempts:   { type: 'has_many' as const, foreignKey: 'task_id' },
     }
@@ -22,6 +24,8 @@ export default class Task extends Model {
 
     @children('task_ship_types') taskShipTypes!: Query<TaskShipType>
     @children('task_attempts')   taskAttempts!: Query<TaskAttempt>
+
+    @relation('competencies', 'competency_id') competency!: Relation<Competency>
 
     @lazy
     completedAttempts = this.collections.get<TaskAttempt>('task_attempts')
