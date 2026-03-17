@@ -37,6 +37,9 @@ function useTasksPage() {
     const [committedFilter, setCommittedFilter] = useState<FilterType>("all");
     const [committedSearch, setCommittedSearch] = useState("");
 
+    const [activeCompetency, setActiveCompetency] = useState<string | null>(null);
+    const [committedCompetency, setCommittedCompetency] = useState<string | null>(null);
+
     const isLoading = rawItems === null;
     const items = rawItems ?? [];
 
@@ -64,10 +67,23 @@ function useTasksPage() {
             ? sortedItems
             : sortedItems.filter((i) => statusKey(i.status) === committedFilter);
 
-        if (!committedSearch) return byFilter;
+        const byCompetency = committedCompetency
+            ? byFilter.filter((i) => i.competency === committedCompetency)
+            : byFilter;
+
+        if (!committedSearch) return byCompetency;
         const q = normalise(committedSearch);
-        return byFilter.filter((i) => normalise(i.task.title ?? "").includes(q));
-    }, [sortedItems, committedFilter, committedSearch]);
+        return byCompetency.filter((i) => normalise(i.task.title ?? "").includes(q));
+    }, [sortedItems, committedFilter, committedSearch, committedCompetency]);
+
+    const handleSetCompetency = useCallback((competency: string | null) => {
+        setActiveCompetency(competency);
+        setIsProcessing(true);
+        setTimeout(() => {
+            setCommittedCompetency(competency);
+            setIsProcessing(false);
+        }, 0);
+    }, []);
 
     const itemPairs = useMemo(() => {
         const pairs: [TaskWithCompetencyAndStatus, TaskWithCompetencyAndStatus | null][] = [];
@@ -132,6 +148,8 @@ function useTasksPage() {
         handleClearSearch,
         setActiveFilter: handleSetFilter,
         setSearchQuery: handleSetSearch,
+        activeCompetency,
+        setActiveCompetency: handleSetCompetency,
     };
 }
 

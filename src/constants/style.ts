@@ -37,6 +37,20 @@ export const colors = {
     },
 };
 
+export const competenceColors = {
+    "1": "#c62e2e",
+    "2": "#2563EB",
+    "3": "#ff872a",
+    "4": "#059669",
+    "5": "#7C3AED",
+    "6": "#59d9ff",
+    "7": "#09637E",
+    "8": "#EAB308",
+    "9": "#8ddc2e",
+    "10": "#088395",
+}
+
+
 export const navbarStyles = StyleSheet.create({
 
     wrapper: {
