@@ -2,13 +2,14 @@ import {useCallback, useMemo, useState} from "react";
 import {useNavigation} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {TaskAttemptStatus} from "@/src/models/TaskAttemptStatus";
-import useTasksWithStatusForShipType from "@/src/hooks/cadets/use-tasks-with-status-for-ship-type";
 import getStatusConfig from "@/src/utils/tasks-status";
 import {CadetMainStackParamList} from "@/src/navigation/CadetMainStack";
-import { useRole } from "../useRole";
-import useHydrographyTasksWithStatus from "@/src/hooks/use-hydrography-tasks";
+import {useRole} from "@/src/hooks/useRole";
 import {Role} from "@/src/models/Role";
-import {TaskWithStatus} from "@/src/models/TaskWithStatus";
+import useTasksWithCompetencyAndStatusForShipType
+    from "@/src/hooks/cadets/use-tasks-with-competency-and-status-for-ship-type";
+import useHydrographyTasksWithStatus from "../use-hydrography-tasks";
+import {TaskWithCompetencyAndStatus} from "@/src/models/TaskWithCompetencyAndStatus";
 
 export type FilterType = 'all' | 'incomplete' | 'completed' | 'approved' | 'redo' | 'undone';
 
@@ -31,7 +32,7 @@ function normalise(str: string): string {
 
 function useTasksPage() {
     const role = useRole();
-    const rawItems = role == Role.cadet ? useTasksWithStatusForShipType() : useHydrographyTasksWithStatus();
+    const rawItems = role == Role.cadet ? useTasksWithCompetencyAndStatusForShipType() : useHydrographyTasksWithStatus();
     const navigation = useNavigation<NativeStackNavigationProp<CadetMainStackParamList>>();
 
     const [activeFilter, setActiveFilter] = useState<FilterType>("all");
@@ -40,6 +41,9 @@ function useTasksPage() {
 
     const [committedFilter, setCommittedFilter] = useState<FilterType>("all");
     const [committedSearch, setCommittedSearch] = useState("");
+
+    const [activeCompetency, setActiveCompetency] = useState<string | null>(null);
+    const [committedCompetency, setCommittedCompetency] = useState<string | null>(null);
 
     const isLoading = rawItems === null;
     const items = rawItems ?? [];
@@ -68,13 +72,26 @@ function useTasksPage() {
             ? sortedItems
             : sortedItems.filter((i) => statusKey(i.status) === committedFilter);
 
-        if (!committedSearch) return byFilter;
+        const byCompetency = committedCompetency
+            ? byFilter.filter((i) => i.competency === committedCompetency)
+            : byFilter;
+
+        if (!committedSearch) return byCompetency;
         const q = normalise(committedSearch);
-        return byFilter.filter((i) => normalise(i.task.title ?? "").includes(q));
-    }, [sortedItems, committedFilter, committedSearch]);
+        return byCompetency.filter((i) => normalise(i.task.title ?? "").includes(q));
+    }, [sortedItems, committedFilter, committedSearch, committedCompetency]);
+
+    const handleSetCompetency = useCallback((competency: string | null) => {
+        setActiveCompetency(competency);
+        setIsProcessing(true);
+        setTimeout(() => {
+            setCommittedCompetency(competency);
+            setIsProcessing(false);
+        }, 0);
+    }, []);
 
     const itemPairs = useMemo(() => {
-        const pairs: [TaskWithStatus, TaskWithStatus | null][] = [];
+        const pairs: [TaskWithCompetencyAndStatus, TaskWithCompetencyAndStatus | null][] = [];
         for (let i = 0; i < filteredItems.length; i += 2) {
             pairs.push([filteredItems[i], filteredItems[i + 1] ?? null]);
         }
@@ -90,7 +107,7 @@ function useTasksPage() {
         : FILTER_OPTIONS.find((f) => f.key === activeFilter)?.label ?? "";
 
     const handlePressTask = useCallback(
-        (item: TaskWithStatus) => navigation.navigate("TaskDetails", {taskId: item.task.id}),
+        (item: TaskWithCompetencyAndStatus) => navigation.navigate("TaskDetails", {taskId: item.task.id}),
         [navigation]
     );
 
@@ -136,6 +153,8 @@ function useTasksPage() {
         handleClearSearch,
         setActiveFilter: handleSetFilter,
         setSearchQuery: handleSetSearch,
+        activeCompetency,
+        setActiveCompetency: handleSetCompetency,
     };
 }
 

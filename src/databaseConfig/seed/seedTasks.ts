@@ -1,11 +1,12 @@
-import { database } from '../index.native'
-import { parseCSV } from './csvParser'
-import { Asset } from 'expo-asset'
+import {database} from '../index.native'
+import {parseCSV} from './csvParser'
+import {Asset} from 'expo-asset'
 
 export async function seedTasks() {
     try {
         const collection = database.collections.get('tasks')
         const taskShipTypesCollection = database.collections.get('task_ship_types')
+        const competenciesCollection = database.collections.get('competencies')
 
         const existingCount = await collection.query().fetchCount()
         if (existingCount > 0) {
@@ -45,6 +46,19 @@ export async function seedTasks() {
         await database.write(async () => {
             const taskRecords: any[] = []
             const linkRecords: any[] = []
+            const competenceRecords: any[] = []
+            const competenceMap = new Map<string, string>()
+
+            const cadetRows = allRows.filter(r => r.category === 'Cadet')
+            const uniqueCompetencies = [...new Set(cadetRows.map(r => r.Competence).filter(Boolean))]
+
+            for (const competenceName of uniqueCompetencies) {
+                const competenceRecord = competenciesCollection.prepareCreate((rec: any) => {
+                    rec._raw.competency = competenceName
+                })
+                competenceRecords.push(competenceRecord)
+                competenceMap.set(competenceName, competenceRecord.id)
+            }
 
             for (const row of allRows) {
                 const compatibleShipTypes: string[] = row.Compatible_ship_types
@@ -56,7 +70,9 @@ export async function seedTasks() {
                     rec.description = ""
                     rec.category = row.category
                     rec.isStarred = false
-                    // You can categorize based on competence/skill if needed
+                    if (row.category === 'Cadet' && row.Competence) {
+                        rec._raw.competency_id = competenceMap.get(row.Competence)
+                    }
                 })
 
                 taskRecords.push(taskRecord)
@@ -70,10 +86,7 @@ export async function seedTasks() {
                 }
             }
 
-            await database.batch(...taskRecords, ...linkRecords)
-            console.log('Batch operation completed')
-            console.log(`Seeded ${taskRecords.length} tasks`)
-            console.log(`Seeded ${linkRecords.length} task_ship_types links`)
+            await database.batch(...competenceRecords, ...taskRecords, ...linkRecords)
         })
     } catch (error) {
         console.error('Error in seedTasks:', error)

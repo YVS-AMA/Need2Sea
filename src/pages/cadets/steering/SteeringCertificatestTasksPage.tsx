@@ -8,10 +8,10 @@ import { TaskAttemptStatus } from "@/src/models/TaskAttemptStatus";
 import LoadingPage from "@/src/pages/LoadingPage";
 import { CadetMainStackParamList } from "@/src/navigation/CadetMainStack";
 import SteeringCertificateTaskCard from "@/src/components/cadets/steering-certificates/SteeringCertificateTaskCard";
-import {TaskWithStatus} from "@/src/models/TaskWithStatus";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {useNavigation} from "@react-navigation/native";
 import useSteeringCertificateTasks from "@/src/hooks/cadets/use-steering-certificate-tasks";
+import {TaskWithCompetencyAndStatus} from "@/src/models/TaskWithCompetencyAndStatus";
 
 
 function SteeringCertificatesTasksPage() {
@@ -29,7 +29,7 @@ function SteeringCertificatesTasksPage() {
 
     const inProgressCount = items.filter(i => i.status === TaskAttemptStatus.incomplete).length;
 
-    const handlePressTask = (item: TaskWithStatus) => {
+    const handlePressTask = (item: TaskWithCompetencyAndStatus) => {
         navigation.navigate('TaskDetails', { taskId: item.task.id });
     };
 

@@ -50,6 +50,17 @@ function TaskDetailsPage() {
         return () => sub.unsubscribe();
     }, []);
 
+    const [competencyName, setCompetencyName] = useState<string | null>(null);
+    useEffect(() => {
+        if (!task) return;
+        task.competency.fetch().then(c => {
+            console.log('competency fetched:', c)
+            console.log('competency name:', c?.competencyName)
+            console.log('competency _raw:', c?._raw)
+            setCompetencyName(c?.competencyName ?? null)
+        });
+    }, [task]);
+
     const { payload, expiresIn, generate, reset } = useQRPayload(task, latestAttempt, user);
 
     const handleToggleStar = async () => {
@@ -212,7 +223,7 @@ function TaskDetailsPage() {
                     </YStack>
                 )}
 
-                {task.category && (
+                {competencyName && (
                     <XStack alignItems="center" gap="$3" backgroundColor={colors.white} padding="$3"
                             borderRadius="$4" borderColor={colors.border} borderWidth={1} marginBottom="$3">
                         <XStack backgroundColor="#F0FDF4" padding="$2" borderRadius="$3">
@@ -221,10 +232,10 @@ function TaskDetailsPage() {
                         <YStack>
                             <Text fontSize={11} fontWeight="600" color={colors.textSecondary}
                                   textTransform="uppercase" letterSpacing={0.5}>
-                                Category
+                                Competence
                             </Text>
                             <Text fontSize={14} fontWeight="600" color={colors.textPrimary}>
-                                {task.category}
+                                {competencyName}
                             </Text>
                         </YStack>
                     </XStack>

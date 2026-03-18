@@ -1,10 +1,12 @@
 import {useEffect, useState} from "react";
 import Task from "@/src/models/Task";
 import TaskAttempt from "@/src/models/TaskAttempt";
+import Competence from "@/src/models/Competence";
 
 export interface TaskDetails {
     title: string;
     category: string;
+    competency: string | null;
     description: string;
     isStarred: boolean;
     duration: string;
@@ -34,6 +36,7 @@ function useTaskDetails(
     attempt: TaskAttempt | null
 ): TaskDetails | null {
     const [messageCount, setMessageCount] = useState(0);
+    const [competency, setcompetency] = useState<Competence | null>(null);
 
     useEffect(() => {
         if (!attempt) return;
@@ -43,11 +46,20 @@ function useTaskDetails(
             .catch(() => setMessageCount(0));
     }, [attempt]);
 
+    useEffect(() => {
+        if (!task || task.category !== 'Cadet') return;
+        task.competency
+            .fetch()
+            .then(setcompetency)
+            .catch(() => setcompetency(null));
+    }, [task]);
+
     if (!task || !attempt) return null;
 
     return {
         title: task.title,
         category: task.category,
+        competency: competency ? competency.competencyName : null,
         description: task.description,
         isStarred: task.isStarred,
         duration: formatDuration(attempt.durationInHours),

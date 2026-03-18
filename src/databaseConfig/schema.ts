@@ -34,8 +34,9 @@ export default appSchema({
             columns: [
                 { name: 'title', type: 'string' },
                 { name: 'description', type: 'string' },
-                { name: 'category', type: 'string' },
+                { name: 'category', type: 'string', isIndexed: true },
                 { name: 'isStarred', type: 'boolean' },
+                { name: 'competency_id', type: 'string', isOptional: true, isIndexed: true },
                 { name: 'created_at', type: 'number' },
                 { name: 'updated_at', type: 'number' },
             ]
@@ -45,8 +46,8 @@ export default appSchema({
             columns: [
                 { name: 'task_id', type: 'string', isIndexed: true },
                 { name: 'status', type: 'string', isIndexed: true },
-                { name: 'signed_by', type: 'string', isOptional: true },
-                { name: 'signed_at', type: 'number', isOptional: true },
+                { name: 'signed_by', type: 'string'},
+                { name: 'signed_at', type: 'number'},
                 { name: 'completed_at', type: 'number' },
                 { name: 'supervisor_notes', type: 'string', isOptional: true },
                 { name: 'created_at', type: 'number' },
@@ -70,6 +71,14 @@ export default appSchema({
             columns: [
                 { name: 'task_id', type: 'string', isIndexed: true },
                 { name: 'ship_type_id', type: 'string', isIndexed: true },
+                { name: 'created_at', type: 'number' },
+                { name: 'updated_at', type: 'number' },
+            ]
+        }),
+        tableSchema({
+            name: 'competencies',
+            columns: [
+                { name: 'competency', type: 'string' },
                 { name: 'created_at', type: 'number' },
                 { name: 'updated_at', type: 'number' },
             ]

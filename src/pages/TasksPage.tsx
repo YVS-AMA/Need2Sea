@@ -1,31 +1,22 @@
 import { Theme } from "@tamagui/web";
-import {SizableText, XStack, YStack, Text, ScrollView, View} from "tamagui";
+import { SizableText, XStack, YStack, Text, ScrollView, View } from "tamagui";
+import { Pressable, TextInput } from "react-native";
 import { colors } from "@/src/constants/style";
-import {Search, Flame, X} from "@tamagui/lucide-icons";
+import { Search, Flame, X } from "@tamagui/lucide-icons";
 import CadetTaskFilters from "@/src/components/cadets/tasks/CadetTaskFilters";
 import CadetAllTaskCard from "@/src/components/cadets/tasks/all-task-page/CadetAllTaskCard";
-import LoadingPage from "@/src/pages/LoadingPage";
 import Navbar from "@/src/components/Navbar";
-import { TasksPageSkeleton } from "../components/cadets/tasks/all-task-page/TasksPageSkeleton";
-import TaskLoading from "@/src/components/cadets/tasks/all-task-page/TaskLoadingBar";
-import useTasksPage from "@/src/hooks/cadets/useTasksPage";
 import taskSearchStyle from "@/src/constants/task-search.style";
-import {Pressable, TextInput} from "react-native";
-
-type FilterType = 'all' | 'incomplete' | 'completed' | 'approved' | 'redo' | 'undone';
-
-const FILTER_OPTIONS: { key: FilterType; label: string }[] = [
-    { key: 'all',        label: 'All Tasks'   },
-    { key: 'completed',  label: 'Awaiting'    },
-    { key: 'approved',   label: 'Approved'    },
-    { key: 'redo',       label: 'Redo'        },
-    { key: 'undone',     label: 'Undone'      },
-];
+import useTasksPage, {FILTER_OPTIONS} from "@/src/hooks/cadets/useTasksPage";
+import {TasksPageSkeleton} from "@/src/components/cadets/tasks/all-task-page/TasksPageSkeleton";
+import TaskLoading from "@/src/components/cadets/tasks/all-task-page/TaskLoadingBar";
+import LoadingPage from "@/src/pages/LoadingPage";
+import CompetenceFilterBar from "@/src/components/cadets/tasks/all-task-page/CompetenceFilterBar";
 
 function TasksPageCadets() {
     const {isLoading, items, filteredItems, itemPairs, filterCounts, inProgressCount,
         activeFilter, activeLabel, searchQuery, setActiveFilter, setSearchQuery,
-        handlePressTask, handleClearSearch, isProcessing} = useTasksPage();
+        handlePressTask, handleClearSearch, isProcessing, activeCompetency, setActiveCompetency} = useTasksPage();
 
     if (!items) {
         return <LoadingPage/>
@@ -70,7 +61,7 @@ function TasksPageCadets() {
                     </XStack>
 
                     <Text fontSize={13} color={colors.textSecondary} marginBottom="$3">
-                        {items.length} tasks · {inProgressCount} in progress
+                        {items.length} tasks
                     </Text>
 
                     <View style={taskSearchStyle.searchContainer}>
@@ -121,6 +112,13 @@ function TasksPageCadets() {
                     contentContainerStyle={{ paddingBottom: 64 }}
                     keyboardShouldPersistTaps="handled"
                 >
+                    <YStack marginTop="$1">
+                        <CompetenceFilterBar
+                            tasks={items}
+                            activeCompetency={activeCompetency}
+                            onSelect={setActiveCompetency}
+                        />
+                    </YStack>
                 <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ marginTop: 16,  paddingBottom: 64 }}>
 
                     <XStack paddingHorizontal="$4" alignItems="center"

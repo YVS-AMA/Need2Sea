@@ -1,11 +1,11 @@
 import {Button, Card, Progress, Text, XStack, YStack} from "tamagui";
 import {colors} from "@/src/constants/style";
 import {CheckCircle2, Ship} from "@tamagui/lucide-icons";
-import {TaskWithStatus} from "@/src/models/TaskWithStatus";
 import {TaskAttemptStatus} from "@/src/models/TaskAttemptStatus";
+import {TaskWithCompetencyAndStatus} from "@/src/models/TaskWithCompetencyAndStatus";
 
 interface GeneralProgressProps {
-    tasks: TaskWithStatus[];
+    tasks: TaskWithCompetencyAndStatus[];
     onPress: () => void;
 }
 
