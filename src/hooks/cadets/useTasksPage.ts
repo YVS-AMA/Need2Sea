@@ -2,9 +2,14 @@ import {useCallback, useMemo, useState} from "react";
 import {useNavigation} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {TaskAttemptStatus} from "@/src/models/TaskAttemptStatus";
-import useTasksWithStatusForShipType, {TaskWithStatus} from "@/src/hooks/cadets/use-tasks-with-status-for-ship-type";
 import getStatusConfig from "@/src/utils/tasks-status";
 import {CadetMainStackParamList} from "@/src/navigation/CadetMainStack";
+import {useRole} from "@/src/hooks/useRole";
+import {Role} from "@/src/models/Role";
+import useTasksWithCompetencyAndStatusForShipType
+    from "@/src/hooks/cadets/use-tasks-with-competency-and-status-for-ship-type";
+import useHydrographyTasksWithStatus from "../use-hydrography-tasks";
+import {TaskWithCompetencyAndStatus} from "@/src/models/TaskWithCompetencyAndStatus";
 
 export type FilterType = 'all' | 'incomplete' | 'completed' | 'approved' | 'redo' | 'undone';
 

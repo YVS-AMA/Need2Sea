@@ -4,13 +4,14 @@ import { Pressable, TextInput } from "react-native";
 import { colors } from "@/src/constants/style";
 import { Search, Flame, X } from "@tamagui/lucide-icons";
 import CadetTaskFilters from "@/src/components/cadets/tasks/CadetTaskFilters";
-import StatsBar from "@/src/components/cadets/tasks/StatsBar";
 import CadetAllTaskCard from "@/src/components/cadets/tasks/all-task-page/CadetAllTaskCard";
 import Navbar from "@/src/components/Navbar";
 import taskSearchStyle from "@/src/constants/task-search.style";
 import useTasksPage, {FILTER_OPTIONS} from "@/src/hooks/cadets/useTasksPage";
 import {TasksPageSkeleton} from "@/src/components/cadets/tasks/all-task-page/TasksPageSkeleton";
 import TaskLoading from "@/src/components/cadets/tasks/all-task-page/TaskLoadingBar";
+import LoadingPage from "@/src/pages/LoadingPage";
+import CompetenceFilterBar from "@/src/components/cadets/tasks/all-task-page/CompetenceFilterBar";
 
 function TasksPageCadets() {
     const {isLoading, items, filteredItems, itemPairs, filterCounts, inProgressCount,
@@ -60,7 +61,7 @@ function TasksPageCadets() {
                     </XStack>
 
                     <Text fontSize={13} color={colors.textSecondary} marginBottom="$3">
-                        {items.length} tasks · {inProgressCount} in progress
+                        {items.length} tasks
                     </Text>
 
                     <View style={taskSearchStyle.searchContainer}>

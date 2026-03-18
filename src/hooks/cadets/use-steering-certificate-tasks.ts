@@ -5,10 +5,10 @@ import TaskAttempt from "@/src/models/TaskAttempt";
 import { TaskAttemptStatus } from "@/src/models/TaskAttemptStatus";
 import { combineLatest } from "rxjs";
 import { Q } from "@nozbe/watermelondb";
-import {TaskWithStatus} from "@/src/models/TaskWithStatus";
+import {TaskWithCompetencyAndStatus} from "@/src/models/TaskWithCompetencyAndStatus";
 
-function useSteeringCertificateTasks(): TaskWithStatus[] {
-    const [items, setItems] = useState<TaskWithStatus[]>([]);
+function useSteeringCertificateTasks(): TaskWithCompetencyAndStatus[] {
+    const [items, setItems] = useState<TaskWithCompetencyAndStatus[]>([]);
 
     useEffect(() => {
         const tasks$ = database
@@ -40,8 +40,9 @@ function useSteeringCertificateTasks(): TaskWithStatus[] {
                     }
                 }
 
-                const resolved: TaskWithStatus[] = rawTasks.map((task) => ({
+                const resolved: TaskWithCompetencyAndStatus[] = rawTasks.map((task) => ({
                     task,
+                    competency: null,
                     status: latestAttemptByTask.get(task.id)?.status ?? null,
                 }));
 
