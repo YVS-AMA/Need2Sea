@@ -19,12 +19,14 @@ function useTasksWithCompetencyAndStatusForShipType(): TaskWithCompetencyAndStat
             .pipe(
                 switchMap((journeys) => {
                     if (journeys.length === 0) {
-                        return database.get<Task>("tasks").query().observe();
+                        return database.get<Task>("tasks").query(Q.where("category", "Cadet")).observe();
                     }
                     const shipTypeId = journeys[0].shipTypeId;
                     return database
                         .get<Task>("tasks")
-                        .query(Q.on("task_ship_types", "ship_type_id", shipTypeId))
+                        .query(
+                            Q.on("task_ship_types", "ship_type_id", shipTypeId),
+                            Q.where("category", "Cadet"))
                         .observe();
                 })
             );
