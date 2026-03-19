@@ -4,12 +4,12 @@ import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {TaskAttemptStatus} from "@/src/models/TaskAttemptStatus";
 import getStatusConfig from "@/src/utils/tasks-status";
 import {CadetMainStackParamList} from "@/src/navigation/CadetMainStack";
-import {useRole} from "@/src/hooks/useRole";
-import {Role} from "@/src/models/Role";
 import useTasksWithCompetencyAndStatusForShipType
     from "@/src/hooks/cadets/use-tasks-with-competency-and-status-for-ship-type";
-import useHydrographyTasksWithStatus from "../use-hydrography-tasks";
 import {TaskWithCompetencyAndStatus} from "@/src/models/TaskWithCompetencyAndStatus";
+import useHydrographyTasksWithStatus from "@/src/hooks/use-hydrography-tasks";
+import {Role} from "@/src/models/Role";
+import {useRole} from "@/src/hooks/useRole";
 
 export type FilterType = 'all' | 'incomplete' | 'completed' | 'approved' | 'redo' | 'undone';
 
@@ -32,7 +32,9 @@ function normalise(str: string): string {
 
 function useTasksPage() {
     const role = useRole();
-    const rawItems = role == Role.cadet ? useTasksWithCompetencyAndStatusForShipType() : useHydrographyTasksWithStatus();
+    const cadetTasks = useTasksWithCompetencyAndStatusForShipType();
+    const hydrographyTasks = useHydrographyTasksWithStatus();
+    const rawItems = role === Role.cadet ? cadetTasks : hydrographyTasks;
     const navigation = useNavigation<NativeStackNavigationProp<CadetMainStackParamList>>();
 
     const [activeFilter, setActiveFilter] = useState<FilterType>("all");

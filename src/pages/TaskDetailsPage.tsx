@@ -5,7 +5,6 @@ import {CheckCircle, ChevronLeft, QrCode, Star, Tag, X} from "@tamagui/lucide-ic
 import {RouteProp, useNavigation, useRoute} from "@react-navigation/native";
 import {toast} from "sonner-native";
 import QRCode from "react-native-qrcode-svg";
-
 import {database} from "@/src/databaseConfig/index.native";
 import getStatusConfig from "@/src/utils/tasks-status";
 import Task from "@/src/models/Task";
@@ -32,12 +31,16 @@ function TaskDetailsPage() {
         return () => sub.unsubscribe();
     }, [params.taskId]);
 
+    const [allAttempts, setAllAttempts] = useState<TaskAttempt[]>([]);
     const [latestAttempt, setLatestAttempt] = useState<TaskAttempt | null>(null);
     useEffect(() => {
         const sub = database.get<TaskAttempt>('task_attempts')
-            .query(Q.where('task_id', params.taskId), Q.sortBy('created_at', Q.desc), Q.take(1))
+            .query(Q.where('task_id', params.taskId), Q.sortBy('created_at', Q.desc))
             .observe()
-            .subscribe(results => setLatestAttempt(results[0] ?? null));
+            .subscribe(results => {
+                setAllAttempts(results);
+                setLatestAttempt(results[0] ?? null);
+            });
         return () => sub.unsubscribe();
     }, [params.taskId]);
 
@@ -118,7 +121,8 @@ function TaskDetailsPage() {
     const StatusIcon    = statusConfig.icon;
 
     const renderActionButton = () => {
-        if (!currentStatus || currentStatus === TaskAttemptStatus.incomplete || currentStatus === TaskAttemptStatus.redo) {            return (
+        if (!currentStatus || currentStatus === TaskAttemptStatus.incomplete || currentStatus === TaskAttemptStatus.redo) {
+            return (
                 <Button
                     size="$5"
                     backgroundColor={colors.primary}
@@ -152,6 +156,9 @@ function TaskDetailsPage() {
         // Approved — no action
         return null;
     };
+    console.log('task:', task)
+    console.log('task.competency:', task.competency)
+    // console.log('task.category:', task.category)
 
     const expiryColor = expiresIn > 30 ? colors.success : expiresIn > 10 ? colors.warning : colors.danger;
 
@@ -240,6 +247,78 @@ function TaskDetailsPage() {
                             </Text>
                         </YStack>
                     </XStack>
+                )}
+                {allAttempts.filter(a => a.status !== TaskAttemptStatus.incomplete).length > 0 && (
+                    <YStack marginTop="$4" marginBottom="$6">
+                        <XStack alignItems="center" justifyContent="space-between" marginBottom="$3">
+                            <SizableText size="$5" fontWeight="700" color={colors.primary}>
+                                Past Feedback
+                            </SizableText>
+                            <SizableText size="$3" color={colors.textSecondary} fontWeight="600">
+                                {allAttempts.filter(a => a.status !== TaskAttemptStatus.incomplete).length} entries
+                            </SizableText>
+                        </XStack>
+
+                        <YStack gap="$3">
+                            {allAttempts
+                                .filter(attempt => attempt.status !== TaskAttemptStatus.incomplete)
+                                .map((attempt) => {
+                                    const isApproved = attempt.status === 'approved';
+                                    const accentColor = isApproved ? colors.success : colors.warning;
+                                    const accentBg = isApproved ? '#f0fdf4' : '#fffbeb';
+
+                                    const captain = attempt.signedBy ?? "Captain";
+                                    const date = attempt.completedAt
+                                        ? new Intl.DateTimeFormat("en-GB", {
+                                            day: "2-digit", month: "short", year: "numeric"
+                                        }).format(new Date(attempt.completedAt))
+                                        : "Unknown date";
+
+                                    return (
+                                        <XStack
+                                            key={attempt.id}
+                                            backgroundColor={colors.white}
+                                            borderRadius="$3"
+                                            overflow="hidden"
+                                            borderColor={colors.border}
+                                            borderWidth={1}
+                                        >
+                                            <YStack width={4} backgroundColor={accentColor} />
+
+                                            <YStack flex={1} padding="$3" gap="$1.5">
+                                                <XStack justifyContent="space-between" alignItems="flex-start">
+                                                    <SizableText fontSize={14} fontWeight="700" color={colors.primary}>
+                                                        {captain}
+                                                    </SizableText>
+
+                                                    <XStack
+                                                        backgroundColor={accentBg}
+                                                        paddingHorizontal="$2"
+                                                        paddingVertical="$1"
+                                                        borderRadius="$10"
+                                                    >
+                                                        <Text fontSize={11} fontWeight="800" color={accentColor}
+                                                              textTransform="uppercase">
+                                                            {isApproved ? "Approved" : attempt.status}
+                                                        </Text>
+                                                    </XStack>
+                                                </XStack>
+
+                                                <Text fontSize={12} color={colors.textSecondary} marginBottom="$1">
+                                                    {date}
+                                                </Text>
+
+                                                {attempt.supervisorNotes ? (
+                                                    <Text fontSize={14} color={colors.textPrimary} fontStyle="italic">
+                                                        "{attempt.supervisorNotes}"
+                                                    </Text>
+                                                ) : null}
+                                            </YStack>
+                                        </XStack>
+                                    );
+                                })}
+                        </YStack>
+                    </YStack>
                 )}
 
                 <YStack marginTop="$4">
