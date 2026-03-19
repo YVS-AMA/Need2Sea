@@ -55,10 +55,17 @@ function useTasksPage() {
 
 
     const sortedItems = useMemo(
-        () => [...items].sort((a, b) =>
-            getStatusConfig(a.status).priority - getStatusConfig(b.status).priority
-        ),
-        [items]
+        () => [...items].sort((a, b) => {
+            const aIsStarred = starOverrides[a.task.id] ?? a.task.isStarred;
+            const bIsStarred = starOverrides[b.task.id] ?? b.task.isStarred;
+
+            if (aIsStarred !== bIsStarred) {
+                return aIsStarred ? -1 : 1;
+            }
+
+            return getStatusConfig(a.status).priority - getStatusConfig(b.status).priority;
+        }),
+        [items, starOverrides]
     );
 
     const filterCounts = useMemo(() => {
