@@ -11,6 +11,9 @@ interface FeedbackHistoryListProps {
 }
 
 function FeedbackHistoryList({ items, isLoading }: FeedbackHistoryListProps) {
+    if (items.length === 0 ) {
+    }
+
     return (
         <>
             <View style={cadetFeedbackStyle.sectionHeader}>
@@ -42,7 +45,7 @@ function FeedbackHistoryList({ items, isLoading }: FeedbackHistoryListProps) {
                 </View>
             ) : (
                 items.map((item) => (
-                    <FeedbackHistoryItem key={item.message.id} item={item} />
+                    <FeedbackHistoryItem key={item.attempt?.id} item={item} />
                 ))
             )}
         </>
@@ -50,7 +53,7 @@ function FeedbackHistoryList({ items, isLoading }: FeedbackHistoryListProps) {
 }
 
 function FeedbackHistoryItem({ item }: { item: PastFeedbackItem }) {
-    const isApproved = item.message.status === "approved";
+    const isApproved = item.attempt?.status === "approved";
     const accentColor = isApproved ? colors.success : colors.warning;
     const accentBg = isApproved ? `${colors.success}18` : `${colors.warning}18`;
 
@@ -59,12 +62,12 @@ function FeedbackHistoryItem({ item }: { item: PastFeedbackItem }) {
     const captain =
         (item.attempt as any)?.signedBy ?? "Captain";
 
-    const date = item.message.createdAt
+    const date = item.attempt?.signedAt
         ? new Intl.DateTimeFormat("en-GB", {
             day: "2-digit",
             month: "short",
             year: "numeric",
-        }).format(new Date(item.message.createdAt))
+        }).format(new Date(item.attempt?.signedAt))
         : "";
 
     const notes = (item.attempt as any)?.supervisorNotes;
