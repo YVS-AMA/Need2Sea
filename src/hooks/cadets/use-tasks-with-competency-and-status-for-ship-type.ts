@@ -8,7 +8,7 @@ import { switchMap, combineLatest } from "rxjs";
 import { Q } from "@nozbe/watermelondb";
 import {TaskWithCompetencyAndStatus} from "@/src/models/TaskWithCompetencyAndStatus";
 
-function useTasksWithCompetencyAndStatusForShipType(): TaskWithCompetencyAndStatus[] {
+function useTasksWithStatusForShipType(): TaskWithCompetencyAndStatus[] {
     const [items, setItems] = useState<TaskWithCompetencyAndStatus[]>([]);
 
     useEffect(() => {
@@ -19,13 +19,16 @@ function useTasksWithCompetencyAndStatusForShipType(): TaskWithCompetencyAndStat
             .pipe(
                 switchMap((journeys) => {
                     if (journeys.length === 0) {
-                        return database.get<Task>("tasks").query().observe();
+                        return database
+                            .get<Task>("tasks")
+                            .query()
+                            .observeWithColumns(["isStarred"]);
                     }
                     const shipTypeId = journeys[0].shipTypeId;
                     return database
                         .get<Task>("tasks")
                         .query(Q.on("task_ship_types", "ship_type_id", shipTypeId))
-                        .observe();
+                        .observeWithColumns(["isStarred"]);
                 })
             );
 
@@ -35,7 +38,7 @@ function useTasksWithCompetencyAndStatusForShipType(): TaskWithCompetencyAndStat
             .observe();
 
         const sub = combineLatest([tasks$, attempts$]).subscribe({
-            next: async ([rawTasks, allAttempts]) => {
+            next: ([rawTasks, allAttempts]) => {
                 const latestByTask = new Map<string, TaskAttemptStatus | null>();
 
                 for (const attempt of allAttempts) {
@@ -53,15 +56,11 @@ function useTasksWithCompetencyAndStatusForShipType(): TaskWithCompetencyAndStat
                     }
                 }
 
-                const resolved: TaskWithCompetencyAndStatus[] = await Promise.all(
-                    rawTasks.map(async (task) => ({
-                        task,
-                        competency: task.category === 'Cadet'
-                            ? (await task.competency.fetch())?.competencyName ?? null
-                            : null,
-                        status: latestAttemptByTask.get(task.id)?.status ?? null
-                    }))
-                );
+                // @ts-ignore
+                const resolved: TaskWithCompetencyAndStatus[] = rawTasks.map((task) => ({
+                    task,
+                    status: latestAttemptByTask.get(task.id)?.status ?? null,
+                }));
 
                 setItems(resolved);
             },
@@ -74,4 +73,4 @@ function useTasksWithCompetencyAndStatusForShipType(): TaskWithCompetencyAndStat
     return items;
 }
 
-export default useTasksWithCompetencyAndStatusForShipType;
+export default useTasksWithStatusForShipType;

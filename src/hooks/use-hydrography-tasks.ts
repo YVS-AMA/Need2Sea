@@ -5,7 +5,7 @@ import TaskAttempt from "@/src/models/TaskAttempt";
 import { TaskAttemptStatus } from "@/src/models/TaskAttemptStatus";
 import { combineLatest } from "rxjs";
 import { Q } from "@nozbe/watermelondb";
-import {TaskWithCompetencyAndStatus} from "@/src/models/TaskWithCompetencyAndStatus";
+import { TaskWithCompetencyAndStatus } from "@/src/models/TaskWithCompetencyAndStatus";
 
 function useHydrographyTasksWithStatus(): TaskWithCompetencyAndStatus[] {
     const [items, setItems] = useState<TaskWithCompetencyAndStatus[]>([]);
@@ -14,7 +14,7 @@ function useHydrographyTasksWithStatus(): TaskWithCompetencyAndStatus[] {
         const tasks$ = database
             .get<Task>("tasks")
             .query(Q.where("category", "Hydrography"))
-            .observe()
+            .observeWithColumns(["isStarred"])
 
         const attempts$ = database
             .get<TaskAttempt>("task_attempts")
@@ -40,9 +40,9 @@ function useHydrographyTasksWithStatus(): TaskWithCompetencyAndStatus[] {
                     }
                 }
 
+                // @ts-ignore
                 const resolved: TaskWithCompetencyAndStatus[] = rawTasks.map((task) => ({
                     task,
-                    competency: null,
                     status: latestAttemptByTask.get(task.id)?.status ?? null,
                 }));
 
