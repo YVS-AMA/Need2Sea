@@ -1,6 +1,6 @@
 export enum TaskAttemptStatus {
-    incomplete,
-    awaiting_approval,
-    approved,
-    redo
+    incomplete = 'incomplete',
+    completed  = 'completed',
+    redo       = 'redo',
+    approved   = 'approved',
 }

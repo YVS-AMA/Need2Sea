@@ -1,10 +1,11 @@
 import { database } from '../index.native'
 import { parseCSV } from './csvParser'
 import {Asset} from "expo-asset";
+import ShipType from '@/src/models/ShipType'
 
 export async function seedShipTypes() {
     try {
-        const collection = database.collections.get('ship_types')
+        const collection = database.collections.get<ShipType>('ship_types')
 
         const existingCount = await collection.query().fetchCount()
 
@@ -13,7 +14,7 @@ export async function seedShipTypes() {
             return
         }
 
-        console.log('Seeding ship types…')
+        console.log('Seeding ship types...')
 
         const asset = Asset.fromModule(require('@/assets/seed-data/MarineTraffic_Ship_Types.csv'))
         await asset.downloadAsync()

@@ -22,11 +22,11 @@ import DateTimePicker from "@react-native-community/datetimepicker";
 import { useDatabase } from "@nozbe/watermelondb/hooks";
 import UserInformation from "@/src/models/UserInformation";
 import * as ImagePicker from "expo-image-picker";
-import * as LocalAuthentication from "expo-local-authentication";
 import { toast } from "sonner-native";
 import { Institution } from "@/src/models/Institution";
 import PhoneInput from "react-native-phone-number-input";
 import { SelectModal } from "@/src/components/SelectModal";
+import {Role} from "@/src/models/Role";
 
 function CreateProfilePage() {
     const database = useDatabase();
@@ -78,6 +78,7 @@ function CreateProfilePage() {
     };
 
     const isFormValid = useMemo(() => {
+        const isSeafarersBookRequired = role !== Role.hydrographyStudent;
         return Boolean(
             name.trim() &&
             street.trim() &&
@@ -85,12 +86,12 @@ function CreateProfilePage() {
             postalCode.trim() &&
             country.trim() &&
             birthdate &&
-            seafarersBookNr.trim() &&
             emailAddress.trim() &&
             phoneNumber.trim() &&
             role.trim() &&
             institution.trim() &&
-            photoUri
+            photoUri &&
+            (!isSeafarersBookRequired || seafarersBookNr.trim())
         );
     }, [
         name,
@@ -111,19 +112,6 @@ function CreateProfilePage() {
         setSubmitted(true);
         if (!isFormValid || saving) return;
 
-        const hasHardware = await LocalAuthentication.hasHardwareAsync();
-        const isEnrolled = await LocalAuthentication.isEnrolledAsync();
-
-        if (hasHardware && isEnrolled) {
-            const result = await LocalAuthentication.authenticateAsync({
-                promptMessage: "Authenticate to save your profile",
-                fallbackLabel: "Use passcode",
-                cancelLabel: "Cancel",
-            });
-
-            if (!result.success) return;
-        }
-
         setSaving(true);
         try {
             const fullAddress = `${street}, ${city}, ${postalCode}, ${country}`;
@@ -135,7 +123,7 @@ function CreateProfilePage() {
                         user.name = name;
                         user.address = fullAddress;
                         user.birthdate = birthdate!;
-                        user.seafarersBookNr = seafarersBookNr;
+                        user.seafarersBookNr = role === Role.hydrographyStudent ? "" : seafarersBookNr;
                         user.profilePhotoUri = photoUri!;
                         user.email_address = emailAddress;
                         user.phone_number = phoneNumber;
@@ -162,36 +150,32 @@ function CreateProfilePage() {
             behavior={Platform.OS === "ios" ? "padding" : undefined}
         >
             <ScrollView contentContainerStyle={{ paddingBottom: 48 }}>
-                <YStack padding="$4" gap="$5">
+                <YStack marginTop="$8" padding="$4" gap="$5">
                     <SizableText size="$9" fontWeight="800" color={colors.primary}>
                         Create User Profile
                     </SizableText>
 
-                    {/* Role */}
                     <Card padding="$3.5" borderRadius="$6" backgroundColor={colors.white}>
                         <XStack alignItems="center" justifyContent="center">
                             <RadioGroup onValueChange={setRole} value={role}>
-                                <XStack gap="$6" alignItems="center">
-                                    <XStack gap="$2" alignItems="center">
-                                        <RadioGroup.Item value="cadet" id="cadet">
-                                            <RadioGroup.Indicator backgroundColor={colors.primary} borderRadius="$99" />
-                                        </RadioGroup.Item>
-                                        <Label htmlFor="cadet">
-                                            <SizableText size="$4" fontWeight="bold">Cadet</SizableText>
-                                        </Label>
-                                    </XStack>
-                                    <XStack gap="$2" alignItems="center">
-                                        <RadioGroup.Item value="supervisor" id="supervisor">
-                                            <RadioGroup.Indicator backgroundColor={colors.primary} borderRadius="$99" />
-                                        </RadioGroup.Item>
-                                        <Label htmlFor="supervisor">
-                                            <SizableText size="$4" fontWeight="bold">Supervisor</SizableText>
-                                        </Label>
-                                    </XStack>
+                                <XStack gap="$3" alignItems="center">
+                                    {Object.entries(Role).map(([key, value]) => (
+                                        <XStack key={key} gap="$1" alignItems="center">
+                                            <RadioGroup.Item value={value} id={value}>
+                                                <RadioGroup.Indicator backgroundColor={colors.primary} borderRadius="$99" />
+                                            </RadioGroup.Item>
+                                            <Label htmlFor={value}>
+                                                <SizableText size="$4" fontWeight="bold">
+                                                    {value}
+                                                </SizableText>
+                                            </Label>
+                                        </XStack>
+                                    ))}
                                 </XStack>
                             </RadioGroup>
                         </XStack>
                     </Card>
+
 
 
                     {/* Personal Information */}
@@ -210,7 +194,7 @@ function CreateProfilePage() {
                                 placeholder="Email address"
                                 borderColor={submitted && !emailAddress ? colors.danger : undefined}
                             />
-                            {role === "cadet" && (
+                            {role != Role.supervisor && (
                                 <SizableText size="$2" color={colors.secondary}>💡 Use your school email address.</SizableText>
                             )}
                             <PhoneInput
@@ -305,14 +289,27 @@ function CreateProfilePage() {
                     {/* Seafarer Details */}
                     <Card padding="$3.5" borderRadius="$6" backgroundColor={colors.white}>
                         <YStack gap="$3">
+
                             <SizableText size="$6" fontWeight="700">Seafarer Details</SizableText>
-                            <Input
-                                value={seafarersBookNr}
-                                onChangeText={setSeafarersBookNr}
-                                placeholder="Seafarer's book number"
-                                borderColor={submitted && !seafarersBookNr ? colors.danger : undefined}
-                            />
-                            {role === "cadet" ? (
+
+                            {role != "hydrography student" && (
+                                <Input
+                                    value={seafarersBookNr}
+                                    onChangeText={setSeafarersBookNr}
+                                    placeholder="Seafarer's book number"
+                                    borderColor={submitted && !seafarersBookNr && role !== Role.hydrographyStudent ? colors.danger : undefined}
+                                />
+                            )}
+
+                            {role === "supervisor" ? (
+                                <Input
+                                    value={institution}
+                                    onChangeText={setInstitution}
+                                    placeholder="Company"
+                                    borderColor={submitted && !institution ? colors.danger : undefined}
+                                />
+
+                            ) : (
                                 <Pressable onPress={() => setShowInstitutionDropdown(true)}>
                                     <View pointerEvents="none">
                                         <Input
@@ -322,13 +319,6 @@ function CreateProfilePage() {
                                         />
                                     </View>
                                 </Pressable>
-                            ) : (
-                                <Input
-                                    value={institution}
-                                    onChangeText={setInstitution}
-                                    placeholder="Company"
-                                    borderColor={submitted && !institution ? colors.danger : undefined}
-                                />
                             )}
                         </YStack>
                     </Card>

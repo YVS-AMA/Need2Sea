@@ -1,5 +1,5 @@
 import {NavigationContainerRef} from "@react-navigation/native";
 import {createRef} from "react";
-import {RootStackParamList} from "@/src/navigation/MainStack";
+import {CadetMainStackParamList} from "@/src/navigation/CadetMainStack";
 
-export const navigationRef = createRef<NavigationContainerRef<RootStackParamList>>();
+export const navigationRef = createRef<NavigationContainerRef<CadetMainStackParamList>>();

@@ -22,6 +22,8 @@ export const colors = {
     info:            '#3B82F6',
     danger:          '#EF4444',
 
+    star:            '#EAB308',
+
     // NAVBAR
     glass: {
         background:  'rgba(248,250,252,0.35)',
@@ -34,6 +36,20 @@ export const colors = {
         inactiveIcon:'rgba(30,41,59,0.45)',
     },
 };
+
+export const competenceColors = {
+    "1": "#c62e2e",
+    "2": "#2563EB",
+    "3": "#ff872a",
+    "4": "#059669",
+    "5": "#7C3AED",
+    "6": "#59d9ff",
+    "7": "#09637E",
+    "8": "#EAB308",
+    "9": "#8ddc2e",
+    "10": "#088395",
+}
+
 
 export const navbarStyles = StyleSheet.create({
 
@@ -119,15 +135,22 @@ export const navbarStyles = StyleSheet.create({
 
 export const globalStyles = StyleSheet.create({
 
+    scrollContent: {
+        flexGrow: 1,
+        alignItems: "center",
+        paddingVertical: 120,
+    },
+
+    centeredContainer: {
+        flex: 1,
+        justifyContent: "center",
+        alignItems: "center",
+        paddingHorizontal: 32,
+    },
 
     screen: {
         flex:            1,
         backgroundColor: colors.white,
-    },
-
-    scrollContent: {
-        flex:           1,
-        paddingBottom:  120,
     },
 
     contentPadded: {
@@ -391,5 +414,12 @@ export const globalStyles = StyleSheet.create({
     modalOptionSelected: {
         backgroundColor: colors.background,
         borderRadius: 8,
+    },
+
+    // Use on View
+    divider: {
+        height: StyleSheet.hairlineWidth,
+        backgroundColor: "#e5e7eb",
+        marginBottom: 4,
     },
 });

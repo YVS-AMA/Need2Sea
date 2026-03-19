@@ -5,19 +5,23 @@ export const TILES = [
     {
         key:     'ship',
         label:   'Ship\nInformation',
+        pageName: 'ShipInformation',
         icon:    'boat',
         color:   '#0E7490',
         light:   '#CFFAFE',
         accent:  '#06B6D4',
+        availableInOverview: false,
     },
     {
         key:     'tasks',
         label:   'Tasks',
+        pageName: 'Tasks',
         icon:    'checkbox',
         color:   '#0F766E',
         light:   '#CCFBF1',
         accent:  '#14B8A6',
         tall:    true,
+        availableInOverview: false,
     },
     {
         key:     'projects',
@@ -26,6 +30,7 @@ export const TILES = [
         color:   '#1D4ED8',
         light:   '#DBEAFE',
         accent:  '#3B82F6',
+        availableInOverview: true,
     },
     {
         key:     'colregs',
@@ -34,14 +39,17 @@ export const TILES = [
         color:   '#7C3AED',
         light:   '#EDE9FE',
         accent:  '#8B5CF6',
+        availableInOverview: true,
     },
     {
         key:     'steering',
         label:   'Steering\nCertificates',
+        pageName: 'SteeringCertificates',
         icon:    'ribbon',
         color:   '#B45309',
         light:   '#FEF3C7',
         accent:  '#F59E0B',
+        availableInOverview: true,
     },
 ]
 

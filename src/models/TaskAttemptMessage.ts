@@ -1,6 +1,5 @@
 import { Model } from '@nozbe/watermelondb'
 import { field, date, relation } from '@nozbe/watermelondb/decorators'
-import TaskAttempt from "@/src/models/TaskAttempt";
 import Device from "@/src/models/UserInformation";
 
 export default class TaskAttemptMessage extends Model {
@@ -19,6 +18,5 @@ export default class TaskAttemptMessage extends Model {
     @date('created_at')       createdAt!: Date
     @date('updated_at')       updatedAt!: Date
 
-    @relation('task_attempts', 'task_attempt_id') taskAttempt!: TaskAttempt
     @relation('devices',       'device_id') device!: Device
 }

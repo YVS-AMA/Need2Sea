@@ -1,4 +1,4 @@
-import { Dimensions, Image, View, StyleSheet, Animated } from "react-native";
+import { Dimensions,  View, Animated } from "react-native";
 import { useEffect, useRef } from "react";
 import { colors } from "../constants/style";
 import { SizableText } from "tamagui";
