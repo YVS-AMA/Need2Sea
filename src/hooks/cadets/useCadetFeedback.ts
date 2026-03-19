@@ -69,10 +69,6 @@ function useCadetFeedback(deviceId: string) {
                 console.log("Missing required fields");
                 throw new Error("Missing required fields.");
             }
-            if (parsed.signature !== `signed_by_${parsed.captainId}`) {
-                console.log("Signature verification failed");
-                throw new Error("Signature verification failed.");
-            }
             return parsed as CaptainFeedbackQRPayload;
         } catch (error) {
             throw new Error("Could not read this QR code. Please ask your captain to regenerate it. ");
