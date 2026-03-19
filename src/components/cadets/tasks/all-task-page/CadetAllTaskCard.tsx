@@ -1,3 +1,4 @@
+import { memo } from "react";
 import getStatusConfig from "@/src/utils/tasks-status";
 import { TaskAttemptStatus } from "@/src/models/TaskAttemptStatus";
 import { Theme } from "@tamagui/web";
@@ -89,4 +90,4 @@ function CadetAllTaskCard({ item, onPress }: CadetAllTaskCardProps) {
     );
 }
 
-export default CadetAllTaskCard;
+export default memo(CadetAllTaskCard);

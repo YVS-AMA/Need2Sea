@@ -1,3 +1,4 @@
+import { memo, useMemo } from "react";
 import { ScrollView, XStack, Text } from "tamagui";
 import { Pressable } from "react-native";
 import {colors, competenceColors} from "@/src/constants/style";
@@ -10,9 +11,9 @@ interface CompetenceFilterBarProps {
 }
 
 function CompetenceFilterBar({ tasks, activeCompetency, onSelect }: CompetenceFilterBarProps) {
-    const competencies = Array.from(
+    const competencies = useMemo(() => Array.from(
         new Set(tasks.map(t => t.competency).filter(Boolean) as string[])
-    );
+    ), [tasks]);
 
     const getColor = (index: number) =>
         competenceColors[(String(index + 1)) as keyof typeof competenceColors] ?? colors.primary;
@@ -60,4 +61,4 @@ function CompetenceFilterBar({ tasks, activeCompetency, onSelect }: CompetenceFi
     );
 }
 
-export default CompetenceFilterBar;
+export default memo(CompetenceFilterBar);

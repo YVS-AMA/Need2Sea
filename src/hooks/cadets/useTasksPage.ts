@@ -1,4 +1,4 @@
-import {useCallback, useMemo, useState} from "react";
+import {useCallback, useMemo, useState, useTransition} from "react";
 import {useNavigation} from "@react-navigation/native";
 import {NativeStackNavigationProp} from "@react-navigation/native-stack";
 import {TaskAttemptStatus} from "@/src/models/TaskAttemptStatus";
@@ -39,16 +39,16 @@ function useTasksPage() {
 
     const [activeFilter, setActiveFilter] = useState<FilterType>("all");
     const [searchQuery, setSearchQuery] = useState("");
-    const [isProcessing, setIsProcessing] = useState(false);
 
     const [committedFilter, setCommittedFilter] = useState<FilterType>("all");
     const [committedSearch, setCommittedSearch] = useState("");
 
     const [activeCompetency, setActiveCompetency] = useState<string | null>(null);
     const [committedCompetency, setCommittedCompetency] = useState<string | null>(null);
+    const [isProcessing, startProcessing] = useTransition();
 
     const isLoading = rawItems === null;
-    const items = rawItems ?? [];
+    const items = useMemo(() => rawItems ?? [], [rawItems]);
 
 
     const sortedItems = useMemo(
@@ -85,12 +85,10 @@ function useTasksPage() {
 
     const handleSetCompetency = useCallback((competency: string | null) => {
         setActiveCompetency(competency);
-        setIsProcessing(true);
-        setTimeout(() => {
+        startProcessing(() => {
             setCommittedCompetency(competency);
-            setIsProcessing(false);
-        }, 0);
-    }, []);
+        });
+    }, [startProcessing]);
 
     const itemPairs = useMemo(() => {
         const pairs: [TaskWithCompetencyAndStatus, TaskWithCompetencyAndStatus | null][] = [];
@@ -115,30 +113,24 @@ function useTasksPage() {
 
     const handleClearSearch = useCallback(() => {
         setSearchQuery("");
-        setIsProcessing(true);
-        setTimeout(() => {
+        startProcessing(() => {
             setCommittedSearch("");
-            setIsProcessing(false);
-        }, 0);
-    }, []);
+        });
+    }, [startProcessing]);
 
     const handleSetFilter = useCallback((filter: FilterType) => {
         setActiveFilter(filter);
-        setIsProcessing(true);
-        setTimeout(() => {
+        startProcessing(() => {
             setCommittedFilter(filter);
-            setIsProcessing(false);
-        }, 0);
-    }, []);
+        });
+    }, [startProcessing]);
 
     const handleSetSearch = useCallback((query: string) => {
         setSearchQuery(query);
-        setIsProcessing(true);
-        setTimeout(() => {
+        startProcessing(() => {
             setCommittedSearch(query);
-            setIsProcessing(false);
-        }, 0);
-    }, []);
+        });
+    }, [startProcessing]);
 
     return {
         isLoading,
