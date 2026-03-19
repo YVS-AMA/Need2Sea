@@ -10,10 +10,12 @@ import {TaskWithCompetencyAndStatus} from "@/src/models/TaskWithCompetencyAndSta
 
 interface CadetAllTaskCardProps {
     item: TaskWithCompetencyAndStatus;
+    isStarred: boolean;
     onPress?: (item: TaskWithCompetencyAndStatus) => void;
+    onToggleStar?: (item: TaskWithCompetencyAndStatus, nextValue: boolean) => Promise<boolean> | void;
 }
 
-function CadetAllTaskCard({ item, onPress }: CadetAllTaskCardProps) {
+function CadetAllTaskCard({ item, isStarred, onPress, onToggleStar }: CadetAllTaskCardProps) {
     const { task, status } = item;
     const statusConfig = getStatusConfig(status);
     const StatusIcon = statusConfig.icon;
@@ -41,10 +43,16 @@ function CadetAllTaskCard({ item, onPress }: CadetAllTaskCardProps) {
                             {statusConfig.label}
                         </Text>
                     </XStack>
-                    <Pressable onPress={(e) => { e.stopPropagation?.(); }} hitSlop={8}>
+                    <Pressable
+                        onPress={async (e) => {
+                            e.stopPropagation?.();
+                            await onToggleStar?.(item, !isStarred);
+                        }}
+                        hitSlop={8}
+                    >
                         <Star size={17}
-                              color={task.isStarred ? colors.star : '#D1D5DB'}
-                              fill={task.isStarred ? colors.star : 'transparent'} />
+                              color={isStarred ? colors.star : '#D1D5DB'}
+                              fill={isStarred ? colors.star : 'transparent'} />
                     </Pressable>
                 </XStack>
 

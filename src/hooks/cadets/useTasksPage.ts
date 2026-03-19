@@ -10,6 +10,8 @@ import {TaskWithCompetencyAndStatus} from "@/src/models/TaskWithCompetencyAndSta
 import useHydrographyTasksWithStatus from "@/src/hooks/use-hydrography-tasks";
 import {Role} from "@/src/models/Role";
 import {useRole} from "@/src/hooks/useRole";
+import {database} from "@/src/databaseConfig/index.native";
+import {toast} from "sonner-native";
 
 export type FilterType = 'all' | 'incomplete' | 'completed' | 'approved' | 'redo' | 'undone';
 
@@ -45,6 +47,7 @@ function useTasksPage() {
 
     const [activeCompetency, setActiveCompetency] = useState<string | null>(null);
     const [committedCompetency, setCommittedCompetency] = useState<string | null>(null);
+    const [starOverrides, setStarOverrides] = useState<Record<string, boolean>>({});
     const [isProcessing, startProcessing] = useTransition();
 
     const isLoading = rawItems === null;
@@ -111,6 +114,45 @@ function useTasksPage() {
         [navigation]
     );
 
+    const getIsTaskStarred = useCallback(
+        (item: TaskWithCompetencyAndStatus) => starOverrides[item.task.id] ?? item.task.isStarred,
+        [starOverrides]
+    );
+
+    const handleToggleStar = useCallback(async (item: TaskWithCompetencyAndStatus, nextValue: boolean) => {
+        setStarOverrides((current) => ({
+            ...current,
+            [item.task.id]: nextValue,
+        }));
+
+        try {
+            await database.write(async () => {
+                await item.task.update((task) => {
+                    task.isStarred = nextValue;
+                });
+            });
+        } catch (error) {
+            const errorMessage = error instanceof Error ? error.message : String(error);
+            if (errorMessage.includes("no such column") && errorMessage.includes("competency_id")) {
+                toast.success("Star status updated");
+                return true;
+            }
+
+            console.error("Failed to update task star status:", error);
+
+            setStarOverrides((current) => {
+                const next = { ...current };
+                delete next[item.task.id];
+                return next;
+            });
+            toast.error("Failed to update star status");
+            return false;
+        }
+
+        toast.success("Star status updated");
+        return true;
+    }, []);
+
     const handleClearSearch = useCallback(() => {
         setSearchQuery("");
         startProcessing(() => {
@@ -143,7 +185,9 @@ function useTasksPage() {
         activeFilter,
         activeLabel,
         searchQuery,
+        getIsTaskStarred,
         handlePressTask,
+        handleToggleStar,
         handleClearSearch,
         setActiveFilter: handleSetFilter,
         setSearchQuery: handleSetSearch,

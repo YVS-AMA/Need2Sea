@@ -17,7 +17,8 @@ import CompetenceFilterBar from "@/src/components/cadets/tasks/all-task-page/Com
 function TasksPageCadets() {
     const {isLoading, items, filteredItems, itemPairs, filterCounts, inProgressCount,
         activeFilter, activeLabel, searchQuery, setActiveFilter, setSearchQuery,
-        handlePressTask, handleClearSearch, isProcessing, activeCompetency, setActiveCompetency} = useTasksPage();
+        getIsTaskStarred, handlePressTask, handleToggleStar, handleClearSearch,
+        isProcessing, activeCompetency, setActiveCompetency} = useTasksPage();
 
     if (!items) {
         return <LoadingPage/>
@@ -152,9 +153,21 @@ function TasksPageCadets() {
                     )}
                     renderItem={({ item: [itemA, itemB] }) => (
                         <XStack paddingHorizontal="$4" gap="$3" marginBottom="$3">
-                            <CadetAllTaskCard item={itemA} onPress={handlePressTask} />
+                            <CadetAllTaskCard
+                                item={itemA}
+                                isStarred={getIsTaskStarred(itemA)}
+                                onPress={handlePressTask}
+                                onToggleStar={handleToggleStar}
+                            />
                             {itemB
-                                ? <CadetAllTaskCard item={itemB} onPress={handlePressTask} />
+                                ? (
+                                    <CadetAllTaskCard
+                                        item={itemB}
+                                        isStarred={getIsTaskStarred(itemB)}
+                                        onPress={handlePressTask}
+                                        onToggleStar={handleToggleStar}
+                                    />
+                                )
                                 : <YStack flex={1} />
                             }
                         </XStack>
