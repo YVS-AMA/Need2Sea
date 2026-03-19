@@ -2,7 +2,6 @@ import { useState, useCallback, useEffect } from "react";
 import { useDatabase } from "@nozbe/watermelondb/hooks";
 import { Q } from "@nozbe/watermelondb";
 import TaskAttempt from "@/src/models/TaskAttempt";
-import TaskAttemptMessage from "@/src/models/TaskAttemptMessage";
 import Task from "@/src/models/Task";
 import { TaskAttemptStatus } from "@/src/models/TaskAttemptStatus";
 import {CaptainFeedbackQRPayload} from "@/src/models/CaptainFeedbackQRPayload";
@@ -23,7 +22,7 @@ export interface PastFeedbackItem {
     task: Task | null;
 }
 
-function useCadetFeedback(deviceId: string) {
+function useCadetFeedback() {
     const database = useDatabase();
 
     const [status, setStatus] = useState<FeedbackStatus>("idle");
@@ -37,28 +36,27 @@ function useCadetFeedback(deviceId: string) {
     const loadPastFeedback = useCallback(async () => {
         setIsLoadingHistory(true);
         try {
-            const messages = await database
-                .get<TaskAttemptMessage>("task_attempt_messages")
-                .query(Q.where("device_id", deviceId), Q.sortBy("created_at", Q.desc)).fetch();
+            const attempts = await database
+                .get<TaskAttempt>("task_attempts")
+                .query(Q.where("status", Q.oneOf(["approved", "redo"])), Q.sortBy("created_at", Q.desc))
+                .fetch();
 
-            const enriched: PastFeedbackItem[] = await Promise.all(
-                messages.map(async (msg) => {
-                    let attempt: TaskAttempt | null = null;
-                    let task: Task | null = null;
-                    try {
-                        attempt = await database.get<TaskAttempt>("task_attempts").find(msg.taskAttemptId);
-                        if (attempt) task = await database.get<Task>("tasks").find(attempt.taskId);
-                    } catch { /* record may have been deleted */ }
-                    return { message: msg, attempt, task };
+            const attemptsWithTasks: PastFeedbackItem[] = await Promise.all(
+                attempts.map(async (attempt) => {
+                    const task = await database
+                        .get<Task>("tasks")
+                        .find(attempt.taskId);
+                    return { attempt, task };
                 })
             );
-            setPastFeedback(enriched);
+            setPastFeedback(attemptsWithTasks);
+
         } catch (e) {
             console.error("Failed to load past feedback", e);
         } finally {
             setIsLoadingHistory(false);
         }
-    }, [database, deviceId]);
+    }, [database]);
 
     useEffect(() => { loadPastFeedback(); }, [loadPastFeedback]);
 
@@ -130,7 +128,7 @@ function useCadetFeedback(deviceId: string) {
             setError(e?.message ?? "An unexpected error occurred.");
             setStatus("error");
         }
-    }, [database, deviceId, parsePayload, status, loadPastFeedback]);
+    }, [database, parsePayload, status, loadPastFeedback]);
 
     const reset         = useCallback(() => { setStatus("idle"); setError(null);
         setResult(null); }, []);

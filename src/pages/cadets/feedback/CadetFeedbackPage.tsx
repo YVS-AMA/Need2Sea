@@ -19,7 +19,7 @@ const DEVICE_ID = "current-device-id";
 
 function CadetFeedbackPage() {
     const {status, error, result, pastFeedback, isLoadingHistory, handleScan, startScanning, reset
-    } = useCadetFeedback(DEVICE_ID);
+    } = useCadetFeedback();
 
     const isScannerOpen = status === "scanning";
     const isProcessing = status === "processing";
