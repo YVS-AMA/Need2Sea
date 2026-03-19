@@ -46,6 +46,7 @@ function SteeringCertificatesTasksPage() {
                     shadowColor="rgba(0,0,0,0.04)"
                     shadowRadius={8}
                     shadowOffset={{ width: 0, height: 2 }}
+                    marginTop={"$5"}
                 >
                     <XStack
                         alignItems="center"

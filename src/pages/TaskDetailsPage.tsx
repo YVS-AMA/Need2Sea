@@ -81,7 +81,8 @@ function TaskDetailsPage() {
             await database.write(async () => {
                 // If there's an existing incomplete/redo attempt, update it.
                 // Otherwise create a new one.
-                if (latestAttempt && (latestAttempt.status === TaskAttemptStatus.incomplete || latestAttempt.status === TaskAttemptStatus.redo)) {
+                if (latestAttempt && (latestAttempt.status === TaskAttemptStatus.incomplete ||
+                    latestAttempt.status === TaskAttemptStatus.redo)) {
                     await latestAttempt.update(a => {
                         a.status       = TaskAttemptStatus.completed;
                         a.completedAt  = new Date();
@@ -155,7 +156,7 @@ function TaskDetailsPage() {
     const expiryColor = expiresIn > 30 ? colors.success : expiresIn > 10 ? colors.warning : colors.danger;
 
     return (
-        <YStack flex={1} backgroundColor={colors.background}>
+        <YStack flex={1} marginTop={20} backgroundColor={colors.background}>
             <XStack
                 paddingTop="$6"
                 paddingHorizontal="$4"
@@ -246,9 +247,7 @@ function TaskDetailsPage() {
                 </YStack>
             </ScrollView>
 
-            <Sheet
-                open={qrModalVisible}
-                onOpenChange={(open : any) => { if (!open) handleCloseQR(); }}
+            <Sheet open={qrModalVisible} onOpenChange={(open : any) => { if (!open) handleCloseQR(); }}
                 snapPoints={[85]}
                 dismissOnSnapToBottom
             >
