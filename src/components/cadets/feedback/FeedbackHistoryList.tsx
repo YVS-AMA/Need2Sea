@@ -12,8 +12,6 @@ interface FeedbackHistoryListProps {
 
 function FeedbackHistoryList({ items, isLoading }: FeedbackHistoryListProps) {
     if (items.length === 0 ) {
-        console.log("items", items)
-        console.log("items", items.length)
     }
 
     return (
