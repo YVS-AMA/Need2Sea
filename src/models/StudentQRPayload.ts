@@ -1,5 +1,5 @@
 // yes it's small, but that's because QR codes have limited capacity
-export type QRPayload = {
+export type StudentQRPayload = {
     t:  string   // task title
     ca: number   // completed_at (unix timestamp ms)
     n:  string   // user name

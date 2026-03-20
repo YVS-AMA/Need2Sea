@@ -12,7 +12,7 @@ function CaptainFeedbackPage() {
     const route = useRoute();
     const {scannedPayload} = route.params as { scannedPayload: string };
 
-    const {task, attempt, signedResult, isLoading, error, handleSignTask} = useCaptainFeedback(scannedPayload);
+    const {taskName, completedAt, signedResult, isLoading, error, handleSignTask} = useCaptainFeedback(scannedPayload);
 
     if (isLoading) {
         return (
@@ -47,7 +47,7 @@ function CaptainFeedbackPage() {
                 </SizableText>
             </View>
 
-            <TaskDetailsCard task={task} attempt={attempt}/>
+            <TaskDetailsCard taskName={taskName} completedAt={completedAt}  />
 
             {!signedResult ? (
                 <FeedbackForm onSubmit={handleSignTask}/>

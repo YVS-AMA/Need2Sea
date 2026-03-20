@@ -2,9 +2,8 @@ import {useCallback, useRef, useState} from "react";
 import Task from "@/src/models/Task";
 import TaskAttempt from "@/src/models/TaskAttempt";
 import UserInformation from "@/src/models/UserInformation";
-import {QRPayload} from "@/src/models/QRPayload";
+import {StudentQRPayload} from "@/src/models/StudentQRPayload";
 
-const QR_EXPIRY_MS = 60_000;
 
 export function useQRPayload(task: Task | null | undefined, attempt: TaskAttempt | null | undefined, user: UserInformation | null | undefined) {
     const [payload, setPayload] = useState<string | null>(null);
@@ -16,7 +15,7 @@ export function useQRPayload(task: Task | null | undefined, attempt: TaskAttempt
 
         if (intervalRef.current) clearInterval(intervalRef.current);
 
-        const data: QRPayload = {
+        const data: StudentQRPayload = {
             t:  task.title,
             ca: attempt.completedAt.getTime(),
             n:  user.name,

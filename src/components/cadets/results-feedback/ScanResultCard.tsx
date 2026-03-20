@@ -2,22 +2,15 @@ import {TaskAttemptStatus} from "@/src/models/TaskAttemptStatus";
 import {colors} from "@/src/constants/style";
 import {Button, Card, ScrollView, SizableText, YStack} from "tamagui";
 import {AlertCircle, CheckCircle} from "@tamagui/lucide-icons";
-
-export interface ScannedPayload {
-    attemptId: string
-    status: TaskAttemptStatus
-    notes: string
-    captainId: string
-    signature: string
-}
+import {CaptainFeedbackQRPayload} from "@/src/models/CaptainFeedbackQRPayload";
 
 interface ScanResultCardProps {
-    result: ScannedPayload,
+    result: CaptainFeedbackQRPayload,
     onContinue: () => void
 }
 
 function ScanResultCard({result, onContinue}: ScanResultCardProps) {
-    const isApproved = Number(result.status) === TaskAttemptStatus.approved;
+    const isApproved = result.st === TaskAttemptStatus.approved;
 
     return (
 
@@ -33,16 +26,16 @@ function ScanResultCard({result, onContinue}: ScanResultCardProps) {
                             Task Approved!
                         </SizableText>
                         <SizableText size="$4" color={colors.textSecondary} textAlign="center">
-                            Signed by Captain #{result.captainId}
+                            Signed by Captain #{result.n}
                         </SizableText>
 
-                        {result.notes ? (
+                        {result.no ? (
                             <Card size="$4" backgroundColor={colors.white} width="100%" marginTop="$4"
                                   padding="$4" borderColor={colors.success} borderWidth={1}>
                                 <SizableText size="$3" color={colors.textMuted} marginBottom="$2">
                                     Captain's Feedback:
                                 </SizableText>
-                                <SizableText size="$5" color={colors.textPrimary}>{result.notes}</SizableText>
+                                <SizableText size="$5" color={colors.textPrimary}>{result.no}</SizableText>
                             </Card>
                         ) : null}
                     </>
@@ -59,7 +52,7 @@ function ScanResultCard({result, onContinue}: ScanResultCardProps) {
                                 Instructions from Captain:
                             </SizableText>
                             <SizableText size="$5" color={colors.textPrimary}>
-                                {result.notes || "No specific notes provided. Please check with your captain."}
+                                {result.no || "No specific notes provided. Please check with your captain."}
                             </SizableText>
                         </Card>
                     </>

@@ -12,17 +12,19 @@ import FeedbackHistoryList from "@/src/components/cadets/feedback/FeedbackHistor
 import cadetFeedbackStyle from "@/src/constants/cadet/cadet-feedback.style";
 import {Ionicons} from "@expo/vector-icons";
 import {useNavigation} from "@react-navigation/native";
+import {NativeStackNavigationProp} from "@react-navigation/native-stack";
+import {CadetMainStackParamList} from "@/src/navigation/CadetMainStack";
 
 const DEVICE_ID = "current-device-id";
 
 function CadetFeedbackPage() {
     const {status, error, result, pastFeedback, isLoadingHistory, handleScan, startScanning, reset
-    } = useCadetFeedback(DEVICE_ID);
+    } = useCadetFeedback();
 
     const isScannerOpen = status === "scanning";
     const isProcessing = status === "processing";
 
-    const navigation = useNavigation();
+    const navigation = useNavigation<NativeStackNavigationProp<CadetMainStackParamList>>();
     return (
         <SafeAreaView style={cadetFeedbackStyle.safe}>
             <StatusBar barStyle="dark-content" />

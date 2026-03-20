@@ -2,22 +2,14 @@ import { useState, useCallback, useEffect } from "react";
 import { useDatabase } from "@nozbe/watermelondb/hooks";
 import { Q } from "@nozbe/watermelondb";
 import TaskAttempt from "@/src/models/TaskAttempt";
-import TaskAttemptMessage from "@/src/models/TaskAttemptMessage";
 import Task from "@/src/models/Task";
 import { TaskAttemptStatus } from "@/src/models/TaskAttemptStatus";
-
-export interface CaptainQRPayload {
-    attemptId: string;
-    status: TaskAttemptStatus;
-    notes: string;
-    captainId: string;
-    signature: string;
-}
+import {CaptainFeedbackQRPayload} from "@/src/models/CaptainFeedbackQRPayload";
 
 export type FeedbackStatus = "idle" | "scanning" | "processing" | "success" | "error";
 
 export interface FeedbackResult {
-    attempt: TaskAttempt;
+    attempt: TaskAttempt | null;
     task: Task | null;
     isApproved: boolean;
     supervisorNotes: string;
@@ -26,15 +18,16 @@ export interface FeedbackResult {
 }
 
 export interface PastFeedbackItem {
-    message: TaskAttemptMessage;
     attempt: TaskAttempt | null;
     task: Task | null;
 }
 
-function useCadetFeedback(deviceId: string) {
+function useCadetFeedback() {
     const database = useDatabase();
 
     const [status, setStatus] = useState<FeedbackStatus>("idle");
+    const [attempt, setAttempt] = useState<TaskAttempt | null>(null);
+    const [task, setTask] = useState<Task | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [result, setResult] = useState<FeedbackResult | null>(null);
     const [pastFeedback, setPastFeedback] = useState<PastFeedbackItem[]>([]);
@@ -43,48 +36,43 @@ function useCadetFeedback(deviceId: string) {
     const loadPastFeedback = useCallback(async () => {
         setIsLoadingHistory(true);
         try {
-            const messages = await database
-                .get<TaskAttemptMessage>("task_attempt_messages")
-                .query(Q.where("device_id", deviceId), Q.sortBy("created_at", Q.desc)).fetch();
+            const attempts = await database
+                .get<TaskAttempt>("task_attempts")
+                .query(Q.where("status", Q.oneOf(["approved", "redo"])), Q.sortBy("created_at", Q.desc))
+                .fetch();
 
-            const enriched: PastFeedbackItem[] = await Promise.all(
-                messages.map(async (msg) => {
-                    let attempt: TaskAttempt | null = null;
-                    let task: Task | null = null;
-                    try {
-                        attempt = await database.get<TaskAttempt>("task_attempts").find(msg.taskAttemptId);
-                        if (attempt) task = await database.get<Task>("tasks").find(attempt.taskId);
-                    } catch { /* record may have been deleted */ }
-                    return { message: msg, attempt, task };
+            const attemptsWithTasks: PastFeedbackItem[] = await Promise.all(
+                attempts.map(async (attempt) => {
+                    const task = await database
+                        .get<Task>("tasks")
+                        .find(attempt.taskId);
+                    return { attempt, task };
                 })
             );
-            setPastFeedback(enriched);
+            setPastFeedback(attemptsWithTasks);
+
         } catch (e) {
             console.error("Failed to load past feedback", e);
         } finally {
             setIsLoadingHistory(false);
         }
-    }, [database, deviceId]);
+    }, [database]);
 
     useEffect(() => { loadPastFeedback(); }, [loadPastFeedback]);
 
-    const parsePayload = useCallback((raw: string): CaptainQRPayload => {
+    const parsePayload = useCallback((raw: string): CaptainFeedbackQRPayload => {
         try {
             const parsed = JSON.parse(raw);
-            if (!parsed.attemptId || !parsed.status || !parsed.captainId || !parsed.signature) {
+            if (!parsed.t || !parsed.st || !parsed.n || !parsed.sig) {
+                console.log("Missing required fields");
                 throw new Error("Missing required fields.");
             }
-            if (parsed.signature !== `signed_by_${parsed.captainId}`) {
-                throw new Error("Signature verification failed.");
-            }
-            return parsed as CaptainQRPayload;
-        } catch {
-            throw new Error("Could not read this QR code. Please ask your captain to regenerate it.");
+            return parsed as CaptainFeedbackQRPayload;
+        } catch (error) {
+            throw new Error("Could not read this QR code. Please ask your captain to regenerate it. ");
         }
     }, []);
 
-    const buildDedupeKey = (p: CaptainQRPayload) =>
-        `${p.attemptId}::${p.status}::${p.captainId}`;
 
     const handleScan = useCallback(async (raw: string) => {
         if (status === "processing") return;
@@ -93,50 +81,54 @@ function useCadetFeedback(deviceId: string) {
 
         try {
             const payload    = parsePayload(raw);
-            const isApproved = payload.status === TaskAttemptStatus.approved;
-            const dedupeKey  = buildDedupeKey(payload);
-
-            const existing = await database
-                .get<TaskAttemptMessage>("task_attempt_messages")
-                .query(Q.where("data_hash", dedupeKey))
-                .fetchCount();
-
-            const attempt = await database.get<TaskAttempt>("task_attempts").find(payload.attemptId);
-
-            let task: Task | null = null;
-            try { task = await database.get<Task>("tasks").find(attempt.taskId); } catch { /* ok */ }
-
-            if (existing > 0) {
-                setResult({ attempt, task, isApproved, supervisorNotes: payload.notes, signedBy: payload.captainId, alreadySaved: true });
-                setStatus("success");
-                return;
-            }
+            const isApproved = payload.st === TaskAttemptStatus.approved;
 
             await database.write(async () => {
-                await database.get<TaskAttemptMessage>("task_attempt_messages").create((msg: any) => {
-                    msg.hashAlgorithm  = "sha256-signature";
-                    msg.dataHash       = dedupeKey;
-                    msg.deviceId       = deviceId;
-                    msg.taskAttemptId  = payload.attemptId;
-                    msg.status         = payload.status;
-                });
-                await attempt.update((a) => {
-                    a.status          = payload.status;
-                    a.supervisorNotes = payload.notes;
-                    a.signedBy        = payload.captainId;
-                    a.signedAt        = new Date();
+                // 1. Find the task by title
+                const tasks = await database.get<Task>('tasks')
+                    .query(Q.where("title", payload.t))
+                    .fetch();
+
+                if (tasks.length === 0 || tasks.length > 1) {
+                    throw new Error("Task name incorrect or multiple tasks found with the same name.");
+                }
+                const task = tasks[0];
+                setTask(task);
+
+                // 2. Find the latest attempt for that task
+                const attempts = await database.get<TaskAttempt>('task_attempts')
+                    .query(
+                        Q.where("task_id", task.id),
+                        Q.sortBy("created_at", Q.desc),
+                        Q.take(1)
+                    )
+                    .fetch();
+
+                if (attempts.length === 0) {
+                    throw new Error("No attempt found for task");
+                }
+
+                const attempt = attempts[0];
+                setAttempt(attempt);
+
+                // 3. Update it
+                await attempt.update(record => {
+                    record.status = TaskAttemptStatus[payload.st as keyof typeof TaskAttemptStatus];
+                    record.supervisorNotes = payload.no;
+                    record.signedBy = payload.n;
+                    record.signedAt = new Date();
                 });
             });
 
-            setResult({ attempt, task, isApproved, supervisorNotes: payload.notes,
-                signedBy: payload.captainId, alreadySaved: false });
+            setResult({ attempt, task, isApproved, supervisorNotes: payload.no,
+                signedBy: payload.n, alreadySaved: false });
             setStatus("success");
             await loadPastFeedback();
         } catch (e: any) {
             setError(e?.message ?? "An unexpected error occurred.");
             setStatus("error");
         }
-    }, [database, deviceId, parsePayload, status, loadPastFeedback]);
+    }, [database, parsePayload, status, loadPastFeedback]);
 
     const reset         = useCallback(() => { setStatus("idle"); setError(null);
         setResult(null); }, []);
