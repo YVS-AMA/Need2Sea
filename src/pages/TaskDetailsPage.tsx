@@ -13,6 +13,7 @@ import UserInformation from "@/src/models/UserInformation";
 import {Q} from "@nozbe/watermelondb";
 import {TaskAttemptStatus} from "@/src/models/TaskAttemptStatus";
 import {useQRPayload} from "@/src/hooks/useQRPayload";
+import TaskFeedbackList from "@/src/components/cadets/tasks/all-task-page/FeedbackTimeline";
 
 type RootStackParamList = {
     TaskDetails: { taskId: string };
@@ -156,6 +157,10 @@ function TaskDetailsPage() {
         // Approved — no action
         return null;
     };
+    const feedbackAttempts = allAttempts.filter(
+        a => a.status !== TaskAttemptStatus.incomplete
+    );
+
     console.log('task:', task)
     console.log('task.competency:', task.competency)
     // console.log('task.category:', task.category)
@@ -179,7 +184,7 @@ function TaskDetailsPage() {
                     onPress={() => navigation.goBack()}
                     icon={<ChevronLeft size={24} color={colors.primary} />}
                 />
-                <SizableText fontWeight="700" color={colors.primary}>Task Details</SizableText>
+                <SizableText fontWeight="bold" color={colors.primary}>Task Details</SizableText>
 
                 { task.category != "Steering Certificate" &&
                     <Button
@@ -201,18 +206,18 @@ function TaskDetailsPage() {
                 <XStack marginBottom="$4">
                     <XStack
                         backgroundColor={statusConfig.bg}
-                        paddingHorizontal="$3" paddingVertical="$1.5"
-                        borderRadius="$10" alignItems="center" gap="$1.5"
-                    >
-                        <StatusIcon size={13} color={statusConfig.color} />
-                        <Text fontSize={12} fontWeight="700" color={statusConfig.color}
-                              textTransform="uppercase" letterSpacing={0.5}>
+                        paddingHorizontal="$4" paddingVertical="$2"
+                        borderRadius="$10" alignItems="center" gap="$2"
+                        borderWidth={1} borderColor={statusConfig.color + '40'}>
+                        <StatusIcon size={15} color={statusConfig.color} />
+                        <Text fontSize={13} fontWeight="800" color={statusConfig.color}
+                              textTransform="uppercase" letterSpacing={1}>
                             {statusConfig.label}
                         </Text>
                     </XStack>
                 </XStack>
 
-                <SizableText size="$7" fontWeight="819" color={colors.primary} letterSpacing={-0.5}
+                <SizableText size="$7" fontWeight="bold" color={colors.primary} letterSpacing={-0.5}
                              marginBottom="$3" lineHeight={34}>
                     {task.title}
                 </SizableText>
@@ -248,78 +253,8 @@ function TaskDetailsPage() {
                         </YStack>
                     </XStack>
                 )}
-                {allAttempts.filter(a => a.status !== TaskAttemptStatus.incomplete).length > 0 && (
-                    <YStack marginTop="$4" marginBottom="$6">
-                        <XStack alignItems="center" justifyContent="space-between" marginBottom="$3">
-                            <SizableText size="$5" fontWeight="700" color={colors.primary}>
-                                Past Feedback
-                            </SizableText>
-                            <SizableText size="$3" color={colors.textSecondary} fontWeight="600">
-                                {allAttempts.filter(a => a.status !== TaskAttemptStatus.incomplete).length} entries
-                            </SizableText>
-                        </XStack>
 
-                        <YStack gap="$3">
-                            {allAttempts
-                                .filter(attempt => attempt.status !== TaskAttemptStatus.incomplete)
-                                .map((attempt) => {
-                                    const isApproved = attempt.status === 'approved';
-                                    const accentColor = isApproved ? colors.success : colors.warning;
-                                    const accentBg = isApproved ? '#f0fdf4' : '#fffbeb';
-
-                                    const captain = attempt.signedBy ?? "Captain";
-                                    const date = attempt.completedAt
-                                        ? new Intl.DateTimeFormat("en-GB", {
-                                            day: "2-digit", month: "short", year: "numeric"
-                                        }).format(new Date(attempt.completedAt))
-                                        : "Unknown date";
-
-                                    return (
-                                        <XStack
-                                            key={attempt.id}
-                                            backgroundColor={colors.white}
-                                            borderRadius="$3"
-                                            overflow="hidden"
-                                            borderColor={colors.border}
-                                            borderWidth={1}
-                                        >
-                                            <YStack width={4} backgroundColor={accentColor} />
-
-                                            <YStack flex={1} padding="$3" gap="$1.5">
-                                                <XStack justifyContent="space-between" alignItems="flex-start">
-                                                    <SizableText fontSize={14} fontWeight="700" color={colors.primary}>
-                                                        {captain}
-                                                    </SizableText>
-
-                                                    <XStack
-                                                        backgroundColor={accentBg}
-                                                        paddingHorizontal="$2"
-                                                        paddingVertical="$1"
-                                                        borderRadius="$10"
-                                                    >
-                                                        <Text fontSize={11} fontWeight="800" color={accentColor}
-                                                              textTransform="uppercase">
-                                                            {isApproved ? "Approved" : attempt.status}
-                                                        </Text>
-                                                    </XStack>
-                                                </XStack>
-
-                                                <Text fontSize={12} color={colors.textSecondary} marginBottom="$1">
-                                                    {date}
-                                                </Text>
-
-                                                {attempt.supervisorNotes ? (
-                                                    <Text fontSize={14} color={colors.textPrimary} fontStyle="italic">
-                                                        "{attempt.supervisorNotes}"
-                                                    </Text>
-                                                ) : null}
-                                            </YStack>
-                                        </XStack>
-                                    );
-                                })}
-                        </YStack>
-                    </YStack>
-                )}
+                {/*<TaskFeedbackList attempts={feedbackAttempts} />*/}
 
                 <YStack marginTop="$4">
                     {renderActionButton()}

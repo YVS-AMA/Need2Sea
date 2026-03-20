@@ -1,5 +1,6 @@
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { seedAll } from "@/src/databaseConfig/seed";
+import {database} from "@/src/databaseConfig/index.native";
 
 export async function initDatabase() {
     // console.log("⚠️ Resetting database (DEV only)");
