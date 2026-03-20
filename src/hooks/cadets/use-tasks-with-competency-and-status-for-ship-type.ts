@@ -19,7 +19,8 @@ function useTasksWithCompetencyAndStatusForShipType(): TaskWithCompetencyAndStat
             .pipe(
                 switchMap((journeys) => {
                     if (journeys.length === 0) {
-                        return database.get<Task>("tasks").query(Q.where("category", "Cadet")).observe();
+                        return database.get<Task>("tasks").query(Q.where("category", "Cadet"))
+                            .observeWithColumns(["isStarred"]);
                     }
                     const shipTypeId = journeys[0].shipTypeId;
                     return database
@@ -27,7 +28,7 @@ function useTasksWithCompetencyAndStatusForShipType(): TaskWithCompetencyAndStat
                         .query(
                             Q.on("task_ship_types", "ship_type_id", shipTypeId),
                             Q.where("category", "Cadet"))
-                        .observe();
+                        .observeWithColumns(["isStarred"]);
                 })
             );
 

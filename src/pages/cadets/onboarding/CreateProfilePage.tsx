@@ -160,7 +160,7 @@ function CreateProfilePage() {
                             <RadioGroup onValueChange={setRole} value={role}>
                                 <XStack gap="$3" alignItems="center">
                                     {Object.entries(Role).map(([key, value]) => (
-                                        <XStack key={key} gap="$1" alignItems="center">
+                                        <XStack key={key} gap="$2" alignItems="center">
                                             <RadioGroup.Item value={value} id={value}>
                                                 <RadioGroup.Indicator backgroundColor={colors.primary} borderRadius="$99" />
                                             </RadioGroup.Item>

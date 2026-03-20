@@ -1,6 +1,7 @@
 import { Theme } from "@tamagui/web";
 import { SizableText, XStack, YStack, Text, ScrollView, View } from "tamagui";
 import { Pressable, TextInput } from "react-native";
+import { FlashList } from "@shopify/flash-list";
 import { colors } from "@/src/constants/style";
 import { Search, Flame, X } from "@tamagui/lucide-icons";
 import CadetTaskFilters from "@/src/components/cadets/tasks/CadetTaskFilters";
@@ -16,7 +17,8 @@ import CompetenceFilterBar from "@/src/components/cadets/tasks/all-task-page/Com
 function TasksPageCadets() {
     const {isLoading, items, filteredItems, itemPairs, filterCounts, inProgressCount,
         activeFilter, activeLabel, searchQuery, setActiveFilter, setSearchQuery,
-        handlePressTask, handleClearSearch, isProcessing, activeCompetency, setActiveCompetency} = useTasksPage();
+        getIsTaskStarred, handlePressTask, handleToggleStar, handleClearSearch,
+        isProcessing, activeCompetency, setActiveCompetency} = useTasksPage();
 
     if (!items) {
         return <LoadingPage/>
@@ -107,58 +109,70 @@ function TasksPageCadets() {
                     </ScrollView>
                 </YStack>
 
-                <ScrollView
+                <FlashList
+                    data={itemPairs}
+                    keyExtractor={([itemA]) => itemA.task.id}
+                    estimatedItemSize={260}
                     showsVerticalScrollIndicator={false}
-                    contentContainerStyle={{ paddingBottom: 64 }}
                     keyboardShouldPersistTaps="handled"
-                >
-                    <YStack marginTop="$1">
-                        <CompetenceFilterBar
-                            tasks={items}
-                            activeCompetency={activeCompetency}
-                            onSelect={setActiveCompetency}
-                        />
-                    </YStack>
-                <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ marginTop: 16,  paddingBottom: 64 }}>
-
-                    <XStack paddingHorizontal="$4" alignItems="center"
-                            justifyContent="space-between" marginBottom="$3">
-                        <Text fontSize={12} fontWeight="700" color={colors.textSecondary}
-                              textTransform="uppercase" letterSpacing={0.8}>
-                            {searchQuery ? `Results for "${searchQuery}"` : activeLabel}
-                        </Text>
-                        <Text fontSize={13} fontWeight="500" color={colors.textSecondary}>
-                            {filteredItems.length} shown
-                        </Text>
-                    </XStack>
-
-                    <YStack paddingHorizontal="$4" gap="$3">
-                        {itemPairs.map(([itemA, itemB]) => (
-                            <XStack key={itemA.task.id} gap="$3">
-                                <CadetAllTaskCard item={itemA} onPress={handlePressTask} />
-                                {itemB
-                                    ? <CadetAllTaskCard item={itemB} onPress={handlePressTask} />
-                                    : <YStack flex={1} />
-                                }
-                            </XStack>
-                        ))}
-
-                        {filteredItems.length === 0 && (
-                            <YStack alignItems="center" justifyContent="center"
-                                    paddingVertical="$10" gap="$2">
-                                <Search size={48} color={colors.accent} />
-                                <Text fontSize={16} fontWeight="700"
-                                      color={colors.textSecondary} marginTop="$2">
-                                    {searchQuery ? "No matching tasks" : "No tasks found"}
-                                </Text>
-                                <Text fontSize={13} color={colors.accent}>
-                                    {searchQuery ? "Try a different search term" : "Try a different filter"}
-                                </Text>
+                    contentContainerStyle={{ paddingBottom: 64 }}
+                    ListHeaderComponent={(
+                        <YStack>
+                            <YStack marginTop="$1">
+                                <CompetenceFilterBar
+                                    tasks={items}
+                                    activeCompetency={activeCompetency}
+                                    onSelect={setActiveCompetency}
+                                />
                             </YStack>
-                        )}
-                    </YStack>
-                </ScrollView>
-                </ScrollView>
+
+                            <XStack paddingHorizontal="$4" alignItems="center"
+                                    justifyContent="space-between" marginTop="$4" marginBottom="$3">
+                                <Text fontSize={12} fontWeight="700" color={colors.textSecondary}
+                                      textTransform="uppercase" letterSpacing={0.8}>
+                                    {searchQuery ? `Results for "${searchQuery}"` : activeLabel}
+                                </Text>
+                                <Text fontSize={13} fontWeight="500" color={colors.textSecondary}>
+                                    {filteredItems.length} shown
+                                </Text>
+                            </XStack>
+                        </YStack>
+                    )}
+                    ListEmptyComponent={(
+                        <YStack alignItems="center" justifyContent="center"
+                                paddingVertical="$10" gap="$2" paddingHorizontal="$4">
+                            <Search size={48} color={colors.accent} />
+                            <Text fontSize={16} fontWeight="700"
+                                  color={colors.textSecondary} marginTop="$2">
+                                {searchQuery ? "No matching tasks" : "No tasks found"}
+                            </Text>
+                            <Text fontSize={13} color={colors.accent}>
+                                {searchQuery ? "Try a different search term" : "Try a different filter"}
+                            </Text>
+                        </YStack>
+                    )}
+                    renderItem={({ item: [itemA, itemB] }) => (
+                        <XStack paddingHorizontal="$4" gap="$3" marginBottom="$3">
+                            <CadetAllTaskCard
+                                item={itemA}
+                                isStarred={getIsTaskStarred(itemA)}
+                                onPress={handlePressTask}
+                                onToggleStar={handleToggleStar}
+                            />
+                            {itemB
+                                ? (
+                                    <CadetAllTaskCard
+                                        item={itemB}
+                                        isStarred={getIsTaskStarred(itemB)}
+                                        onPress={handlePressTask}
+                                        onToggleStar={handleToggleStar}
+                                    />
+                                )
+                                : <YStack flex={1} />
+                            }
+                        </XStack>
+                    )}
+                />
 
                 <Navbar currentRoute="Tasks" />
             </YStack>

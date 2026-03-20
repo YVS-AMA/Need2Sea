@@ -5,7 +5,6 @@ import {CheckCircle, ChevronLeft, QrCode, Star, Tag, X} from "@tamagui/lucide-ic
 import {RouteProp, useNavigation, useRoute} from "@react-navigation/native";
 import {toast} from "sonner-native";
 import QRCode from "react-native-qrcode-svg";
-
 import {database} from "@/src/databaseConfig/index.native";
 import getStatusConfig from "@/src/utils/tasks-status";
 import Task from "@/src/models/Task";
@@ -14,6 +13,7 @@ import UserInformation from "@/src/models/UserInformation";
 import {Q} from "@nozbe/watermelondb";
 import {TaskAttemptStatus} from "@/src/models/TaskAttemptStatus";
 import {useQRPayload} from "@/src/hooks/useQRPayload";
+import TaskFeedbackList from "@/src/components/cadets/tasks/all-task-page/FeedbackTimeline";
 
 type RootStackParamList = {
     TaskDetails: { taskId: string };
@@ -32,12 +32,16 @@ function TaskDetailsPage() {
         return () => sub.unsubscribe();
     }, [params.taskId]);
 
+    const [allAttempts, setAllAttempts] = useState<TaskAttempt[]>([]);
     const [latestAttempt, setLatestAttempt] = useState<TaskAttempt | null>(null);
     useEffect(() => {
         const sub = database.get<TaskAttempt>('task_attempts')
-            .query(Q.where('task_id', params.taskId), Q.sortBy('created_at', Q.desc), Q.take(1))
+            .query(Q.where('task_id', params.taskId), Q.sortBy('created_at', Q.desc))
             .observe()
-            .subscribe(results => setLatestAttempt(results[0] ?? null));
+            .subscribe(results => {
+                setAllAttempts(results);
+                setLatestAttempt(results[0] ?? null);
+            });
         return () => sub.unsubscribe();
     }, [params.taskId]);
 
@@ -81,7 +85,8 @@ function TaskDetailsPage() {
             await database.write(async () => {
                 // If there's an existing incomplete/redo attempt, update it.
                 // Otherwise create a new one.
-                if (latestAttempt && (latestAttempt.status === TaskAttemptStatus.incomplete || latestAttempt.status === TaskAttemptStatus.redo)) {
+                if (latestAttempt && (latestAttempt.status === TaskAttemptStatus.incomplete ||
+                    latestAttempt.status === TaskAttemptStatus.redo)) {
                     await latestAttempt.update(a => {
                         a.status       = TaskAttemptStatus.completed;
                         a.completedAt  = new Date();
@@ -117,7 +122,8 @@ function TaskDetailsPage() {
     const StatusIcon    = statusConfig.icon;
 
     const renderActionButton = () => {
-        if (!currentStatus || currentStatus === TaskAttemptStatus.incomplete || currentStatus === TaskAttemptStatus.redo) {            return (
+        if (!currentStatus || currentStatus === TaskAttemptStatus.incomplete || currentStatus === TaskAttemptStatus.redo) {
+            return (
                 <Button
                     size="$5"
                     backgroundColor={colors.primary}
@@ -151,11 +157,18 @@ function TaskDetailsPage() {
         // Approved — no action
         return null;
     };
+    const feedbackAttempts = allAttempts.filter(
+        a => a.status !== TaskAttemptStatus.incomplete
+    );
+
+    console.log('task:', task)
+    console.log('task.competency:', task.competency)
+    // console.log('task.category:', task.category)
 
     const expiryColor = expiresIn > 30 ? colors.success : expiresIn > 10 ? colors.warning : colors.danger;
 
     return (
-        <YStack flex={1} backgroundColor={colors.background}>
+        <YStack flex={1} marginTop={20} backgroundColor={colors.background}>
             <XStack
                 paddingTop="$6"
                 paddingHorizontal="$4"
@@ -171,7 +184,7 @@ function TaskDetailsPage() {
                     onPress={() => navigation.goBack()}
                     icon={<ChevronLeft size={24} color={colors.primary} />}
                 />
-                <SizableText fontWeight="700" color={colors.primary}>Task Details</SizableText>
+                <SizableText fontWeight="bold" color={colors.primary}>Task Details</SizableText>
 
                 { task.category != "Steering Certificate" &&
                     <Button
@@ -193,18 +206,18 @@ function TaskDetailsPage() {
                 <XStack marginBottom="$4">
                     <XStack
                         backgroundColor={statusConfig.bg}
-                        paddingHorizontal="$3" paddingVertical="$1.5"
-                        borderRadius="$10" alignItems="center" gap="$1.5"
-                    >
-                        <StatusIcon size={13} color={statusConfig.color} />
-                        <Text fontSize={12} fontWeight="700" color={statusConfig.color}
-                              textTransform="uppercase" letterSpacing={0.5}>
+                        paddingHorizontal="$4" paddingVertical="$2"
+                        borderRadius="$10" alignItems="center" gap="$2"
+                        borderWidth={1} borderColor={statusConfig.color + '40'}>
+                        <StatusIcon size={15} color={statusConfig.color} />
+                        <Text fontSize={13} fontWeight="800" color={statusConfig.color}
+                              textTransform="uppercase" letterSpacing={1}>
                             {statusConfig.label}
                         </Text>
                     </XStack>
                 </XStack>
 
-                <SizableText size="$7" fontWeight="819" color={colors.primary} letterSpacing={-0.5}
+                <SizableText size="$7" fontWeight="bold" color={colors.primary} letterSpacing={-0.5}
                              marginBottom="$3" lineHeight={34}>
                     {task.title}
                 </SizableText>
@@ -241,14 +254,14 @@ function TaskDetailsPage() {
                     </XStack>
                 )}
 
+                {/*<TaskFeedbackList attempts={feedbackAttempts} />*/}
+
                 <YStack marginTop="$4">
                     {renderActionButton()}
                 </YStack>
             </ScrollView>
 
-            <Sheet
-                open={qrModalVisible}
-                onOpenChange={(open : any) => { if (!open) handleCloseQR(); }}
+            <Sheet open={qrModalVisible} onOpenChange={(open : any) => { if (!open) handleCloseQR(); }}
                 snapPoints={[85]}
                 dismissOnSnapToBottom
             >
