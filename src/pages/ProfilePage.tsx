@@ -1,3 +1,4 @@
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useEffect, useMemo, useState } from "react";
 import {
     Alert,
@@ -312,42 +313,55 @@ function ProfilePage() {
         }
     };
 
+    // There is no backend yet, so this device holds the only copy of the
+    // training record. Removing the profile therefore deletes the record for
+    // good; ask twice and say so plainly.
     const handleLogout = () => {
         Alert.alert(
-            "Log out",
-            "This will remove your local account data from this device and return to onboarding.",
+            "Remove profile from this device?",
+            "Your training record is only stored on this device. Removing the profile permanently deletes your " +
+            "journeys, ship information, steering records and task sign-offs. This cannot be undone.",
             [
                 {
                     text: "Cancel",
                     style: "cancel",
                 },
                 {
-                    text: "Log out",
+                    text: "Continue",
                     style: "destructive",
-                    onPress: async () => {
-                        try {
-                            await database.write(async () => {
-                                const deletions: Model[] = [];
-
-                                for (const tableName of ACCOUNT_TABLES) {
-                                    const records = await database.get(tableName).query().fetch();
-                                    deletions.push(...records.map((record) => record.prepareDestroyPermanently()));
-                                }
-
-                                if (deletions.length > 0) {
-                                    await database.batch(...deletions);
-                                }
-                            });
-
-                            toast.success("Logged out.");
-                        } catch (error) {
-                            console.error("Logout failed:", error);
-                            toast.error("Failed to log out.");
-                        }
-                    },
+                    onPress: () => Alert.alert(
+                        "Delete your training record?",
+                        "Are you sure? There is no backup.",
+                        [
+                            { text: "Keep my record", style: "cancel" },
+                            { text: "Delete permanently", style: "destructive", onPress: removeProfile },
+                        ]
+                    ),
                 },
             ]
         );
+    };
+
+    const removeProfile = async () => {
+        try {
+            await database.write(async () => {
+                const deletions: Model[] = [];
+
+                for (const tableName of ACCOUNT_TABLES) {
+                    const records = await database.get(tableName).query().fetch();
+                    deletions.push(...records.map((record) => record.prepareDestroyPermanently()));
+                }
+
+                if (deletions.length > 0) {
+                    await database.batch(...deletions);
+                }
+            });
+
+            toast.success("Profile removed from this device.");
+        } catch (error) {
+            console.error("Removing profile failed:", error);
+            toast.error("Could not remove the profile. Your record is unchanged.");
+        }
     };
 
     const handleResetDatabase = () => {
@@ -367,6 +381,8 @@ function ProfilePage() {
                             await database.write(async () => {
                                 await database.unsafeResetDatabase();
                             });
+                            // Re-seed the task catalogue on the next start.
+                            await AsyncStorage.removeItem("has_seeded");
                             DevSettings.reload();
                         } catch (error) {
                             console.error("Reset failed:", error);
@@ -770,7 +786,7 @@ function ProfilePage() {
                                 Account & Session
                             </SizableText>
                             <Text fontSize={14} color={colors.textSecondary} lineHeight={20}>
-                                Logging out clears local account data from this device and returns to onboarding.
+                                Your training record is stored only on this device. Removing the profile deletes it permanently.
                             </Text>
 
                             <Button
@@ -782,19 +798,20 @@ function ProfilePage() {
                                 icon={<LogOut size={18} color={colors.danger} />}
                             >
                                 <Button.Text fontWeight="700" color={colors.danger}>
-                                    Log out
+                                    Remove profile from this device
                                 </Button.Text>
                             </Button>
 
-                            <Button
+                            {/* Developer tool only: wipes the whole database, including the task catalogue. */}
+                            {__DEV__ && <Button
                                 size="$5"
                                 backgroundColor={colors.danger}
                                 onPress={handleResetDatabase}
                             >
                                 <Button.Text fontWeight="bold" color={colors.white}>
-                                    Reset database
+                                    Reset database (developer)
                                 </Button.Text>
-                            </Button>
+                            </Button>}
                         </YStack>
                     </Card>
                 </YStack>
