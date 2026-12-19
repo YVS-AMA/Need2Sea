@@ -3,7 +3,6 @@ import {PortalProvider, TamaguiProvider, View} from "tamagui";
 import { NavigationContainer } from "@react-navigation/native";
 import { DatabaseProvider } from "@nozbe/watermelondb/react";
 import { registerRootComponent } from "expo";
-import "@tamagui/native/setup-zeego";
 import { Toaster } from "sonner-native";
 
 import config from "./tamagui.config";
