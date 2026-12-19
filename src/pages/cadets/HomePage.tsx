@@ -37,10 +37,13 @@ function HomePageCadets() {
     }, [database, navigation]);
 
     const displayedTiles = useMemo(() => {
+        // Tiles without a pageName (Projects, COLREGS) have no screen yet;
+        // they stay defined in TILES and appear once their screens exist.
+        const implemented = TILES.filter(tile => tile.pageName);
         if (hasActiveJourney) {
-            return TILES;
+            return implemented;
         }
-        return TILES.filter(tile => tile.availableInOverview);
+        return implemented.filter(tile => tile.availableInOverview);
     }, [hasActiveJourney]);
 
     const { gridTiles, wideTile, otherTiles } = useMemo(() => {
@@ -77,7 +80,6 @@ function HomePageCadets() {
             <View style={pageStyles.header}>
                 <TouchableOpacity style={pageStyles.chatBtn} onPress={handleChatPress} activeOpacity={0.80}>
                     <Ionicons name="chatbubble-ellipses" size={18} color={colors.secondary} />
-                    <View style={pageStyles.unreadDot} />
                 </TouchableOpacity>
             </View>
 
