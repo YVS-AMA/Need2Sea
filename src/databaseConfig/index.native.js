@@ -1,6 +1,7 @@
 import { Database } from '@nozbe/watermelondb';
 import SQLiteAdapter from '@nozbe/watermelondb/adapters/sqlite';
 import schema from "./schema";
+import migrations from "./migrations";
 import ShipType from "@/src/models/ShipType";
 import TaskAttempt from "@/src/models/TaskAttempt";
 import TaskAttemptMessage from "@/src/models/TaskAttemptMessage";
@@ -14,7 +15,10 @@ import Competence from "@/src/models/Competence";
 
 const adapter = new SQLiteAdapter({
     schema,
-    // migrations,   <----        HOPEFULLY we won't have to do migrations at any point
+    // Migrations let a schema change upgrade the existing local database
+    // instead of wiping it. Every schema version bump needs a matching step
+    // in ./migrations.ts; without one, local training records would be lost.
+    migrations,
     dbName: 'TRBDatabase',
     jsi: true,
     onSetUpError: error => {
