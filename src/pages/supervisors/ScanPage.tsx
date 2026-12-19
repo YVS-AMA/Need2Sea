@@ -6,11 +6,13 @@ import {useRef, useState} from "react";
 import {scanPageStyle} from "@/src/constants/scan-page.style";
 import {Ionicons} from "@expo/vector-icons";
 import {useNavigation} from "@react-navigation/native";
+import {NativeStackNavigationProp} from "@react-navigation/native-stack";
+import {SupervisorMainStackParamList} from "@/src/navigation/SupervisorMainStack";
 
 function ScanPage() {
     const [permission, requestPermission] = useCameraPermissions();
     const [scannedData, setScannedData] = useState<string | null>(null);
-    const navigation = useNavigation();
+    const navigation = useNavigation<NativeStackNavigationProp<SupervisorMainStackParamList>>();
     const hasScanned = useRef(false);
 
     const handleBarcodeScanned = (data: string) => {

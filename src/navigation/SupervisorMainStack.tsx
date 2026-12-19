@@ -9,7 +9,7 @@ export type SupervisorMainStackParamList = {
     Home: undefined;
     Profile: undefined;
     Scan: undefined;
-    CaptainFeedbackPage: undefined
+    CaptainFeedbackPage: { scannedPayload: string }
 };
 
 const Stack = createNativeStackNavigator<SupervisorMainStackParamList>();

@@ -20,12 +20,14 @@ import Journey from "@/src/models/Journey";
 import {Ionicons} from "@expo/vector-icons";
 import {toast} from "sonner-native";
 import {useNavigation} from "@react-navigation/native";
+import {NativeStackNavigationProp} from "@react-navigation/native-stack";
+import {CadetMainStackParamList} from "@/src/navigation/CadetMainStack";
 
 
 
 function ShipInformationPage() {
     const database = useDatabase();
-    const navigation = useNavigation();
+    const navigation = useNavigation<NativeStackNavigationProp<CadetMainStackParamList>>();
     const [shipInfoId, setShipInfoId] = useState<string | null>(null);
     const [activeJourney, setActiveJourney] = useState<Journey | null>(null);
     const shipInfoIdRef = useRef<string | null>(null);
