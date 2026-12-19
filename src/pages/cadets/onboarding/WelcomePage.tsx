@@ -1,10 +1,12 @@
 import { colors } from "@/src/constants/style";
 import { useNavigation } from "@react-navigation/native";
+import { NativeStackNavigationProp } from "@react-navigation/native-stack";
+import { OnboardingStackParamList } from "@/src/navigation/OnboardingStack";
 import {Dimensions, Image, KeyboardAvoidingView, Platform} from "react-native";
 import { Button, ScrollView, SizableText, YStack } from "tamagui";
 
 function WelcomePage() {
-    const navigation = useNavigation();
+    const navigation = useNavigation<NativeStackNavigationProp<OnboardingStackParamList>>();
     const { width, height } = Dimensions.get("window");
 
     return (

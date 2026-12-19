@@ -17,7 +17,7 @@ const AddButton = () => {
                     width: "100%",
                 },
             ]}
-            onPress={() => navigation.navigate("CreateJourney")}
+            onPress={() => navigation.navigate("CreateJourney", {})}
         >
             <Card
                 padding="$4"

@@ -1,7 +1,14 @@
 import { seedShipTypes } from './seedShipTypes'
 import { seedTasks } from './seedTasks'
 import seedTaskAttempts from "@/src/databaseConfig/seed/seedTaskAttempts";
-import seedFeedbackQRPayloads from "@/src/databaseConfig/seed/seedFeedbackQRPayloads";
+
+/**
+ * Demo records (fake completed task attempts) are only seeded when the app is
+ * built with EXPO_PUBLIC_DEMO_DATA=true. A normal build seeds the reference
+ * catalogue only (ship types, competencies, tasks), so a real cadet never
+ * starts with tasks they did not do.
+ */
+export const isDemoDataEnabled = process.env.EXPO_PUBLIC_DEMO_DATA === 'true'
 
 export async function seedAll() {
     try {
@@ -10,11 +17,11 @@ export async function seedAll() {
         console.log('Ship types seeded...')
         await seedTasks()
         console.log('Tasks seeded...')
-        await seedTaskAttempts()
-        console.log('Task attempts seeded...')
-        await seedFeedbackQRPayloads();
-        console.log("Feedback QR payloads seeded...");
 
+        if (isDemoDataEnabled) {
+            await seedTaskAttempts()
+            console.log('Demo task attempts seeded...')
+        }
     } catch (e) {
         console.error('Error in seedAll:', e)
         throw e

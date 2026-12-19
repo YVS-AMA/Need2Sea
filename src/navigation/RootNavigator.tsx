@@ -43,7 +43,7 @@ export default function RootNavigator() {
 
         try {
             subscription = database
-                .get("user_informations")
+                .get<UserInformation>("user_informations")
                 .query()
                 .observe()
                 .subscribe({

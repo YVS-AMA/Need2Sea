@@ -1,9 +1,9 @@
 import { useEffect, useRef } from "react";
-import { Animated } from "react-native";
+import { Animated, DimensionValue } from "react-native";
 import { YStack, XStack } from "tamagui";
 import { colors } from "@/src/constants/style";
 
-function SkeletonBox({ width, height, borderRadius = 8 }: { width: number | string, height: number,
+function SkeletonBox({ width, height, borderRadius = 8 }: { width: DimensionValue, height: number,
     borderRadius?: number }) {
     const opacity = useRef(new Animated.Value(0.3)).current;
 

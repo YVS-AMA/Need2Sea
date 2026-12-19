@@ -112,7 +112,6 @@ function TasksPageCadets() {
                 <FlashList
                     data={itemPairs}
                     keyExtractor={([itemA]) => itemA.task.id}
-                    estimatedItemSize={260}
                     showsVerticalScrollIndicator={false}
                     keyboardShouldPersistTaps="handled"
                     contentContainerStyle={{ paddingBottom: 64 }}

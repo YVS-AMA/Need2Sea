@@ -14,6 +14,7 @@ export interface FeedbackResult {
     isApproved: boolean;
     supervisorNotes: string;
     signedBy: string;
+    signedAt: Date;
     alreadySaved: boolean;
 }
 
@@ -82,8 +83,9 @@ function useCadetFeedback() {
         try {
             const payload    = parsePayload(raw);
             const isApproved = payload.st === TaskAttemptStatus.approved;
+            const signedAt = new Date();
 
-            await database.write(async () => {
+            const { task, attempt } = await database.write(async () => {
                 // 1. Find the task by title
                 const tasks = await database.get<Task>('tasks')
                     .query(Q.where("title", payload.t))
@@ -93,7 +95,6 @@ function useCadetFeedback() {
                     throw new Error("Task name incorrect or multiple tasks found with the same name.");
                 }
                 const task = tasks[0];
-                setTask(task);
 
                 // 2. Find the latest attempt for that task
                 const attempts = await database.get<TaskAttempt>('task_attempts')
@@ -109,19 +110,21 @@ function useCadetFeedback() {
                 }
 
                 const attempt = attempts[0];
-                setAttempt(attempt);
 
                 // 3. Update it
                 await attempt.update(record => {
                     record.status = TaskAttemptStatus[payload.st as keyof typeof TaskAttemptStatus];
                     record.supervisorNotes = payload.no;
                     record.signedBy = payload.n;
-                    record.signedAt = new Date();
+                    record.signedAt = signedAt;
                 });
+                return { task, attempt };
             });
 
+            setTask(task);
+            setAttempt(attempt);
             setResult({ attempt, task, isApproved, supervisorNotes: payload.no,
-                signedBy: payload.n, alreadySaved: false });
+                signedBy: payload.n, signedAt, alreadySaved: false });
             setStatus("success");
             await loadPastFeedback();
         } catch (e: any) {

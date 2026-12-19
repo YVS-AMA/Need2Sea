@@ -2,7 +2,12 @@ import { createNativeStackNavigator } from "@react-navigation/native-stack";
 import CreateProfilePage from "@/src/pages/cadets/onboarding/CreateProfilePage";
 import WelcomePage from "@/src/pages/cadets/onboarding/WelcomePage";
 
-const Stack = createNativeStackNavigator();
+export type OnboardingStackParamList = {
+    Welcome: undefined;
+    CreateProfile: undefined;
+};
+
+const Stack = createNativeStackNavigator<OnboardingStackParamList>();
 
 export default function OnboardingStack() {
     return (

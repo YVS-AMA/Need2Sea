@@ -7,8 +7,10 @@ export function sumHoursForType(voyages: Voyage[], type: VoyageType): number {
 }
 
 export function formatHours(h: number): string {
-    const hrs  = Math.floor(h);
-    const mins = Math.round((h - hrs) * 60);
+    // Round to whole minutes first, so 1.999 h shows as "2h", not "1h 60m".
+    const totalMinutes = Math.round(Math.max(0, h) * 60);
+    const hrs  = Math.floor(totalMinutes / 60);
+    const mins = totalMinutes % 60;
     if (hrs === 0 && mins === 0) return '0h';
     if (mins === 0) return `${hrs}h`;
     return `${hrs}h ${mins}m`;
